@@ -158,7 +158,7 @@
         }
 
         .loader-title {
-            font-size: clamp(2rem, 8vw, 6rem);
+            font-size: clamp(2.5rem, 10vw, 8rem);
             font-weight: 900;
             font-style: italic;
             color: white;
@@ -167,54 +167,61 @@
             position: relative;
             margin-bottom: 2rem;
             line-height: 1;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
         }
 
-        .loader-glitch {
+        /* Chromatic Aberration / RGB Shift */
+        .loader-title::before,
+        .loader-title::after {
+            content: "AMERICA HOUSE";
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: #0f172a;
             z-index: -1;
         }
 
-        /* Glitch Animation */
-        @keyframes glitch {
-            0% {
-                transform: translate(0);
-            }
-
-            20% {
-                transform: translate(-2px, 2px);
-            }
-
-            40% {
-                transform: translate(-2px, -2px);
-            }
-
-            60% {
-                transform: translate(2px, 2px);
-            }
-
-            80% {
-                transform: translate(2px, -2px);
-            }
-
-            100% {
-                transform: translate(0);
-            }
-        }
-
-        .animate-glitch {
-            animation: glitch 0.2s infinite;
+        .loader-title::before {
             color: #ef4444;
-            opacity: 0.5;
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: -1;
-            mix-blend-mode: color-dodge;
+            animation: shift-red 0.15s infinite;
+            mix-blend-mode: screen;
+        }
+
+        .loader-title::after {
+            color: #3b82f6;
+            animation: shift-blue 0.15s infinite;
+            mix-blend-mode: screen;
+        }
+
+        @keyframes shift-red {
+            0% { transform: translate(0); }
+            25% { transform: translate(2px, -2px); }
+            50% { transform: translate(-2px, 2px); }
+            75% { transform: translate(2px, 2px); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes shift-blue {
+            0% { transform: translate(0); }
+            25% { transform: translate(-2px, 2px); }
+            50% { transform: translate(2px, -2px); }
+            75% { transform: translate(-2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Flicker effect */
+        @keyframes flicker {
+            0% { opacity: 1; }
+            5% { opacity: 0.8; }
+            10% { opacity: 1; }
+            15% { opacity: 0.9; }
+            20% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+
+        .animate-flicker {
+            animation: flicker 4s infinite linear;
         }
 
         .loader-progress-wrap {
@@ -285,15 +292,13 @@
     <!-- Premium Loading Screen -->
     <div id="loading-screen">
         <div class="scanlines"></div>
-        <div class="loader-content">
-            <div class="loader-title relative">
+        <div class="loader-content animate-flicker">
+            <div class="loader-title">
                 AMERICA HOUSE
-                <div class="animate-glitch absolute inset-0">AMERICA HOUSE</div>
             </div>
             <div class="loader-progress-wrap mx-auto">
                 <div class="loader-progress-bar"></div>
             </div>
-            <div class="loader-status" id="loader-status-text">INITIALIZING ...</div>
         </div>
     </div>
 
@@ -681,27 +686,10 @@
 
         // Loading Screen Logic
         window.addEventListener('load', () => {
-            const statusEl = document.getElementById('loader-status-text');
             const loader = document.getElementById('loading-screen');
-            const statuses = [
-                "ESTABLISHING SECURE LINK...",
-                "DECRYPTING PROTOCOLS...",
-                "VALIDATING LEGACY LEDGER...",
-                "SITE-01 OPERATIONAL"
-            ];
-
-            let i = 0;
-            const interval = setInterval(() => {
-                if (i < statuses.length) {
-                    statusEl.innerText = statuses[i];
-                    i++;
-                } else {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        loader.classList.add('fade-out');
-                    }, 500);
-                }
-            }, 600);
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+            }, 1500);
         });
     </script>
 
