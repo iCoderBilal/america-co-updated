@@ -89,8 +89,18 @@
 
         .animate-marquee {
             display: flex;
-            width: 200%;
-            animation: marquee 40s linear infinite;
+            width: max-content;
+            animation: marquee 90s linear infinite;
+            will-change: transform;
+        }
+
+        .ticker-group {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            /* 16 * 4px = 64px = gap-16 */
+            padding-right: 4rem;
+            flex-shrink: 0;
         }
 
         /* Screenshot-accurate typography & Mobile Optimization */
@@ -143,182 +153,221 @@
             display: flex;
         }
 
-        /* Loader Styles */
-        #loading-screen {
+        .no-scrollbar::-webkit-scrollbar {
             display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        #loading-screen {
             position: fixed;
             inset: 0;
-            background: #0f172a;
-            z-index: 9999;
+            background: #001A33;
+            /* Solid Deep Navy */
+            z-index: 10000;
+            display: flex;
+            /* Elements will be centered via the center-group */
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+            font-family: monospace;
+        }
+
+        .loader-center-group {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+            position: relative;
+            z-index: 5;
         }
 
-        .loader-content {
-            text-align: center;
+        .blueprint-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 1;
+            /* Fully present from start */
         }
 
-        .loader-title {
-            font-size: clamp(2.5rem, 10vw, 8rem);
+        /* Data HUD */
+        .hud-element {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            z-index: 5;
+            text-transform: uppercase;
+        }
+
+        .hud-tl {
+            top: 2rem;
+            left: 2rem;
+        }
+
+        .hud-tr {
+            top: 2rem;
+            right: 2rem;
+        }
+
+        .hud-bl {
+            bottom: 2rem;
+            left: 2rem;
+        }
+
+        .hud-br {
+            bottom: 2rem;
+            right: 2rem;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .mission-phrase {
+            display: block;
+            margin-bottom: 0.2rem;
+            opacity: 0;
+            /* Changed to 0 so we can fade them in immediately */
+        }
+
+        .mansion-container {
+            width: 450px;
+            /* Increased size */
+            height: 300px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mansion-svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: white;
+            stroke-width: 1.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .mansion-ghost {
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 2;
+            fill: none;
+            opacity: 0.3;
+        }
+
+        .draw-path {
+            stroke: white;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            opacity: 0;
+        }
+
+        .pulse-line {
+            stroke: #E63946;
+            stroke-width: 3;
+            fill: none;
+            opacity: 0;
+            stroke-dasharray: 10, 200;
+        }
+
+        .loader-text {
+            margin-top: 1.5rem;
+            color: white;
             font-weight: 900;
             font-style: italic;
-            color: white;
-            letter-spacing: -0.05em;
+            /* Added Italic */
+            letter-spacing: 0.2em;
+            /* Reduced spacing for a more aggressive look */
             text-transform: uppercase;
+            font-size: clamp(24px, 8vw, 42px);
+            /* Scale better on various screens */
+            opacity: 1;
             position: relative;
-            margin-bottom: 2rem;
-            line-height: 1;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+            /* Subtle glow */
         }
 
-        /* Chromatic Aberration / RGB Shift */
-        .loader-title::before,
-        .loader-title::after {
-            content: "AMERICA HOUSE";
+        /* Chromatic Glitch Effect */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
+            opacity: 0.8;
+        }
+
+        .glitch-text::before {
+            color: #ff00c1;
             z-index: -1;
+            transform: translateX(-2px);
+            filter: blur(0.5px);
         }
 
-        .loader-title::before {
-            color: #ef4444;
-            animation: shift-red 0.15s infinite;
-            mix-blend-mode: screen;
+        .glitch-text::after {
+            color: #00fff9;
+            z-index: -2;
+            transform: translateX(2px);
+            filter: blur(0.5px);
         }
 
-        .loader-title::after {
-            color: #3b82f6;
-            animation: shift-blue 0.15s infinite;
-            mix-blend-mode: screen;
-        }
-
-        @keyframes shift-red {
-            0% {
-                transform: translate(0);
+        /* Mobile Adjustments for Preloader */
+        @media (max-width: 640px) {
+            .mansion-container {
+                width: 280px;
+                height: 180px;
             }
 
-            25% {
-                transform: translate(2px, -2px);
+            .loader-text {
+                font-size: 20px;
+                letter-spacing: 0.4em;
+                margin-top: 1rem;
             }
 
-            50% {
-                transform: translate(-2px, 2px);
+            .hud-element {
+                font-size: 9px;
             }
 
-            75% {
-                transform: translate(2px, 2px);
+            .hud-tl {
+                top: 1rem;
+                left: 1rem;
             }
 
-            100% {
-                transform: translate(0);
-            }
-        }
-
-        @keyframes shift-blue {
-            0% {
-                transform: translate(0);
+            .hud-tr {
+                top: 1rem;
+                right: 1rem;
             }
 
-            25% {
-                transform: translate(-2px, 2px);
+            .hud-bl {
+                bottom: 1rem;
+                left: 1rem;
             }
 
-            50% {
-                transform: translate(2px, -2px);
-            }
-
-            75% {
-                transform: translate(-2px, -2px);
-            }
-
-            100% {
-                transform: translate(0);
+            .hud-br {
+                bottom: 1rem;
+                right: 1rem;
+                font-size: 10px;
             }
         }
 
-        /* Flicker effect */
-        @keyframes flicker {
-            0% {
-                opacity: 1;
-            }
-
-            5% {
-                opacity: 0.8;
-            }
-
-            10% {
-                opacity: 1;
-            }
-
-            15% {
-                opacity: 0.9;
-            }
-
-            20% {
-                opacity: 1;
-            }
-
-            100% {
-                opacity: 1;
-            }
-        }
-
-        .animate-flicker {
-            animation: flicker 4s infinite linear;
-        }
-
-        .loader-progress-wrap {
-            width: 300px;
-            height: 2px;
-            background: rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-            border-radius: 4px;
-        }
-
-        .loader-progress-bar {
-            width: 100%;
-            height: 100%;
-            background: #ef4444;
-            position: absolute;
-            left: -100%;
-            animation: progressMove 2.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-            box-shadow: 0 0 15px #ef4444;
-        }
-
-        @keyframes progressMove {
-            0% {
-                left: -100%;
-            }
-
-            50% {
-                left: 0;
-            }
-
-            100% {
-                left: 100%;
-            }
-        }
-
-        .loader-status {
-            font-family: monospace;
-            font-size: 10px;
-            color: #3b82f6;
-            text-transform: uppercase;
-            letter-spacing: 0.3em;
-            margin-top: 1.5rem;
-            height: 1.5em;
-        }
-
-        #loading-screen.fade-out {
-            opacity: 0;
-            visibility: hidden;
+        #loading-screen.slide-up {
+            transform: translateY(-100%);
         }
 
         /* Mobile Menu Styles */
@@ -401,6 +450,109 @@
             pointer-events: none;
             opacity: 0.1;
         }
+
+        /* Tech-Patriot Button Styles */
+        .tech-patriot-btn {
+            position: relative;
+            background: #E63946;
+            /* Action Red */
+            color: white;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-size: 11px;
+            padding: 1.25rem 3rem;
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .tech-patriot-btn .scan-lines-overlay {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 5px,
+                    rgba(0, 0, 0, 0.05) 5px,
+                    rgba(0, 0, 0, 0.05) 10px);
+            pointer-events: none;
+        }
+
+        .tech-patriot-btn .btn-glow {
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.15);
+            animation: pulse-red-glow 2s infinite alternate;
+        }
+
+        @keyframes pulse-red-glow {
+            from {
+                box-shadow: 0 0 10px rgba(230, 57, 70, 0.2);
+            }
+
+            to {
+                box-shadow: 0 0 25px rgba(230, 57, 70, 0.6);
+            }
+        }
+
+        .tech-patriot-btn .corner {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+        }
+
+        .tech-patriot-btn .corner-tl {
+            top: 0;
+            left: 0;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .tech-patriot-btn .corner-tr {
+            top: 0;
+            right: 0;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .tech-patriot-btn .corner-bl {
+            bottom: 0;
+            left: 0;
+            border-right: none;
+            border-top: none;
+        }
+
+        .tech-patriot-btn .corner-br {
+            bottom: 0;
+            right: 0;
+            border-left: none;
+            border-top: none;
+        }
+
+        .tech-patriot-btn .shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.6),
+                    transparent);
+            transform: skewX(-25deg);
+            pointer-events: none;
+        }
+
+        .tech-patriot-btn:active {
+            /* Interaction removed as per user request */
+        }
     </style>
 </head>
 
@@ -408,24 +560,142 @@
 
     <!-- Premium Loading Screen -->
     <div id="loading-screen">
-        <div class="scanlines"></div>
-        <div class="loader-content animate-flicker">
-            <div class="loader-title">
-                AMERICA HOUSE
+        <div class="blueprint-grid"></div>
+
+        <!-- Data HUD -->
+        <div class="hud-element hud-tl">LOC: 38.8977° N, 77.0365° W</div>
+        <div class="hud-element hud-tr">OS: DEMOCRACY_v2.0_INIT</div>
+        <div class="hud-element hud-bl">
+            <span class="mission-phrase">RADICAL TRANSPARENCY</span>
+            <span class="mission-phrase">CREATOR NODES ACTIVE</span>
+            <span class="mission-phrase">UPGRADING CORE</span>
+        </div>
+        <div class="hud-element hud-br" id="loader-perc">0%</div>
+        <div class="loader-center-group">
+            <div class="mansion-container">
+                <svg class="mansion-svg" viewBox="0 0 300 160">
+                    <!-- Ghost Mansion Guide -->
+                    <g class="mansion-ghost">
+                        <path d="M20,150 L280,150 M30,155 L270,155" />
+                        <path d="M40,150 L40,60 L260,60 L260,150" />
+                        <path d="M100,150 L100,60" />
+                        <path d="M125,150 L125,60" />
+                        <path d="M175,150 L175,60" />
+                        <path d="M200,150 L200,60" />
+                        <path d="M90,60 L150,20 L210,60" />
+                        <path d="M40,60 L260,60" />
+                        <path d="M60,80 L80,80 L80,110 L60,110 Z" />
+                        <path d="M220,80 L240,80 L240,110 L220,110 Z" />
+                    </g>
+
+                    <!-- Detailed Neoclassical Mansion (Drawing Layer) -->
+                    <path class="draw-path" d="M20,150 L280,150 M30,155 L270,155" />
+                    <path class="draw-path" d="M40,150 L40,60 L260,60 L260,150" />
+                    <path class="draw-path" d="M100,150 L100,60" />
+                    <path d="M125,150 L125,60" class="draw-path" />
+                    <path class="draw-path" d="M175,150 L175,60" />
+                    <path class="draw-path" d="M200,150 L200,60" />
+                    <path class="draw-path" d="M90,60 L150,20 L210,60" />
+                    <path class="draw-path" d="M40,60 L260,60" />
+                    <path class="draw-path" d="M60,80 L80,80 L80,110 L60,110 Z" />
+                    <path class="draw-path" d="M220,80 L240,80 L240,110 L220,110 Z" />
+
+                    <!-- Pulse Effect Overlays -->
+                    <path class="pulse-line" d="M90,60 L150,20 L210,60" />
+                    <path class="pulse-line" d="M40,60 L260,60" />
+                    <path class="pulse-line" d="M20,150 L280,150" />
+                </svg>
             </div>
-            <div class="loader-progress-wrap mx-auto">
-                <div class="loader-progress-bar"></div>
+            <div class="loader-text glitch-text" data-text="AMERICA HOUSE">
+                AMERICA HOUSE
             </div>
         </div>
     </div>
 
     <!-- Top Info Bar -->
-    <div class="ticker-wrap fixed top-0 w-full z-[60] border-b border-red-700/30">
-        <div class="animate-marquee whitespace-nowrap flex items-center gap-16">
-            <span>The Revolution is not televised, it is hosted</span>
-            <span>•</span>
-            <span id="live-enlistment-count">Strategic operations confirmed active</span>
-            <span>•</span>
+    <div class="ticker-wrap fixed top-0 w-full z-[60] border-b border-red-700/30 overflow-hidden">
+        <div class="animate-marquee whitespace-nowrap">
+            <!-- Ticker Content Repeated 10 Times for Seamless Loop -->
+            <div class="ticker-group">
+                <span>The Revolution is not televised, it is hosted</span>
+                <span>•</span>
+                <span class="live-enlistment-count">Strategic operations active</span>
+                <span>•</span>
+                <span>Site-01: Status Operational</span>
+                <span>•</span>
+            </div>
+            <div class="ticker-group">
+                <span>The Revolution is not televised, it is hosted</span>
+                <span>•</span>
+                <span class="live-enlistment-count">Strategic operations active</span>
+                <span>•</span>
+                <span>Site-01: Status Operational</span>
+                <span>•</span>
+            </div>
+            <div class="ticker-group">
+                <span>The Revolution is not televised, it is hosted</span>
+                <span>•</span>
+                <span class="live-enlistment-count">Strategic operations active</span>
+                <span>•</span>
+                <span>Site-01: Status Operational</span>
+                <span>•</span>
+            </div>
+            <div class="ticker-group">
+                <span>The Revolution is not televised, it is hosted</span>
+                <span>•</span>
+                <span class="live-enlistment-count">Strategic operations active</span>
+                <span>•</span>
+                <span>Site-01: Status Operational</span>
+                <span>•</span>
+            </div>
+            <div class="ticker-group">
+                <span>The Revolution is not televised, it is hosted</span>
+                <span>•</span>
+                <span class="live-enlistment-count">Strategic operations active</span>
+                <span>•</span>
+                <span>Site-01: Status Operational</span>
+                <span>•</span>
+            </div>
+            <div class="ticker-group">
+                <span>The Revolution is not televised, it is hosted</span>
+                <span>•</span>
+                <span class="live-enlistment-count">Strategic operations active</span>
+                <span>•</span>
+                <span>Site-01: Status Operational</span>
+                <span>•</span>
+            </div>
+            <div class="ticker-group">
+                <span>The Revolution is not televised, it is hosted</span>
+                <span>•</span>
+                <span class="live-enlistment-count">Strategic operations active</span>
+                <span>•</span>
+                <span>Site-01: Status Operational</span>
+                <span>•</span>
+            </div>
+            <div class="ticker-group">
+                <span>The Revolution is not televised, it is hosted</span>
+                <span>•</span>
+                <span class="live-enlistment-count">Strategic operations active</span>
+                <span>•</span>
+                <span>Site-01: Status Operational</span>
+                <span>•</span>
+            </div>
+            <div class="ticker-group">
+                <span>The Revolution is not televised, it is hosted</span>
+                <span>•</span>
+                <span class="live-enlistment-count">Strategic operations active</span>
+                <span>•</span>
+                <span>Site-01: Status Operational</span>
+                <span>•</span>
+            </div>
+            <div class="ticker-group">
+                <span>The Revolution is not televised, it is hosted</span>
+                <span>•</span>
+                <span class="live-enlistment-count">Strategic operations active</span>
+                <span>•</span>
+                <span>Site-01: Status Operational</span>
+                <span>•</span>
+            </div>
         </div>
     </div>
 
@@ -488,7 +758,7 @@
     <!-- Enlist Modal (Updated with Active Intake Form) -->
     <div id="enlist-modal">
         <div
-            class="bg-white p-5 md:p-12 rounded-[32px] md:rounded-[40px] max-w-2xl w-full mx-2 md:mx-6 shadow-2xl relative overflow-hidden max-h-[90vh] overflow-y-auto">
+            class="bg-white p-5 md:p-12 rounded-[32px] md:rounded-[40px] max-w-2xl w-full mx-2 md:mx-6 shadow-2xl relative overflow-hidden max-h-[90vh] overflow-y-auto no-scrollbar">
             <button onclick="toggleModal(false)"
                 class="absolute top-1 right-6 text-slate-400 hover:text-red-600 font-black text-2xl">&times;</button>
             <div class="text-center">
@@ -678,7 +948,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
                 <!-- Rob Nelson -->
                 <div class="aspect-[3/4] bg-slate-900 rounded-3xl overflow-hidden group relative">
-                    <img src="https://i.imgur.com/BGI7elb.jpg" alt="Rob Nelson"
+                    <img src="robnelson.jpg" alt="Rob Nelson"
                         class="w-full h-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-105">
                     <div
                         class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-90">
@@ -737,14 +1007,21 @@
             <div class="text-2xl md:text-3xl font-black italic uppercase mb-8">
                 <span class="text-blue-500">AMERICA</span><span class="text-red-600">HOUSE</span>
             </div>
-            <div class="flex justify-center gap-8 mb-12 text-[10px] font-black uppercase tracking-[0.2em]">
-                <a href="manifesto.html"
-                    class="text-red-500 hover:text-white transition underline decoration-2 underline-offset-4">READ THE
-                    MANIFESTO</a>
+            <div class="flex justify-center gap-8 mb-12">
+                <button class="tech-patriot-btn rounded-2xl" onclick="window.location.href='manifesto.html'">
+                    <div class="scan-lines-overlay"></div>
+                    <div class="btn-glow"></div>
+                    <div class="corner corner-tl"></div>
+                    <div class="corner corner-tr"></div>
+                    <div class="corner corner-bl"></div>
+                    <div class="corner corner-br"></div>
+                    <div class="shimmer"></div>
+                    <span class="relative z-10">READ THE MANIFESTO</span>
+                </button>
             </div>
             <a href="https://www.kingsfoil.ai/" target="_blank"
-                class="inline-block mb-6 hover:opacity-80 transition transform hover:scale-105 active:scale-95">
-                <img src="kingfoil-white.png" alt="Kingsfoil AI" class="h-16 md:h-20 w-auto mx-auto">
+                class="inline-block mb-6 hover:opacity-80 transition transform">
+                <img src="kingfoil-img.jpg" alt="Kingsfoil AI" class="h-20 md:h-28 w-auto mx-auto rounded-2xl">
             </a>
             <p class="text-slate-500 font-black text-[10px] md:text-xs uppercase tracking-[0.5em] mb-12">Sovereignty //
                 Legacy // Action</p>
@@ -792,8 +1069,10 @@
             const q = query(collection(db, "america-co"));
             onSnapshot(q, (snapshot) => {
                 const count = snapshot.size + 14200;
-                const counterEl = document.getElementById('live-enlistment-count');
-                if (counterEl) counterEl.innerText = `JOIN THE FRONT: ${count.toLocaleString()} ACTIVE ENLISTMENTS`;
+                const counterEls = document.querySelectorAll('.live-enlistment-count');
+                counterEls.forEach(el => {
+                    el.innerText = `JOIN THE FRONT: ${count.toLocaleString()} ACTIVE ENLISTMENTS`;
+                });
             });
         };
 
@@ -840,12 +1119,151 @@
 
         initAuth();
 
-        // Loading Screen Logic
+        // Premium Loading Screen Animation with GSAP
+        import { gsap } from "https://cdn.skypack.dev/gsap";
+
         window.addEventListener('load', () => {
-            const loader = document.getElementById('loading-screen');
+            const tl = gsap.timeline();
+
+            // 0. Initial States & Immediate Hud appearance
+            tl.set(".mission-phrase", { opacity: 1 });
+            tl.to(".mission-phrase", {
+                opacity: 0.3,
+                stagger: {
+                    each: 0.5,
+                    repeat: -1,
+                    yoyo: true
+                },
+                duration: 0.2
+            });
+
+            // 1. Grid and Ghost are already partially/fully visible from CSS
+            // We just animate them to their final full opacity
+            tl.to([".blueprint-grid", ".mansion-ghost"], {
+                opacity: 1,
+                duration: 1,
+                ease: "power1.out"
+            }, 0);
+
+            // 2. Draw the mansion silhouette
+            tl.set(".draw-path", {
+                opacity: 1, // Make visible just as we start drawing
+                strokeDasharray: (i, target) => target.getTotalLength(),
+                strokeDashoffset: (i, target) => target.getTotalLength()
+            });
+
+            tl.to(".draw-path", {
+                strokeDashoffset: 0,
+                duration: 1.5,
+                stagger: 0.1,
+                ease: "power2.inOut"
+            }, "-=0.5");
+
+            // 3. Pulse Red Lines
+            tl.to(".pulse-line", {
+                opacity: 1,
+                strokeDashoffset: -220,
+                duration: 1.2,
+                repeat: -1,
+                ease: "none",
+                onStart: () => {
+                    gsap.to(".mansion-svg", { stroke: "#E63946", duration: 0.1, repeat: 1, yoyo: true });
+                }
+            }, "-=0.5");
+
+            // 5. Percentage Counter with Glitch - Fixed target and timing
+            const percTarget = document.getElementById('loader-perc');
+            const counter = { val: 0 };
+
+            tl.to(counter, {
+                val: 100,
+                duration: 2.5,
+                ease: "none",
+                onUpdate: () => {
+                    let displayVal = Math.floor(counter.val);
+                    // Add occasional glitch
+                    if (Math.random() > 0.95) {
+                        displayVal = Math.floor(Math.random() * 100);
+                    }
+                    percTarget.innerText = `${displayVal.toString().padStart(2, '0')}%`;
+                },
+                onComplete: () => {
+                    percTarget.innerText = "100%";
+                }
+            }, 0); // Start at time 0
+
+            // 6. Intense Glitch animation for text (starts immediately)
+            const glitchTimeline = gsap.timeline({ repeat: -1 });
+            glitchTimeline.to(".glitch-text", {
+                duration: 0.1,
+                skewX: 10,
+                ease: "none"
+            })
+                .to(".glitch-text", {
+                    duration: 0.1,
+                    skewX: 0,
+                    ease: "none"
+                })
+                .to(".glitch-text::before", {
+                    duration: 0.1,
+                    x: () => Math.random() * 4 - 2,
+                    y: () => Math.random() * 4 - 2,
+                    ease: "none"
+                }, 0)
+                .to(".glitch-text::after", {
+                    duration: 0.1,
+                    x: () => Math.random() * 4 - 2,
+                    y: () => Math.random() * 4 - 2,
+                    ease: "none"
+                }, 0);
+
+            // 8. Tech-Patriot Button Interactions
+            const tpBtn = document.querySelector('.tech-patriot-btn');
+            if (tpBtn) {
+                // Shimmer Loop
+                gsap.to(tpBtn.querySelector('.shimmer'), {
+                    left: '150%',
+                    duration: 1,
+                    repeat: -1,
+                    repeatDelay: 2,
+                    ease: "power2.inOut"
+                });
+
+                // Magnetic Hover
+                document.addEventListener('mousemove', (e) => {
+                    const rect = tpBtn.getBoundingClientRect();
+                    const btnX = rect.left + rect.width / 2;
+                    const btnY = rect.top + rect.height / 2;
+
+                    const dist = Math.hypot(e.clientX - btnX, e.clientY - btnY);
+
+                    if (dist < 80) {
+                        const x = (e.clientX - btnX) * 0.05;
+                        const y = (e.clientY - btnY) * 0.05;
+                        gsap.to(tpBtn, {
+                            x: x,
+                            y: y,
+                            duration: 0.4,
+                            ease: "power2.out"
+                        });
+                    } else {
+                        gsap.to(tpBtn, {
+                            x: 0,
+                            y: 0,
+                            duration: 0.6,
+                            ease: "power3.out"
+                        });
+                    }
+                });
+
+                // Click effect removed as per user request
+            }
+
+            // 7. Exit transition after 3 seconds total
             setTimeout(() => {
-                loader.classList.add('fade-out');
-            }, 1500);
+                const loader = document.getElementById('loading-screen');
+                if (loader) loader.classList.add('slide-up');
+            }, 3000);
         });
     </script>
 
