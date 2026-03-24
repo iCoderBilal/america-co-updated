@@ -558,10 +558,6 @@
             transform: skewX(-25deg);
             pointer-events: none;
         }
-
-        .tech-patriot-btn:active {
-            /* Interaction removed as per user request */
-        }
     </style>
 </head>
 
@@ -949,7 +945,7 @@
     </section>
 
     <!-- Mission Triptych -->
-    <section id="mission" class="flex flex-col md:flex-row min-h-[60vh] md:min-h-[80vh]">
+    <section id="mission" class="flex flex-col lg:flex-row min-h-[60vh] md:min-h-[80vh]">
         <div
             class="flex-1 bg-blue-600 p-12 md:p-16 flex flex-col justify-center text-white border-b md:border-b-0 md:border-r border-white/10">
             <h3 class="text-4xl md:text-5xl font-black italic uppercase mb-6 tracking-tighter">THE BLUE <br>CODE</h3>
@@ -1038,32 +1034,58 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-20 bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <div class="text-2xl md:text-3xl font-black italic uppercase mb-8">
-                <span class="text-blue-500">AMERICA</span><span class="text-red-600">HOUSE</span>
+    <!-- Footer -->
+    <footer class="py-12 bg-slate-900 text-white">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="flex flex-col gap-10 md:gap-6">
+                <!-- Row 1: Logo and Manifesto -->
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-16">
+                    <div class="text-2xl md:text-4xl font-black italic uppercase tracking-tighter">
+                        <span class="text-blue-500">AMERICA</span><span class="text-red-600">HOUSE</span>
+                    </div>
+                    <button class="tech-patriot-btn rounded-2xl scale-90"
+                        onclick="window.location.href='manifesto.html'">
+                        <div class="scan-lines-overlay"></div>
+                        <div class="btn-glow"></div>
+                        <div class="corner corner-tl"></div>
+                        <div class="corner corner-tr"></div>
+                        <div class="corner corner-bl"></div>
+                        <div class="corner corner-br"></div>
+                        <div class="shimmer"></div>
+                        <span class="relative z-10">READ THE MANIFESTO</span>
+                    </button>
+                </div>
+
+                <!-- Row 2: Socials and Kingsfoil -->
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-[16vw]">
+                    <div class="flex items-center gap-8">
+                        <a href="https://x.com/americahouse_" target="_blank"
+                            class="transition transform hover:scale-105 bg-white/90 rounded-md p-2"
+                            aria-label="X (Twitter)">
+                            <img src="twitter.png" alt="X" class="h-5 md:h-6 object-contain">
+                        </a>
+                        <a href="https://americahousehq.tumblr.com/" target="_blank"
+                            class="transition transform hover:scale-105 bg-white/90 rounded-md p-2" aria-label="Tumblr">
+                            <img src="tumblr.png" alt="Tumblr" class="h-5 md:h-6 object-contain">
+                        </a>
+                    </div>
+                    <a href="https://www.kingsfoil.ai/" target="_blank" class="hover:opacity-80 transition transform">
+                        <img src="kingfoil-img.jpg" alt="Kingsfoil AI"
+                            class="h-20 md:h-20 w-auto rounded-xl shadow-2xl">
+                    </a>
+                </div>
+
+                <!-- Footer Bottom -->
+                <div class="text-center pt-4 md:pt-8 border-t border-white/5 mt-0 md:mt-6">
+                    <p class="text-slate-500 font-black text-[10px] md:text-xs uppercase tracking-[0.5em] mb-6">
+                        Sovereignty // Legacy // Action</p>
+                    <p class="text-[8px] text-slate-600 font-black uppercase tracking-[0.4em]">© 2026 America House
+                        Operations Group. Site-01 Active.</p>
+                </div>
             </div>
-            <div class="flex justify-center gap-8 mb-12">
-                <button class="tech-patriot-btn rounded-2xl" onclick="window.location.href='manifesto.html'">
-                    <div class="scan-lines-overlay"></div>
-                    <div class="btn-glow"></div>
-                    <div class="corner corner-tl"></div>
-                    <div class="corner corner-tr"></div>
-                    <div class="corner corner-bl"></div>
-                    <div class="corner corner-br"></div>
-                    <div class="shimmer"></div>
-                    <span class="relative z-10">READ THE MANIFESTO</span>
-                </button>
-            </div>
-            <a href="https://www.kingsfoil.ai/" target="_blank"
-                class="inline-block mb-6 hover:opacity-80 transition transform">
-                <img src="kingfoil-img.jpg" alt="Kingsfoil AI" class="h-20 md:h-28 w-auto mx-auto rounded-2xl">
-            </a>
-            <p class="text-slate-500 font-black text-[10px] md:text-xs uppercase tracking-[0.5em] mb-12">Sovereignty //
-                Legacy // Action</p>
-            <p class="mt-20 text-[8px] text-slate-600 font-black uppercase tracking-[0.4em]">© 2026 America House
-                Operations Group. Site-01 Active.</p>
         </div>
+    </footer>
+    </div>
     </footer>
 
     <!-- Firebase Integration -->
@@ -1270,10 +1292,10 @@
             tl.to(".mansion-svg", {
                 stroke: "#E63946",
                 duration: 0.1,
-                repeat: 9, 
+                repeat: 9,
                 yoyo: true,
                 repeatDelay: 0.2
-            }, "<"); 
+            }, "<");
 
             // Synchronization: 100% Counter & Final Exit
             const percTarget = document.getElementById('loader-perc');
@@ -1293,8 +1315,8 @@
                 onComplete: () => {
                     percTarget.innerText = "100%";
                 }
-            }, 0); 
-            
+            }, 0);
+
             // 6. Intense Glitch animation for text (starts immediately)
             const glitchTimeline = gsap.timeline({ repeat: -1 });
             glitchTimeline.to(".glitch-text", {
