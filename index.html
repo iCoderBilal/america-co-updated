@@ -1215,67 +1215,67 @@
             // Foundation & Steps
             tl.to(".arch-step", {
                 strokeDashoffset: 0,
-                duration: 0.4,
-                stagger: 0.05,
+                duration: 0.2,
+                stagger: 0.03,
                 ease: "power2.inOut"
             });
 
             // 6 Columns (Rising)
             tl.to(".arch-column", {
                 strokeDashoffset: 0,
-                duration: 0.7,
-                stagger: 0.04,
+                duration: 0.35,
+                stagger: 0.02,
                 ease: "power1.out"
-            }, "-=0.1");
+            }, "-=0.05");
 
             // Windows (Refined Timing)
             tl.to(".arch-window-top path", {
                 strokeDashoffset: 0,
-                duration: 0.3,
-                stagger: 0.03,
+                duration: 0.15,
+                stagger: 0.015,
                 ease: "power2.inOut"
-            }, "-=0.4");
+            }, "-=0.2");
 
             tl.to(".arch-window-bottom path", {
                 strokeDashoffset: 0,
-                duration: 0.3,
-                stagger: 0.03,
+                duration: 0.15,
+                stagger: 0.015,
                 ease: "power2.inOut"
-            }, "-=0.2");
+            }, "-=0.1");
 
             // Central Door
             tl.to(".arch-door", {
                 strokeDashoffset: 0,
-                duration: 0.4,
+                duration: 0.2,
                 ease: "power1.inOut"
-            }, "-=0.1");
+            }, "-=0.05");
 
             // Side Wings
             tl.to(".arch-wing", {
                 strokeDashoffset: 0,
-                duration: 0.4,
-                stagger: 0.1,
+                duration: 0.2,
+                stagger: 0.05,
                 ease: "power1.inOut"
-            }, "-=0.1");
+            }, "-=0.05");
 
             // Portico Roof (Pediment)
             tl.to(".arch-roof", {
                 strokeDashoffset: 0,
-                duration: 0.6,
+                duration: 0.3,
                 ease: "power2.inOut"
-            }, "-=0.3");
+            }, "-=0.15");
 
             // Stage 2: Solidifying (White Fill)
             // This happens ONLY after the structural drawing is complete
             tl.to(".draw-path path, path.draw-path", {
                 fill: "rgba(255,255,255,0.04)",
-                duration: 0.8,
+                duration: 0.4,
                 ease: "power1.inOut"
-            }, "+=0.1");
+            }, "+=0.05");
 
             tl.to(".arch-window-top path, .arch-window-bottom path", {
                 fill: "rgba(255,255,255,0.45)",
-                duration: 0.8,
+                duration: 0.4,
                 ease: "power2.inOut"
             }, "<"); // Sync with the main fill
 
@@ -1284,17 +1284,17 @@
             tl.to(".pulse-line", {
                 opacity: 1,
                 strokeDashoffset: -600,
-                duration: 1.2,
+                duration: 0.6,
                 repeat: -1,
                 ease: "none"
-            }, "+=0.2");
+            }, "+=0.1");
 
             tl.to(".mansion-svg", {
                 stroke: "#E63946",
-                duration: 0.1,
-                repeat: 9,
+                duration: 0.05,
+                repeat: 5,
                 yoyo: true,
-                repeatDelay: 0.2
+                repeatDelay: 0.1
             }, "<");
 
             // Synchronization: 100% Counter & Final Exit
@@ -1303,7 +1303,7 @@
 
             tl.to(counter, {
                 val: 100,
-                duration: 5.0, // Extended total time for sequential flow
+                duration: 2.5,
                 ease: "power1.inOut",
                 onUpdate: () => {
                     let displayVal = Math.floor(counter.val);
@@ -1386,7 +1386,7 @@
             setTimeout(() => {
                 const loader = document.getElementById('loading-screen');
                 if (loader) loader.classList.add('slide-up');
-            }, 5000);
+            }, 2500);
 
 
 
