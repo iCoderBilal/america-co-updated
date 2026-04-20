@@ -1178,9 +1178,27 @@
         initAuth();
 
         // Premium Loading Screen Animation with GSAP
-        import { gsap } from "https://cdn.skypack.dev/gsap";
+        const dismissLoader = () => {
+            const loader = document.getElementById('loading-screen');
+            if (loader) loader.classList.add('slide-up');
+        };
 
-        window.addEventListener('load', () => {
+        window.addEventListener('load', async () => {
+            const loaderFailsafe = setTimeout(() => {
+                console.warn("Loader failsafe triggered.");
+                dismissLoader();
+            }, 8000);
+
+            let gsap;
+            try {
+                ({ gsap } = await import("https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"));
+            } catch (err) {
+                console.error("GSAP failed to load. Dismissing loader.", err);
+                clearTimeout(loaderFailsafe);
+                dismissLoader();
+                return;
+            }
+
             const tl = gsap.timeline();
 
             // 0. Initial States & Immediate Hud appearance
@@ -1386,8 +1404,8 @@
 
             // 7. FINAL EXIT TRANSITION
             setTimeout(() => {
-                const loader = document.getElementById('loading-screen');
-                if (loader) loader.classList.add('slide-up');
+                clearTimeout(loaderFailsafe);
+                dismissLoader();
             }, 2500);
 
 
