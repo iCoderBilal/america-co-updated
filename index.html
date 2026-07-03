@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>America House</title>
+    <title>America House | The Heart of the Revolution</title>
     <link rel="icon" type="image/jpg" href="favicon.jpg">
 
     <!-- Meta Tags -->
@@ -41,1052 +40,803 @@
         content="More than a residence, America House is the physical anchor for a digital uprising. We are reclaiming the narrative from the pillars of this compound.">
     <meta name="twitter:image" content="https://www.america.co/meta-img-v3.gif?v=3">
 
-
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@400;600;700;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --red-brand: #e62020;
+            --navy-brand: #0a1128;
+            --blue-accent: #1e3a8a;
+        }
+        
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #ffffff;
-            color: #0f172a;
+            background-color: #f8f9fa;
+            color: var(--navy-brand);
             overflow-x: hidden;
+            margin: 0;
+            padding: 0;
         }
 
-        /* Enhanced dark gradient for the nocturnal background */
-        .hero-overlay {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.5) 0%, rgba(15, 23, 42, 0.9) 100%);
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
         }
 
-        .card-blur {
-            backdrop-filter: blur(20px);
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .editorial-frame {
+            position: fixed;
+            inset: 0;
+            border: 12px solid var(--red-brand);
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        .font-logo {
+            font-family: 'Montserrat', sans-serif;
         }
 
-        .red-accent {
-            color: #ef4444;
-        }
-
-        .blue-accent {
-            color: #3b82f6;
-        }
-
-        .bg-navy {
-            background-color: #0f172a;
-        }
-
-        /* Ticker styling */
-        .ticker-wrap {
-            background: #ef4444;
-            color: white;
-            padding: 8px 0;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            font-size: 11px;
-        }
-
-        @keyframes marquee {
-            0% {
-                transform: translateX(0);
-            }
-
-            100% {
-                transform: translateX(-50%);
+        @media (max-width: 768px) {
+            .editorial-frame {
+                border-width: 6px;
             }
         }
 
-        .animate-marquee {
+        #loader-wrapper {
+            position: fixed;
+            inset: 0;
+            background-color: #050814; 
+            z-index: 9999;
             display: flex;
-            width: max-content;
-            animation: marquee 90s linear infinite;
-            will-change: transform;
-        }
-
-        .ticker-group {
-            display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 4rem;
-            /* 16 * 4px = 64px = gap-16 */
-            padding-right: 4rem;
-            flex-shrink: 0;
+            justify-content: center;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            overflow: hidden;
+            perspective: 1000px;
         }
 
-        /* Screenshot-accurate typography & Mobile Optimization */
-        .hero-title-main {
-            font-size: clamp(3.5rem, 10vw, 10rem);
-            line-height: 0.9;
+        .video-loader-container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 3rem;
+            z-index: 10;
+            border-radius: 12px;
+            background: #000;
+            box-shadow: 0 15px 50px rgba(30, 58, 138, 0.4), 0 0 80px rgba(230, 32, 32, 0.2);
+            opacity: 0;
+            animation: fadeInTitle 1s forwards 0.2s;
+            transform-origin: center center;
+            overflow: hidden;
+        }
+
+        .explode-animation {
+            animation: blastOut 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+        }
+
+        .loader-scanline {
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 10px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.05), transparent);
+            animation: scanline 3s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .loader-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 30%, #050814 90%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            transform: translateZ(50px);
+        }
+
+        .loader-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
             letter-spacing: -0.04em;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInTitle 1s forwards 0.5s;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
         }
 
-        .red-underline {
-            border-bottom: 8px solid #ef4444;
-            padding-bottom: 2px;
+        .loader-bar-container {
+            width: 300px;
+            height: 3px;
+            background-color: rgba(255,255,255,0.05);
+            margin: 0 auto 1.5rem auto;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInBar 1s forwards 0.8s;
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(230,32,32,0.1);
         }
 
-        @media (min-width: 768px) {
-            .red-underline {
-                border-bottom: 12px solid #ef4444;
-                padding-bottom: 4px;
+        .loader-bar {
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            background-color: var(--red-brand);
+            width: 0%;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 15px var(--red-brand);
+        }
+
+        .loader-status {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-weight: 700;
+            min-height: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+        @keyframes blastOut {
+            0% { transform: scale(1); opacity: 1; filter: blur(0px) brightness(1); }
+            20% { transform: scale(0.9); filter: blur(2px) brightness(1.5); }
+            100% { transform: scale(5) translateZ(100px); opacity: 0; filter: blur(30px) brightness(4); }
+        }
+        @keyframes fadeInTitle { to { opacity: 1; } }
+        @keyframes fadeInBar { to { opacity: 1; } }
+        
+        .fade-out {
+            opacity: 0 !important;
+            transform: scale(1.05) !important;
+            pointer-events: none;
+        }
+        
+        body.loading {
+            overflow: hidden;
+        }
+        
+        @media (max-width: 768px) {
+            .video-loader-container {
+                max-width: 100% !important;
+                height: 100vh !important;
+                border-radius: 0 !important;
+                margin-bottom: 0 !important;
+                box-shadow: none !important;
+            }
+            .video-loader-container iframe {
+                transform: scale(3.5);
+                transform-origin: center center;
+            }
+            .loader-content {
+                display: none !important;
+            }
+            .loader-scanline {
+                display: none !important;
             }
         }
 
-        /* Subtle Ken Burns effect for the hero image */
-        @keyframes subtleScale {
-            0% {
-                transform: scale(1);
-            }
-
-            100% {
-                transform: scale(1.08);
-            }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--navy-brand);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
         }
 
-        .animate-subtle-scale {
-            animation: subtleScale 30s ease-in-out infinite alternate;
-        }
-
-        /* Modal Styles */
         #enlist-modal {
             display: none;
             position: fixed;
             inset: 0;
-            z-index: 100;
+            z-index: 105;
             align-items: center;
             justify-content: center;
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(10px);
+            background: rgba(10, 17, 40, 0.95);
+            backdrop-filter: blur(5px);
         }
-
         #enlist-modal.active {
             display: flex;
         }
+        
+        .editorial-image-frame {
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
 
-        .no-scrollbar::-webkit-scrollbar {
+        .play-overlay {
+            transition: opacity 0.3s ease;
+        }
+
+        /* Coalition Ecosystem */
+        .partners-section {
+            padding: 2rem 0 2.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .partners-label {
+            text-align: center;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.28em;
+            color: rgba(255, 255, 255, 0.55);
+            margin: 0 0 1.25rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            justify-items: center;
+            align-items: center;
+            gap: 0.75rem 1.5rem;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .partner-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 56px;
+            padding: 0;
+            text-decoration: none;
+            transition: transform 0.22s ease, opacity 0.22s ease;
+        }
+
+        .partner-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .partner-item img {
+            max-height: 52px;
+            max-width: 180px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            transition: filter 0.22s ease;
+        }
+
+        .partner-item:hover img {
+            filter: drop-shadow(0 4px 14px rgba(255, 255, 255, 0.15));
+        }
+
+        .partners-row-center {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            justify-items: center;
+            align-items: center;
+            gap: 0.75rem 2rem;
+            width: 100%;
+            max-width: 780px;
+            margin: 0.25rem auto 0;
+        }
+
+        .partners-row-center .partner-item {
+            width: auto;
+            height: 52px;
+        }
+
+        .partner-item img[alt="Vote Impact"] { max-height: 46px; max-width: 180px; }
+        .partner-item img[alt="Impactline"] { max-height: 38px; max-width: 150px; }
+        .partner-item img[alt="Election Agency"] { max-height: 56px; max-width: 260px; }
+        .partner-item img[alt*="Kingsfoil"] { max-height: 50px; max-width: 160px; }
+        .partner-item img[alt="Pres2028.com"] { max-height: 44px; max-width: 200px; }
+        .partner-item img[alt="DIA"] { max-height: 50px; max-width: 80px; }
+        .partner-item img[alt="Pollitician.org"] { max-height: 44px; max-width: 200px; }
+
+        @keyframes partners-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .partners-marquee {
             display: none;
-        }
-
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            /* IE and Edge */
-            scrollbar-width: none;
-            /* Firefox */
-        }
-
-        #loading-screen {
-            position: fixed;
-            inset: 0;
-            background: #001A33;
-            /* Solid Deep Navy */
-            z-index: 10000;
-            display: flex;
-            /* Elements will be centered via the center-group */
-            align-items: center;
-            justify-content: center;
             overflow: hidden;
-            transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
-            font-family: monospace;
+            width: 100%;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
         }
 
-        .loader-center-group {
+        .partners-track {
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            width: max-content;
+            animation: partners-scroll 24s linear infinite;
+        }
+
+        .partners-track .pm-item {
+            display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            z-index: 5;
+            flex: 0 0 auto;
+            width: 180px;
+            height: 76px;
+            padding: 0 0.75rem;
+            text-decoration: none;
         }
 
-        .blueprint-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 50px 50px;
-            opacity: 1;
-            /* Fully present from start */
-        }
-
-        /* Data HUD */
-        .hud-element {
-            position: absolute;
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 9px;
-            letter-spacing: 0.1em;
-            z-index: 5;
-            text-transform: uppercase;
-        }
-
-        .hud-tl {
-            top: 2rem;
-            left: 2rem;
-        }
-
-        .hud-tr {
-            top: 2rem;
-            right: 2rem;
-        }
-
-        .hud-bl {
-            bottom: 2rem;
-            left: 2rem;
-        }
-
-        .hud-br {
-            bottom: 2rem;
-            right: 2rem;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .mission-phrase {
+        .partners-track .pm-item img {
+            max-height: 36px;
+            max-width: 130px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
             display: block;
-            margin-bottom: 0.2rem;
-            opacity: 0;
-            /* Changed to 0 so we can fade them in immediately */
         }
 
-        .mansion-container {
-            width: 450px;
-            /* Increased size */
-            height: 300px;
-            position: relative;
-            z-index: 2;
-        }
+        .partners-track .pm-item img[alt="Election Agency"] { max-height: 52px; max-width: 220px; }
+        .partners-track .pm-item img[alt*="Kingsfoil"] { max-height: 48px; max-width: 140px; }
+        .partners-track .pm-item img[alt="DIA"] { max-height: 56px; max-width: 72px; }
+        .partners-track .pm-item img[alt="Vote Impact"] { max-height: 42px; max-width: 150px; }
+        .partners-track .pm-item img[alt="Pres2028.com"] { max-height: 32px; max-width: 150px; }
+        .partners-track .pm-item img[alt="Impactline"] { max-height: 32px; max-width: 120px; }
+        .partners-track .pm-item img[alt="Pollitician.org"] { max-height: 40px; max-width: 160px; }
 
-        .mansion-svg {
-            width: 100%;
-            height: 100%;
-            fill: none;
-            stroke: white;
-            stroke-width: 1.2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .mansion-ghost {
-            stroke: rgba(255, 255, 255, 0.3);
-            stroke-width: 2;
-            fill: none;
-            opacity: 0.3;
-        }
-
-        .draw-path {
-            stroke: white;
-            stroke-width: 2.5;
-            fill: none;
-            stroke-linecap: round;
-            opacity: 0;
-        }
-
-        .pulse-line {
-            stroke: #E63946;
-            stroke-width: 3;
-            fill: none;
-            opacity: 0;
-            stroke-dasharray: 10, 200;
-        }
-
-        .loader-text {
-            margin-top: 1.5rem;
-            color: white;
-            font-weight: 900;
-            font-style: italic;
-            /* Added Italic */
-            letter-spacing: 0.2em;
-            /* Reduced spacing for a more aggressive look */
-            text-transform: uppercase;
-            font-size: clamp(24px, 8vw, 42px);
-            /* Scale better on various screens */
-            opacity: 1;
-            position: relative;
-            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
-            /* Subtle glow */
-        }
-
-        /* Chromatic Glitch Effect */
-        .glitch-text {
-            position: relative;
-            display: inline-block;
-        }
-
-        .glitch-text::before,
-        .glitch-text::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.8;
-        }
-
-        .glitch-text::before {
-            color: #ff00c1;
-            z-index: -1;
-            transform: translateX(-2px);
-            filter: blur(0.5px);
-        }
-
-        .glitch-text::after {
-            color: #00fff9;
-            z-index: -2;
-            transform: translateX(2px);
-            filter: blur(0.5px);
-        }
-
-        /* Mobile Adjustments for Preloader */
-        @media (max-width: 640px) {
-            .mansion-container {
-                width: 280px;
-                height: 180px;
-            }
-
-            .loader-text {
-                font-size: 20px;
-                letter-spacing: 0.4em;
-                margin-top: 1rem;
-            }
-
-            .hud-element {
-                font-size: 9px;
-            }
-
-            .hud-tl {
-                top: 1rem;
-                left: 1rem;
-            }
-
-            .hud-tr {
-                top: 1rem;
-                right: 1rem;
-            }
-
-            .hud-bl {
-                bottom: 1rem;
-                left: 1rem;
-            }
-
-            .hud-br {
-                bottom: 1rem;
-                right: 1rem;
-                font-size: 10px;
-            }
-        }
-
-        #loading-screen.slide-up {
-            transform: translateY(-100%);
-        }
-
-        /* Mobile Menu Styles */
-        #mobile-menu {
-            position: fixed;
-            inset: 0;
-            background: #0f172a;
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        #mobile-menu.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .mobile-link {
-            font-size: 1.2rem;
-            font-weight: 900;
-            font-style: italic;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: white;
-            margin: 1rem 0;
-            transition: color 0.3s;
-        }
-
-        .mobile-link:hover {
-            color: #ef4444;
-        }
-
-        .hamburger {
-            width: 30px;
-            height: 16px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            cursor: pointer;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 100%;
-            height: 3px;
-            background: #0f172a;
-            border-radius: 3px;
-            transition: all 0.3s;
-        }
-
-        #mobile-menu.active~#nav-pill .hamburger span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-            background: #f8fafc;
-        }
-
-        #mobile-menu.active~#nav-pill .hamburger span:nth-child(2) {
-            opacity: 0;
-        }
-
-        #mobile-menu.active~#nav-pill .hamburger span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -7px);
-            background: #f8fafc;
-        }
-
-        /* Scanline effect */
-        .scanlines {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom,
-                    transparent 50%,
-                    rgba(0, 0, 0, 0.1) 50%);
-            background-size: 100% 4px;
-            z-index: 10;
-            pointer-events: none;
-            opacity: 0.1;
-        }
-
-        /* Tech-Patriot Button Styles */
-        .tech-patriot-btn {
-            position: relative;
-            background: #E63946;
-            /* Action Red */
-            color: white;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.25em;
-            font-size: 11px;
-            padding: 1.25rem 3rem;
-            border: none;
-            cursor: pointer;
-            overflow: hidden;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 0 20px rgba(230, 57, 70, 0.3);
-        }
-
-        .tech-patriot-btn .scan-lines-overlay {
-            position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(45deg,
-                    transparent,
-                    transparent 5px,
-                    rgba(0, 0, 0, 0.05) 5px,
-                    rgba(0, 0, 0, 0.05) 10px);
-            pointer-events: none;
-        }
-
-        .tech-patriot-btn .btn-glow {
-            position: absolute;
-            inset: 0;
-            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.15);
-            animation: pulse-red-glow 2s infinite alternate;
-        }
-
-        @keyframes pulse-red-glow {
-            from {
-                box-shadow: 0 0 10px rgba(230, 57, 70, 0.2);
-            }
-
-            to {
-                box-shadow: 0 0 25px rgba(230, 57, 70, 0.6);
-            }
-        }
-
-        .tech-patriot-btn .corner {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border: 2px solid rgba(255, 255, 255, 0.4);
-            pointer-events: none;
-        }
-
-        .tech-patriot-btn .corner-tl {
-            top: 0;
-            left: 0;
-            border-right: none;
-            border-bottom: none;
-        }
-
-        .tech-patriot-btn .corner-tr {
-            top: 0;
-            right: 0;
-            border-left: none;
-            border-bottom: none;
-        }
-
-        .tech-patriot-btn .corner-bl {
-            bottom: 0;
-            left: 0;
-            border-right: none;
-            border-top: none;
-        }
-
-        .tech-patriot-btn .corner-br {
-            bottom: 0;
-            right: 0;
-            border-left: none;
-            border-top: none;
-        }
-
-        .tech-patriot-btn .shimmer {
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(90deg,
-                    transparent,
-                    rgba(255, 255, 255, 0.6),
-                    transparent);
-            transform: skewX(-25deg);
-            pointer-events: none;
+        @media (max-width: 768px) {
+            .partners-grid { display: none; }
+            .partners-marquee { display: block; }
+            .partners-section { padding: 1.5rem 0 1.75rem; }
         }
     </style>
 </head>
+<body class="antialiased selection:bg-red-600 selection:text-white loading">
 
-<body class="antialiased selection:bg-blue-600 selection:text-white">
+    <div class="editorial-frame"></div>
 
-    <!-- Premium Loading Screen -->
-    <div id="loading-screen">
-        <div class="blueprint-grid"></div>
-
-        <!-- Data HUD -->
-        <div class="hud-element hud-tl">LOC: 38.8977° N, 77.0365° W</div>
-        <div class="hud-element hud-tr">OS: DEMOCRACY_v2.0_INIT</div>
-        <div class="hud-element hud-bl">
-            <span class="mission-phrase">RADICAL TRANSPARENCY</span>
-            <span class="mission-phrase">CREATOR NODES ACTIVE</span>
-            <span class="mission-phrase">UPGRADING CORE</span>
+    <div id="loader-wrapper">
+        <div class="loader-vignette"></div>
+        <div class="loader-scanline"></div>
+        
+        <div class="video-loader-container" id="video-loader">
+            <iframe src="https://streamable.com/e/m224sj?autoplay=1&nocontrols=1&muted=1&loop=1" frameborder="0" width="100%" height="100%" allow="autoplay" style="width:100%;height:100%;position:absolute;left:0px;top:0px;pointer-events:none;"></iframe>
         </div>
-        <div class="hud-element hud-br" id="loader-perc">0%</div>
-        <div class="loader-center-group">
-            <div class="mansion-container">
-                <svg class="mansion-svg" viewBox="0 0 300 160">
-                    <!-- Ghost Mansion Guide (Strategic Layout) -->
-                    <g class="mansion-ghost">
-                        <path d="M20,150 L280,150" />
-                        <path d="M40,145 L260,145" />
-                        <!-- 6 Columns -->
-                        <path d="M105,145 L105,60" />
-                        <path d="M120,145 L120,60" />
-                        <path d="M135,145 L135,60" />
-                        <path d="M165,145 L165,60" />
-                        <path d="M180,145 L180,60" />
-                        <path d="M195,145 L195,60" />
-                        <path d="M100,60 L200,60 L150,20 Z" />
-                        <path d="M40,145 L40,80 L100,80" />
-                        <path d="M260,145 L260,80 L200,80" />
-                        <!-- Stacked Windows -->
-                        <path d="M58,92 L72,92 L72,106 L58,106 Z" />
-                        <path d="M58,140 L58,116 A7,7 0 0,1 72,116 L72,140 Z" />
-                        <path d="M228,92 L242,92 L242,106 L228,106 Z" />
-                        <path d="M228,140 L228,116 A7,7 0 0,1 242,116 L242,140 Z" />
-                        <path class="arch-door" d="M142,145 L142,110 L158,110 L158,145" />
-                    </g>
 
-                    <!-- Drawing Layers (Sequential Animation) -->
-                    <path class="draw-path arch-step" d="M20,150 L280,150 M40,145 L260,145" />
-
-                    <!-- 6 Columns -->
-                    <path class="draw-path arch-column" d="M105,145 L105,60" />
-                    <path class="draw-path arch-column" d="M120,145 L120,60" />
-                    <path class="draw-path arch-column" d="M135,145 L135,60" />
-                    <path class="draw-path arch-column" d="M165,145 L165,60" />
-                    <path class="draw-path arch-column" d="M180,145 L180,60" />
-                    <path class="draw-path arch-column" d="M195,145 L195,60" />
-
-                    <!-- Stacked Windows (Refined Size & Spacing) -->
-                    <g class="draw-path arch-window-top">
-                        <path d="M58,92 L72,92 L72,106 L58,106 Z" />
-                        <path d="M228,92 L242,92 L242,106 L228,106 Z" />
-                        <path d="M65,92 L65,106 M58,99 L72,99" />
-                        <path d="M235,92 L235,106 M228,99 L242,99" />
-                    </g>
-
-                    <g class="draw-path arch-window-bottom">
-                        <path d="M58,140 L58,116 A7,7 0 0,1 72,116 L72,140 Z" />
-                        <path d="M228,140 L228,116 A7,7 0 0,1 242,116 L242,140 Z" />
-                        <path d="M65,116 L65,140 M58,128 L72,128" />
-                        <path d="M235,116 L235,140 M228,128 L242,128" />
-                    </g>
-
-                    <path class="draw-path arch-door" d="M142,145 L142,110 L158,110 L158,145" />
-
-                    <path class="draw-path arch-roof" d="M100,60 L200,60 L150,20 Z" />
-                    <path class="draw-path arch-wing" d="M40,145 L40,80 L100,80" />
-                    <path class="draw-path arch-wing" d="M260,145 L260,80 L200,80" />
-
-                    <!-- Dynamic Pulse Effect (Full Path) -->
-                    <path class="pulse-line"
-                        d="M20,150 L280,150 M40,145 L260,145 M40,145 L40,80 L100,80 L150,20 L200,80 L260,80 L260,145" />
-                </svg>
+        <div class="loader-content">
+            <div class="loader-title">AMERICA<span style="color:var(--blue-accent)">HOUSE</span></div>
+            <div class="loader-bar-container">
+                <div class="loader-bar" id="loader-bar"></div>
             </div>
-            <div class="loader-text glitch-text" data-text="AMERICA HOUSE">
-                AMERICA HOUSE
-            </div>
+            <div class="loader-status" id="loader-status">Initializing protocols...</div>
         </div>
     </div>
 
-    <!-- Top Info Bar -->
-    <div class="ticker-wrap fixed top-0 w-full z-[60] border-b border-red-700/30 overflow-hidden">
-        <div class="animate-marquee whitespace-nowrap">
-            <!-- Ticker Content Repeated 10 Times for Seamless Loop -->
-            <div class="ticker-group">
-                <span>The Revolution is not televised, it is hosted</span>
-                <span>•</span>
-                <span class="live-enlistment-count">Strategic operations active</span>
-                <span>•</span>
-                <span>Site-01: Status Operational</span>
-                <span>•</span>
-            </div>
-            <div class="ticker-group">
-                <span>The Revolution is not televised, it is hosted</span>
-                <span>•</span>
-                <span class="live-enlistment-count">Strategic operations active</span>
-                <span>•</span>
-                <span>Site-01: Status Operational</span>
-                <span>•</span>
-            </div>
-            <div class="ticker-group">
-                <span>The Revolution is not televised, it is hosted</span>
-                <span>•</span>
-                <span class="live-enlistment-count">Strategic operations active</span>
-                <span>•</span>
-                <span>Site-01: Status Operational</span>
-                <span>•</span>
-            </div>
-            <div class="ticker-group">
-                <span>The Revolution is not televised, it is hosted</span>
-                <span>•</span>
-                <span class="live-enlistment-count">Strategic operations active</span>
-                <span>•</span>
-                <span>Site-01: Status Operational</span>
-                <span>•</span>
-            </div>
-            <div class="ticker-group">
-                <span>The Revolution is not televised, it is hosted</span>
-                <span>•</span>
-                <span class="live-enlistment-count">Strategic operations active</span>
-                <span>•</span>
-                <span>Site-01: Status Operational</span>
-                <span>•</span>
-            </div>
-            <div class="ticker-group">
-                <span>The Revolution is not televised, it is hosted</span>
-                <span>•</span>
-                <span class="live-enlistment-count">Strategic operations active</span>
-                <span>•</span>
-                <span>Site-01: Status Operational</span>
-                <span>•</span>
-            </div>
-            <div class="ticker-group">
-                <span>The Revolution is not televised, it is hosted</span>
-                <span>•</span>
-                <span class="live-enlistment-count">Strategic operations active</span>
-                <span>•</span>
-                <span>Site-01: Status Operational</span>
-                <span>•</span>
-            </div>
-            <div class="ticker-group">
-                <span>The Revolution is not televised, it is hosted</span>
-                <span>•</span>
-                <span class="live-enlistment-count">Strategic operations active</span>
-                <span>•</span>
-                <span>Site-01: Status Operational</span>
-                <span>•</span>
-            </div>
-            <div class="ticker-group">
-                <span>The Revolution is not televised, it is hosted</span>
-                <span>•</span>
-                <span class="live-enlistment-count">Strategic operations active</span>
-                <span>•</span>
-                <span>Site-01: Status Operational</span>
-                <span>•</span>
-            </div>
-            <div class="ticker-group">
-                <span>The Revolution is not televised, it is hosted</span>
-                <span>•</span>
-                <span class="live-enlistment-count">Strategic operations active</span>
-                <span>•</span>
-                <span>Site-01: Status Operational</span>
-                <span>•</span>
+    <nav class="fixed top-3 left-3 right-3 md:top-4 md:left-4 md:right-4 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
+        <div class="hidden md:flex space-x-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="#compound" class="nav-link hover:text-navy-brand transition text-slate-800">Compound</a>
+            <a href="#interiors" class="nav-link hover:text-navy-brand transition text-slate-800">Interiors</a>
+        </div>
+        
+        <div class="flex items-center gap-2 md:gap-3 absolute left-1/2 transform -translate-x-1/2 w-max">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-6 sm:h-8 md:h-10 w-auto flex-shrink-0">
+            <div class="text-lg sm:text-2xl md:text-3xl font-logo font-black tracking-tighter text-navy-brand whitespace-nowrap">
+                <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
             </div>
         </div>
-    </div>
 
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu">
-        <button onclick="toggleMobileMenu()"
-            class="absolute top-6 right-4 text-white/50 hover:text-white transition text-4xl font-light">&times;</button>
-        <div class="text-[10px] font-black uppercase tracking-[0.5em] text-blue-500 mb-12 text-center">Navigation Hub //
-            Mobile
-        </div>
-        <a href="manifesto.html" class="mobile-link" onclick="toggleMobileMenu()">Manifesto</a>
-        <a href="#compound" class="mobile-link" onclick="toggleMobileMenu()">The Compound</a>
-        <a href="#mission" class="mobile-link" onclick="toggleMobileMenu()">Mission</a>
-        <a href="#interiors" class="mobile-link" onclick="toggleMobileMenu()">Interiors</a>
-        <a href="#council" class="mobile-link" onclick="toggleMobileMenu()">The Council</a>
-        <div class="mt-20">
-            <button onclick="toggleModal(true); toggleMobileMenu()"
-                class="bg-red-600 hover:bg-white hover:text-red-600 text-white px-10 py-4 rounded-full font-black text-xs uppercase tracking-widest transition duration-300 transform active:scale-95 shadow-xl shadow-red-500/20">ENLIST
-                NOW</button>
-        </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="fixed top-12 w-full z-50 px-4 md:px-6 flex justify-center">
-        <div class="bg-white/95 backdrop-blur-md px-6 md:px-10 py-3 md:py-4 rounded-full flex items-center justify-between md:justify-center gap-4 md:gap-12 shadow-2xl border border-slate-200 w-full max-w-fit"
-            id="nav-pill">
-            <div class="text-lg md:text-xl font-black tracking-tighter italic flex items-center flex-shrink-0">
-                <span class="text-blue-600">AMERICA</span><span class="text-red-600">HOUSE</span>
+        <div class="flex items-center gap-6">
+            <div class="hidden md:flex space-x-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500 mr-4">
+                <a href="#council" class="nav-link hover:text-navy-brand transition text-slate-800">Council</a>
             </div>
-            <div class="hidden lg:flex space-x-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
-                <a href="manifesto.html" class="hover:text-red-600 transition text-red-500">Manifesto</a>
-                <a href="#compound" class="hover:text-blue-600 transition">The Compound</a>
-                <a href="#mission" class="hover:text-blue-600 transition">Mission</a>
-                <a href="#interiors" class="hover:text-blue-600 transition">Interiors</a>
-                <a href="#council" class="hover:text-blue-600 transition">The Council</a>
-            </div>
-
-            <div class="lg:hidden flex items-center pr-2" onclick="toggleMobileMenu()">
-                <div class="hamburger" id="hamburger-icon">
-                    <span class="bg-slate-900"></span>
-                    <span class="bg-slate-900"></span>
-                    <span class="bg-slate-900"></span>
-                </div>
-            </div>
-            <button
-                class="hidden md:block bg-slate-900 hover:bg-red-600 text-white px-5 md:px-6 py-2 rounded-full font-black text-[9px] md:text-[10px] uppercase tracking-widest transition flex-shrink-0"
-                onclick="toggleModal(true)"
-                class="bg-slate-900 hover:bg-red-600 text-white px-5 md:px-6 py-2 rounded-full font-black text-[9px] md:text-[10px] uppercase tracking-widest transition flex-shrink-0">
+            <button onclick="toggleModal(true)" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-4 md:px-6 py-2 font-bold text-[9px] md:text-[10px] uppercase tracking-widest transition shadow-sm">
                 ENLIST
             </button>
         </div>
     </nav>
 
-    <!-- User Auth Status (Floating) -->
-    <div class="fixed bottom-6 right-6 z-[70] bg-navy text-white px-4 py-2 rounded-full text-[9px] font-mono tracking-widest opacity-50 hover:opacity-100 transition border border-white/10 hidden md:block"
+    <div id="enlist-modal">
+        <div class="bg-[#f8f9fa] p-8 md:p-12 max-w-2xl w-full mx-6 relative overflow-hidden max-h-[90vh] overflow-y-auto border border-slate-300 shadow-2xl">
+            <button onclick="toggleModal(false)" class="absolute top-6 right-8 text-slate-400 hover:text-[#e62020] font-editorial text-3xl">&times;</button>
+            <div class="text-center mb-8">
+                <div class="text-[#1e3a8a] font-bold text-[10px] uppercase tracking-[0.4em] mb-4">Official Intake</div>
+                <h2 class="text-3xl md:text-5xl font-editorial font-black uppercase tracking-tighter mb-2 text-[#0a1128] leading-none">THE NATIONAL <br> LEDGER</h2>
+                <div class="w-16 h-1 bg-[#e62020] mx-auto mt-6"></div>
+            </div>
+                
+            <form id="enlistment-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Legal Designation</label>
+                        <input type="text" id="enlist-name" placeholder="Full Name" required class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Primary Comms</label>
+                        <input type="email" id="enlist-email" placeholder="Email Address" required class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Strategic Utility</label>
+                    <textarea id="enlist-superpowers" placeholder="Detail your specific skills, superpowers, resources, or capabilities that benefit the movement." required rows="3" class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] resize-none rounded-none"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Public Nodes (Optional)</label>
+                    <input type="url" id="enlist-social" placeholder="Link to primary social media presence" class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full bg-[#0a1128] hover:bg-[#e62020] text-white font-bold py-4 uppercase tracking-[0.2em] transition">
+                    Submit to Record
+                </button>
+            </form>
+            
+            <div id="success-msg" class="hidden text-center py-10">
+                <h4 class="font-editorial font-black text-3xl mb-4 text-[#1e3a8a]">RECORD CONFIRMED</h4>
+                <p class="text-sm font-medium text-slate-600 max-w-md mx-auto">Your details have been securely logged. Stand by for further directives from Site-01.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="relative min-h-screen pt-32 pb-20 px-6 flex flex-col md:flex-row items-center max-w-[1400px] mx-auto gap-12">
+        <div class="flex-1 z-10 w-full mt-10 md:mt-0">
+            <span class="inline-block bg-[#e62020] text-white text-[10px] font-bold uppercase tracking-[0.3em] px-3 py-1 mb-6">Vol. 1 &mdash; Issue 01</span>
+            
+            <h1 class="text-6xl md:text-[7rem] lg:text-[9rem] font-editorial font-black leading-[0.85] tracking-tighter text-[#0a1128] mb-8">
+                RESTORE<br>THE <span class="text-[#1e3a8a]">CORE.</span>
+            </h1>
+            
+            <p class="text-lg md:text-2xl font-editorial font-normal italic text-slate-600 mb-10 max-w-xl border-l-4 border-[#e62020] pl-6">
+                More than a residence, America House is the physical anchor for a digital uprising. We are reclaiming the narrative from the pillars of this compound.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button onclick="toggleModal(true)" class="bg-[#e62020] text-white px-10 py-4 font-bold text-xs uppercase tracking-widest hover:bg-[#0a1128] transition">
+                    Sign The Ledger
+                </button>
+                <button onclick="document.getElementById('mission').scrollIntoView({behavior: 'smooth'})" class="border border-[#0a1128] text-[#0a1128] px-10 py-4 font-bold text-xs uppercase tracking-widest hover:bg-slate-100 transition text-center">
+                    Read The Manifesto
+                </button>
+            </div>
+        </div>
+        
+        <div class="flex-1 w-full relative">
+            <div class="editorial-image-frame p-3 md:p-4 bg-white relative z-10">
+                <img src="https://i.imgur.com/sTrRnqc.jpg" alt="America House Site-01" class="w-full h-auto object-cover grayscale contrast-125">
+            </div>
+            <div class="absolute -top-4 -right-4 w-full h-full bg-[#1e3a8a] -z-0"></div>
+        </div>
+    </section>
+
+    <section id="mission" class="py-24 bg-white border-y border-slate-200">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-editorial font-black tracking-tighter text-[#0a1128] mb-4">THE SOVEREIGN MANDATE</h2>
+                <div class="w-24 h-1 bg-[#1e3a8a] mx-auto"></div>
+            </div>
+            
+            <div class="bg-[#f0f4f8] p-8 md:p-12 border-l-8 border-[#1e3a8a]">
+                <p class="text-xl md:text-2xl font-editorial leading-relaxed text-[#0a1128]">
+                    <span class="float-left text-6xl md:text-8xl font-black text-[#e62020] pr-4 pt-2 leading-[0.7]">W</span>
+                    e stand at the precipice of a cultural shift. The legacy institutions that once held the monopoly on truth have abdicated their responsibility. America House is not a reaction; it is a replacement. We are building the systematic infrastructure for a new nation, operating with absolute transparency, and executing direct cultural action where others merely talk.
+                </p>
+                <p class="text-lg md:text-xl font-editorial mt-6 text-slate-700 font-bold italic">
+                    The core has been compromised. It is our duty to restore it.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="compound" class="py-24 max-w-[1400px] mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-16 items-start">
+            <div class="lg:w-5/12">
+                <h3 class="text-5xl font-editorial font-black tracking-tighter mb-6 text-[#0a1128]">THE FIRST <br> POLITICAL CONTENT HOUSE</h3>
+                <p class="text-lg text-slate-600 mb-8 font-medium">We are bringing the nation's top cultural influencers and digital strategists under one physical roof. This is a live-in broadcast headquarters where the next generation of leaders collaborate and create 24/7.</p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="text-[#e62020] font-black text-xl">01.</div>
+                        <div>
+                            <h4 class="font-bold uppercase tracking-widest text-xs mb-1 text-[#0a1128]">Creator Studios</h4>
+                            <p class="text-sm text-slate-500">High-end production suites dedicated to podcasts, daily livestreams, and viral distribution.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-[#1e3a8a] font-black text-xl">02.</div>
+                        <div>
+                            <h4 class="font-bold uppercase tracking-widest text-xs mb-1 text-[#0a1128]">The War Room</h4>
+                            <p class="text-sm text-slate-500">A 24/7 collaborative workspace where residents strategize and react to the news cycle in real-time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-7/12 editorial-image-frame p-2 relative cursor-pointer group" onclick="toggleVideo(this)">
+                <video 
+                    poster="https://i.imgur.com/YW1u6K4.jpg"
+                    src="https://res.cloudinary.com/f6jqhl08/video/upload/v1783054021/FINISHED_oehgxy.mp4" 
+                    preload="none" 
+                    playsinline
+                    class="w-full aspect-video object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500 bg-slate-100">
+                </video>
+                <div class="play-overlay absolute inset-0 flex items-center justify-center pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+                    <div class="w-16 h-16 bg-[#e62020] text-white rounded-full flex items-center justify-center shadow-xl transform transition group-hover:scale-110">
+                        <svg class="w-8 h-8 ml-1 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="interiors" class="py-24 bg-[#0a1128] text-white">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-white/20 pb-8">
+                <h2 class="text-5xl md:text-7xl font-editorial font-black tracking-tighter">INTERNAL <br>OPERATIONS</h2>
+                <p class="text-sm font-bold uppercase tracking-[0.3em] text-slate-400 max-w-xs mt-6 md:mt-0">Declassified views of the strategic chambers.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-4 md:mt-12">
+                    <div class="aspect-[4/5] overflow-hidden border border-slate-700 p-2 bg-white shadow-sm">
+                        <img src="https://i.imgur.com/APV6cHv.jpg" alt="Interior Artery" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-editorial font-black text-2xl uppercase text-[#1e3a8a]">The Artery</h3>
+                    <p class="text-sm text-slate-300 font-medium">Media Production Corridor. Where tactical narratives are cut, compiled, and prepared for mass distribution.</p>
+                </div>
+                
+                <div class="space-y-4 md:mt-24">
+                    <div class="aspect-[4/5] overflow-hidden border border-slate-700 p-2 bg-white shadow-sm">
+                        <img src="https://i.imgur.com/zBmPVZu.jpg" alt="War Room Interior" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-editorial font-black text-2xl uppercase text-[#e62020]">The War Room</h3>
+                    <p class="text-sm text-slate-300 font-medium">Strategic Council Chambers. The physical nexus where digital actions are plotted and institutional responses are analyzed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="council" class="py-24 max-w-[1400px] mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl md:text-7xl font-editorial font-black tracking-tighter text-[#0a1128] mb-4">THE COUNCIL</h2>
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-slate-500">Executive Architects of the New Foundation</p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center group">
+                <div class="editorial-image-frame p-2 mb-4">
+                    <img src="https://i.imgur.com/BGI7elb.jpg" alt="Rob Nelson" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h4 class="font-editorial font-black text-xl text-[#0a1128]">Rob Nelson</h4>
+                <p class="text-[9px] font-bold uppercase tracking-widest text-[#1e3a8a] mt-1">Strategic Council</p>
+            </div>
+            
+            <div class="text-center group">
+                <div class="editorial-image-frame p-2 mb-4">
+                    <img src="https://i.imgur.com/sA9Nj8D.jpg" alt="Sydney Thackray" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h4 class="font-editorial font-black text-xl text-[#0a1128]">Sydney Thackray</h4>
+                <p class="text-[9px] font-bold uppercase tracking-widest text-[#e62020] mt-1">Cultural Intelligence</p>
+            </div>
+            
+            <div class="text-center group">
+                <div class="editorial-image-frame p-2 mb-4">
+                    <img src="https://i.imgur.com/GN9z4Rk.jpg" alt="James Rex" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h4 class="font-editorial font-black text-xl text-[#0a1128]">James Rex</h4>
+                <p class="text-[9px] font-bold uppercase tracking-widest text-[#1e3a8a] mt-1">Political Expertise</p>
+            </div>
+            
+            <div class="text-center group">
+                <div class="editorial-image-frame p-2 mb-4">
+                    <img src="https://i.imgur.com/JytYMZX.jpg" alt="Paul Taylor" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h4 class="font-editorial font-black text-xl text-[#0a1128]">Paul Taylor</h4>
+                <p class="text-[9px] font-bold uppercase tracking-widest text-[#e62020] mt-1">Visionary</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="coalition" class="bg-[#0a1128] text-white">
+        <div class="max-w-[1400px] mx-auto px-6 partners-section">
+            <p class="partners-label">Coalition Ecosystem</p>
+            <div class="partners-grid">
+                <a href="https://www.pres2028.com/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Pres2028">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1783109083/logo_lxohtw_aenm2f.png" alt="Pres2028.com" loading="lazy">
+                </a>
+                <a href="https://www.kingsfoil.ai/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Kingsfoil">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771555/kingfoil_pq2kbs.png" alt="Kingsfoil — Palantir for the People" loading="lazy">
+                </a>
+                <a href="https://www.election.org/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Election Agency">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/election.org_dif9cr.png" alt="Election Agency" loading="lazy">
+                </a>
+                <a href="https://www.dia.wiki/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="DIA">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/dia_dnanyn.png" alt="DIA" loading="lazy">
+                </a>
+                <div class="partners-row-center">
+                    <a href="https://www.impactline.org/?country=us" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Impactline">
+                        <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/impactline_hmv5lp.png" alt="Impactline" loading="lazy">
+                    </a>
+                    <a href="https://www.voteimpact.org/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Vote Impact">
+                        <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771557/vote-impact_ebia2c.png" alt="Vote Impact" loading="lazy">
+                    </a>
+                    <a href="https://www.pollitician.org/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Pollitician.org">
+                        <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780934027/pllitician.org_tgmnmy.png" alt="Pollitician.org" loading="lazy">
+                    </a>
+                </div>
+            </div>
+
+            <div class="partners-marquee" aria-hidden="true">
+                <div class="partners-track">
+                    <a href="https://www.pres2028.com/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1783109083/logo_lxohtw_aenm2f.png" alt="Pres2028.com"></a>
+                    <a href="https://www.kingsfoil.ai/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771555/kingfoil_pq2kbs.png" alt="Kingsfoil — Palantir for the People"></a>
+                    <a href="https://www.election.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/election.org_dif9cr.png" alt="Election Agency"></a>
+                    <a href="https://www.dia.wiki/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/dia_dnanyn.png" alt="DIA"></a>
+                    <a href="https://www.impactline.org/?country=us" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/impactline_hmv5lp.png" alt="Impactline"></a>
+                    <a href="https://www.voteimpact.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771557/vote-impact_ebia2c.png" alt="Vote Impact"></a>
+                    <a href="https://www.pollitician.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780934027/pllitician.org_tgmnmy.png" alt="Pollitician.org"></a>
+                    <a href="https://www.pres2028.com/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1783109083/logo_lxohtw_aenm2f.png" alt="Pres2028.com"></a>
+                    <a href="https://www.kingsfoil.ai/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771555/kingfoil_pq2kbs.png" alt="Kingsfoil — Palantir for the People"></a>
+                    <a href="https://www.election.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/election.org_dif9cr.png" alt="Election Agency"></a>
+                    <a href="https://www.dia.wiki/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/dia_dnanyn.png" alt="DIA"></a>
+                    <a href="https://www.impactline.org/?country=us" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/impactline_hmv5lp.png" alt="Impactline"></a>
+                    <a href="https://www.voteimpact.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771557/vote-impact_ebia2c.png" alt="Vote Impact"></a>
+                    <a href="https://www.pollitician.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780934027/pllitician.org_tgmnmy.png" alt="Pollitician.org"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="fixed bottom-6 right-6 z-[70] bg-[#0a1128] text-white px-4 py-2 rounded-full text-[9px] font-mono tracking-widest opacity-50 hover:opacity-100 transition border border-white/10 hidden md:block"
         id="user-status-display">
         USER_ID: NOT_AUTHENTICATED
     </div>
 
-    <!-- Enlist Modal (Updated with Active Intake Form) -->
-    <div id="enlist-modal">
-        <div
-            class="bg-white p-5 md:p-12 rounded-[32px] md:rounded-[40px] max-w-2xl w-full mx-2 md:mx-6 shadow-2xl relative overflow-hidden max-h-[90vh] overflow-y-auto no-scrollbar">
-            <button onclick="toggleModal(false)"
-                class="absolute top-1 right-6 text-slate-400 hover:text-red-600 font-black text-2xl">&times;</button>
-            <div class="text-center">
-                <div class="text-blue-600 font-black text-[10px] uppercase tracking-[0.4em] mb-4">Strategic Onboarding
-                </div>
-                <h2
-                    class="text-3xl md:text-4xl font-black italic uppercase tracking-tighter mb-8 text-navy leading-none">
-                    AMERICA HOUSE <br> ENLISTMENT</h2>
-
-                <div class="mb-10 text-left bg-slate-50 p-6 rounded-3xl border border-slate-100">
-                    <p class="text-slate-600 font-bold text-sm italic">
-                        "The restoration of the core begins with the courage to envision a new foundation. Liberty is
-                        more than a memory; it is a blueprint for the architects of tomorrow."
-                    </p>
-                </div>
-
-                <form id="enlistment-form" class="space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <input type="text" id="enlist-name" placeholder="Full Name" required
-                            class="w-full bg-slate-100 border-none rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 transition outline-none font-bold text-navy">
-                        <input type="email" id="enlist-email" placeholder="Primary Email" required
-                            class="w-full bg-slate-100 border-none rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 transition outline-none font-bold text-navy">
-                    </div>
-
-                    <div class="space-y-4">
-                        <textarea id="enlist-superpowers"
-                            placeholder="Share some information about you, your superpowers, etc." required rows="3"
-                            class="w-full bg-slate-100 border-none rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 transition outline-none font-bold text-navy resize-none"></textarea>
-
-                        <div class="relative">
-                            <input type="url" id="enlist-social" placeholder="Social Media Link (Optional)"
-                                class="w-full bg-slate-100 border-none rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 transition outline-none font-bold text-navy">
-
-
-                        </div>
-                    </div>
-
-                    <button type="submit" id="submit-btn"
-                        class="w-full bg-red-600 hover:bg-navy text-white font-black py-5 rounded-2xl uppercase tracking-[0.2em] transition transform active:scale-95 shadow-xl shadow-red-500/20">
-                        Confirm Enlistment
-                    </button>
-                </form>
-
-                <div id="success-msg" class="hidden">
-                    <div class="bg-blue-50 text-blue-600 p-8 rounded-3xl border border-blue-100">
-                        <h4 class="font-black text-xl mb-2 uppercase">Operational Success</h4>
-                        <p class="text-sm font-bold opacity-80">Your utility has been recorded in the national ledger.
-                            Welcome to the Front.</p>
-                    </div>
-                </div>
+    <footer class="bg-[#0a1128] text-white py-16 border-t-8 border-[#e62020]">
+        <div class="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                 <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-10 w-auto brightness-0 invert">
+                 <div class="text-3xl font-logo font-black tracking-tighter">
+                    <span class="text-[#e62020]">AMERICA</span><span class="text-white">HOUSE</span>
+                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- Hero Section (New Nocturnal House Asset) -->
-    <section
-        class="relative min-h-screen flex items-center justify-center pt-48 pb-20 md:pt-56 overflow-hidden bg-slate-950">
-        <div class="absolute inset-0 z-0 overflow-hidden">
-            <img src="./hero-bg.webp" alt="America House Site-01 Night View"
-                class="w-full h-full object-cover animate-subtle-scale">
-            <div class="absolute inset-0 hero-overlay"></div>
-        </div>
-
-        <div class="relative z-10 px-6 text-center max-w-6xl w-full">
-            <div class="mb-10 md:mb-12">
-                <h1 class="hero-title-main font-black italic uppercase text-white drop-shadow-2xl">
-                    RESTORE <br>
-                    <span class="text-blue-500 red-underline">THE CORE</span>
-                </h1>
+            
+            <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <a href="manifesto.html" class="hover:text-white transition">The Manifesto</a>
+                <a href="javascript:void(0)" class="hover:text-white transition">Intel Vault</a>
+                <a href="javascript:void(0)" class="hover:text-white transition">Directives</a>
             </div>
-
-            <div class="max-w-3xl mx-auto card-blur p-8 md:p-12 rounded-[32px] md:rounded-[40px] mb-12 shadow-2xl">
-                <p class="text-base md:text-2xl text-slate-200 font-medium leading-relaxed">
-                    More than a residence, America House is the physical anchor for a digital uprising. We are
-                    reclaiming the narrative from the pillars of this compound.
+            
+            <div class="text-center md:text-right">
+                <p class="live-enlistment-count text-[9px] text-slate-400 font-bold uppercase tracking-widest mb-2">JOIN THE FRONT: LOADING...</p>
+                <p class="text-[9px] text-slate-500 font-bold uppercase tracking-widest">
+                    © 2026 America House Operations Group.
                 </p>
             </div>
-
-            <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
-                <button onclick="toggleModal(true)"
-                    class="w-full md:w-auto bg-red-600 text-white px-10 md:px-14 py-4 md:py-5 rounded-2xl font-black text-sm uppercase hover:bg-white hover:text-red-600 transition duration-300 tracking-widest shadow-xl">
-                    Enlist Now
-                </button>
-                <button onclick="document.getElementById('interiors').scrollIntoView({behavior: 'smooth'})"
-                    class="w-full md:w-auto bg-white text-slate-900 px-10 md:px-14 py-4 md:py-5 rounded-2xl font-black text-sm uppercase hover:bg-blue-600 hover:text-white transition duration-300 tracking-widest shadow-xl">
-                    View Compound
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Compound Section (New Architectural Asset) -->
-    <section id="compound" class="py-24 md:py-32 bg-slate-50 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid lg:grid-cols-2 gap-16 md:gap-20 items-center">
-                <div class="relative">
-                    <img src="https://i.imgur.com/YW1u6K4.jpg" alt="Frontal Architecture"
-                        class="rounded-3xl shadow-2xl border-4 border-white">
-                    <div
-                        class="absolute -bottom-6 md:-bottom-8 -right-4 md:-right-8 bg-blue-600 text-white p-6 md:p-10 rounded-2xl shadow-2xl">
-                        <div class="text-2xl md:text-4xl font-black italic">SITE-01</div>
-                        <div class="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.4em] mt-2">Tactical Hub //
-                            30 mins from the Capitol</div>
-                    </div>
-                </div>
-                <div>
-                    <h2
-                        class="text-4xl md:text-7xl font-black text-slate-900 tracking-tighter mb-8 uppercase leading-none">
-                        THE <br><span class="text-blue-600 italic">SOVEREIGN</span> <br>COMPOUND</h2>
-                    <p class="text-lg md:text-xl text-slate-600 leading-relaxed mb-10 font-medium">
-                        The revolution requires a center of gravity. We operate out of an architectural icon, using its
-                        weight to validate the messages we send to the digital frontlines.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interiors Section (Updated Assets) -->
-    <section id="interiors" class="py-24 md:py-32 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16 md:mb-20">
-                <h2 class="text-4xl md:text-6xl font-black italic tracking-tighter uppercase mb-4">SOVEREIGN INTERIORS
-                </h2>
-                <p class="text-slate-400 font-black text-[10px] md:text-xs uppercase tracking-[0.4em]">Inside the
-                    Strategy Rooms</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-8 md:gap-12">
-                <div class="group relative overflow-hidden rounded-[32px] md:rounded-[40px] shadow-2xl">
-                    <img src="https://i.imgur.com/APV6cHv.jpg" alt="Interior Artery"
-                        class="w-full h-[400px] md:h-[500px] object-cover transition duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent"></div>
-                    <div class="absolute bottom-10 left-10 text-white">
-                        <h3 class="text-2xl md:text-3xl font-black italic uppercase">THE ARTERY</h3>
-                        <p class="text-[10px] font-bold uppercase tracking-widest mt-2 opacity-80">Media Production
-                            Corridor</p>
-                    </div>
-                </div>
-                <div class="group relative overflow-hidden rounded-[32px] md:rounded-[40px] shadow-2xl">
-                    <img src="https://i.imgur.com/zBmPVZu.jpg" alt="War Room Interior"
-                        class="w-full h-[400px] md:h-[500px] object-cover transition duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-red-900/80 to-transparent"></div>
-                    <div class="absolute bottom-10 left-10 text-white">
-                        <h3 class="text-2xl md:text-3xl font-black italic uppercase">THE WAR ROOM</h3>
-                        <p class="text-[10px] font-bold uppercase tracking-widest mt-2 opacity-80">Strategic Council
-                            Chambers</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Mission Triptych -->
-    <section id="mission" class="flex flex-col lg:flex-row min-h-[60vh] md:min-h-[80vh]">
-        <div
-            class="flex-1 bg-blue-600 p-12 md:p-16 flex flex-col justify-center text-white border-b md:border-b-0 md:border-r border-white/10">
-            <h3 class="text-4xl md:text-5xl font-black italic uppercase mb-6 tracking-tighter">THE BLUE <br>CODE</h3>
-            <p class="text-base md:text-lg font-bold opacity-80 leading-relaxed">Systematic infrastructure for a new
-                nation. We build the rails for the revolution.</p>
-        </div>
-        <div class="flex-1 bg-slate-900 p-12 md:p-16 flex flex-col justify-center text-white">
-            <h3 class="text-4xl md:text-5xl font-black italic uppercase mb-6 tracking-tighter">THE WHITE <br>TRUTH</h3>
-            <p class="text-base md:text-lg font-bold opacity-80 leading-relaxed">Absolute transparency in information.
-                No gatekeepers. No filters. Just reality.</p>
-        </div>
-        <div
-            class="flex-1 bg-red-600 p-12 md:p-16 flex flex-col justify-center text-white border-t md:border-t-0 md:border-l border-white/10">
-            <h3 class="text-4xl md:text-5xl font-black italic uppercase mb-6 tracking-tighter">THE RED <br>STRIKE</h3>
-            <p class="text-base md:text-lg font-bold opacity-80 leading-relaxed">Direct cultural action. Moving the
-                needle where legacy media fails to act.</p>
-        </div>
-    </section>
-
-    <!-- Council Section -->
-    <section id="council" class="py-24 md:py-40 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-6">
-            <div
-                class="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-20 gap-8 text-center md:text-left">
-                <div>
-                    <h2 class="text-5xl md:text-8xl font-black italic tracking-tighter uppercase leading-none">THE
-                        <br>COUNCIL
-                    </h2>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-                <!-- Rob Nelson -->
-                <div class="aspect-[3/4] bg-slate-900 rounded-3xl overflow-hidden group relative">
-                    <img src="robnelson.jpg" alt="Rob Nelson"
-                        class="w-full h-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-105">
-                    <div
-                        class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-90">
-                    </div>
-                    <div class="absolute bottom-6 left-6 text-white text-left">
-                        <h4 class="text-xl font-black italic uppercase leading-tight">ROB NELSON</h4>
-                        <p class="text-[9px] font-bold tracking-[0.3em] uppercase text-blue-500 mt-1">Strategic Council
-                        </p>
-                    </div>
-                </div>
-                <!-- Sydney Thackray -->
-                <div class="aspect-[3/4] bg-slate-900 rounded-3xl overflow-hidden group relative">
-                    <img src="https://i.imgur.com/sA9Nj8D.jpg" alt="Sydney Thackray"
-                        class="w-full h-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-105">
-                    <div
-                        class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-90">
-                    </div>
-                    <div class="absolute bottom-6 left-6 text-white text-left">
-                        <h4 class="text-xl font-black italic uppercase leading-tight">SYDNEY THACKRAY</h4>
-                        <p class="text-[9px] font-bold tracking-[0.3em] uppercase text-red-500 mt-1">Cultural
-                            Intelligence</p>
-                    </div>
-                </div>
-                <!-- James Rex -->
-                <div class="aspect-[3/4] bg-slate-900 rounded-3xl overflow-hidden group relative">
-                    <img src="./james-rex.jpg" alt="James Rex"
-                        class="w-full h-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-105">
-                    <div
-                        class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-90">
-                    </div>
-                    <div class="absolute bottom-6 left-6 text-white text-left">
-                        <h4 class="text-xl font-black italic uppercase leading-tight">JAMES REX</h4>
-                        <p class="text-[9px] font-bold tracking-[0.3em] uppercase text-blue-500 mt-1">Political
-                            Expertise</p>
-                    </div>
-                </div>
-                <!-- Paul Taylor -->
-                <div class="aspect-[3/4] bg-slate-900 rounded-3xl overflow-hidden group relative">
-                    <img src="https://i.imgur.com/JytYMZX.jpg" alt="Paul Taylor"
-                        class="w-full h-full object-cover grayscale transition duration-700 group-hover:grayscale-0 group-hover:scale-105">
-                    <div
-                        class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-90">
-                    </div>
-                    <div class="absolute bottom-6 left-6 text-white text-left">
-                        <h4 class="text-xl font-black italic uppercase leading-tight">PAUL TAYLOR</h4>
-                        <p class="text-[9px] font-bold tracking-[0.3em] uppercase text-red-500 mt-1">Visionary</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <!-- Footer -->
-    <footer class="py-12 bg-slate-900 text-white">
-        <div class="max-w-2xl mx-auto px-6">
-            <div class="flex flex-col gap-10 md:gap-6">
-                <!-- Row 1: Logo and Manifesto -->
-                <div class="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-16">
-                    <div class="text-2xl md:text-4xl font-black italic uppercase tracking-tighter">
-                        <span class="text-blue-500">AMERICA</span><span class="text-red-600">HOUSE</span>
-                    </div>
-                    <button class="tech-patriot-btn rounded-2xl scale-90"
-                        onclick="window.location.href='manifesto.html'">
-                        <div class="scan-lines-overlay"></div>
-                        <div class="btn-glow"></div>
-                        <div class="corner corner-tl"></div>
-                        <div class="corner corner-tr"></div>
-                        <div class="corner corner-bl"></div>
-                        <div class="corner corner-br"></div>
-                        <div class="shimmer"></div>
-                        <span class="relative z-10">READ THE MANIFESTO</span>
-                    </button>
-                </div>
-
-                <!-- Row 2: Socials and Kingsfoil -->
-                <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-[16vw]">
-                    <div class="flex items-center gap-8">
-                        <a href="https://x.com/americahouse_" target="_blank"
-                            class="transition transform hover:scale-105 bg-white/90 rounded-md p-2"
-                            aria-label="X (Twitter)">
-                            <img src="twitter.png" alt="X" class="h-5 md:h-6 object-contain">
-                        </a>
-                        <a href="https://americahousehq.tumblr.com/" target="_blank"
-                            class="transition transform hover:scale-105 bg-white/90 rounded-md p-2" aria-label="Tumblr">
-                            <img src="tumblr.png" alt="Tumblr" class="h-5 md:h-6 object-contain">
-                        </a>
-                    </div>
-                    <a href="https://www.kingsfoil.ai/" target="_blank" class="hover:opacity-80 transition transform">
-                        <img src="kingfoil-img.jpg" alt="Kingsfoil AI"
-                            class="h-20 md:h-20 w-auto rounded-xl shadow-2xl">
-                    </a>
-                </div>
-
-                <!-- Footer Bottom -->
-                <div class="text-center pt-4 md:pt-8 border-t border-white/5 mt-0 md:mt-6">
-                    <p class="text-slate-500 font-black text-[10px] md:text-xs uppercase tracking-[0.5em] mb-6">
-                        Sovereignty // Legacy // Action</p>
-                    <p class="text-[8px] text-slate-600 font-black uppercase tracking-[0.4em]">© 2026 America House
-                        Operations Group. Site-01 Active.</p>
-                </div>
-            </div>
         </div>
     </footer>
-    </div>
-    </footer>
+
+    <script>
+        function toggleModal(show) {
+            const modal = document.getElementById('enlist-modal');
+            modal.classList.toggle('active', show);
+        }
+        
+        function toggleVideo(container) {
+            const video = container.querySelector('video');
+            const overlay = container.querySelector('.play-overlay');
+            
+            if (video.paused) {
+                video.play();
+                overlay.style.opacity = '0';
+                video.classList.remove('grayscale');
+            } else {
+                video.pause();
+                overlay.style.opacity = '1';
+                video.classList.add('grayscale');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const loaderWrapper = document.getElementById('loader-wrapper');
+            const loaderBar = document.getElementById('loader-bar');
+            const loaderStatus = document.getElementById('loader-status');
+            const body = document.body;
+
+            const bootSequence = [
+                "Establishing secure connection...",
+                "Bypassing legacy media filters...",
+                "Awakening regional nodes...",
+                "Connecting digital frontlines...",
+                "Igniting the core...",
+                "Revolution is live."
+            ];
+
+            let currentStep = 0;
+            let progress = 0;
+            
+            const totalLoadTime = 4900; 
+            const intervalTime = 50; 
+            const steps = totalLoadTime / intervalTime;
+            const progressIncrement = 100 / steps;
+            const textChangeInterval = Math.floor(steps / bootSequence.length);
+
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*!<>{}';
+            let scrambleInterval;
+
+            const updateTextWithScramble = (newText) => {
+                if(scrambleInterval) clearInterval(scrambleInterval);
+                let iterations = 0;
+                scrambleInterval = setInterval(() => {
+                    if(loaderStatus) {
+                        loaderStatus.innerText = newText.split('').map((char, index) => {
+                            if (index < iterations) return newText[index];
+                            return chars[Math.floor(Math.random() * chars.length)];
+                        }).join('');
+                    }
+                    if (iterations >= newText.length) clearInterval(scrambleInterval);
+                    iterations += 1/2; 
+                }, 30);
+            };
+
+            const loadInterval = setInterval(() => {
+                progress += progressIncrement;
+                currentStep++;
+
+                if (progress <= 100 && loaderBar) {
+                    loaderBar.style.width = `${progress}%`;
+                }
+
+                if (currentStep % textChangeInterval === 0 && (currentStep / textChangeInterval) < bootSequence.length) {
+                    const textIndex = Math.floor(currentStep / textChangeInterval);
+                    updateTextWithScramble(bootSequence[textIndex]);
+                }
+
+                if (progress >= 100) {
+                    clearInterval(loadInterval);
+                    if(scrambleInterval) clearInterval(scrambleInterval);
+                    if(loaderStatus) loaderStatus.innerText = bootSequence[bootSequence.length - 1]; 
+                    
+                    const videoLoader = document.getElementById('video-loader');
+                    if(videoLoader) {
+                        videoLoader.classList.add('explode-animation');
+                    }
+                    
+                    const loaderContent = document.querySelector('.loader-content');
+                    if(loaderContent) {
+                        loaderContent.style.transition = 'opacity 0.4s ease';
+                        loaderContent.style.opacity = '0';
+                    }
+                    
+                    setTimeout(() => {
+                        if(loaderWrapper) {
+                            loaderWrapper.classList.add('fade-out');
+                        }
+                        body.classList.remove('loading');
+                        
+                        setTimeout(() => {
+                            if(loaderWrapper) {
+                                loaderWrapper.style.display = 'none';
+                            }
+                        }, 800); 
+                    }, 600); 
+                }
+            }, intervalTime);
+            
+            updateTextWithScramble(bootSequence[0]);
+        });
+    </script>
 
     <!-- Firebase Integration -->
     <script type="module">
@@ -1095,8 +845,6 @@
         import { getFirestore, doc, setDoc, onSnapshot, collection, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         import { firebaseConfig } from "./firebase-config.js";
-
-        const appId = 'america-house-alpha';
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
@@ -1127,8 +875,7 @@
             const q = query(collection(db, "america-co"));
             onSnapshot(q, (snapshot) => {
                 const count = snapshot.size + 14200;
-                const counterEls = document.querySelectorAll('.live-enlistment-count');
-                counterEls.forEach(el => {
+                document.querySelectorAll('.live-enlistment-count').forEach(el => {
                     el.innerText = `JOIN THE FRONT: ${count.toLocaleString()} ACTIVE ENLISTMENTS`;
                 });
             });
@@ -1145,7 +892,7 @@
             if (!currentUser) return;
 
             submitBtn.disabled = true;
-            submitBtn.innerText = "Processing...";
+            submitBtn.innerText = "Transmitting to Site-01...";
 
             try {
                 await setDoc(doc(db, "america-co", currentUser.uid), {
@@ -1164,8 +911,9 @@
                     toggleModal(false);
                     document.getElementById('enlistment-form').classList.remove('hidden');
                     document.getElementById('success-msg').classList.add('hidden');
+                    document.getElementById('enlistment-form').reset();
                     submitBtn.disabled = false;
-                    submitBtn.innerText = "Confirm Enlistment";
+                    submitBtn.innerText = "Submit to Record";
                 }, 3000);
 
             } catch (err) {
@@ -1176,295 +924,6 @@
         });
 
         initAuth();
-
-        // Premium Loading Screen Animation with GSAP
-        const dismissLoader = () => {
-            const loader = document.getElementById('loading-screen');
-            if (loader) loader.classList.add('slide-up');
-        };
-
-        window.addEventListener('load', async () => {
-            const loaderFailsafe = setTimeout(() => {
-                console.warn("Loader failsafe triggered.");
-                dismissLoader();
-            }, 8000);
-
-            let gsap;
-            try {
-                ({ gsap } = await import("https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"));
-            } catch (err) {
-                console.error("GSAP failed to load. Dismissing loader.", err);
-                clearTimeout(loaderFailsafe);
-                dismissLoader();
-                return;
-            }
-
-            const tl = gsap.timeline();
-
-            // 0. Initial States & Immediate Hud appearance
-            tl.set(".mission-phrase", { opacity: 1 });
-            tl.to(".mission-phrase", {
-                opacity: 0.3,
-                stagger: {
-                    each: 0.5,
-                    repeat: -1,
-                    yoyo: true
-                },
-                duration: 0.2
-            });
-
-            // 1. Grid and Ghost are already partially/fully visible from CSS
-            // We just animate them to their final full opacity
-            tl.to([".blueprint-grid", ".mansion-ghost"], {
-                opacity: 1,
-                duration: 1,
-                ease: "power1.out"
-            }, 0);
-
-            // 2. Structural Drawing Sequence
-            // Initialize all paths (including those inside groups)
-            tl.set(".draw-path path, path.draw-path", {
-                opacity: 1,
-                fill: "rgba(255,255,255,0)",
-                strokeDasharray: (i, target) => target.getTotalLength(),
-                strokeDashoffset: (i, target) => target.getTotalLength()
-            });
-
-
-            // Foundation & Steps
-            tl.to(".arch-step", {
-                strokeDashoffset: 0,
-                duration: 0.2,
-                stagger: 0.03,
-                ease: "power2.inOut"
-            });
-
-
-            // 6 Columns (Rising)
-            tl.to(".arch-column", {
-                strokeDashoffset: 0,
-                duration: 0.35,
-                stagger: 0.02,
-                ease: "power1.out"
-            }, "-=0.05");
-
-            // Windows (Refined Timing)
-            tl.to(".arch-window-top path", {
-                strokeDashoffset: 0,
-                duration: 0.15,
-                stagger: 0.015,
-                ease: "power2.inOut"
-            }, "-=0.2");
-
-            tl.to(".arch-window-bottom path", {
-                strokeDashoffset: 0,
-                duration: 0.15,
-                stagger: 0.015,
-                ease: "power2.inOut"
-            }, "-=0.1");
-
-            // Central Door
-            tl.to(".arch-door", {
-                strokeDashoffset: 0,
-                duration: 0.2,
-                ease: "power1.inOut"
-            }, "-=0.05");
-
-            // Side Wings
-            tl.to(".arch-wing", {
-                strokeDashoffset: 0,
-                duration: 0.2,
-                stagger: 0.05,
-                ease: "power1.inOut"
-            }, "-=0.05");
-
-            // Portico Roof (Pediment)
-            tl.to(".arch-roof", {
-                strokeDashoffset: 0,
-                duration: 0.3,
-                ease: "power2.inOut"
-            }, "-=0.15");
-
-            // Stage 2: Solidifying (White Fill)
-            // This happens ONLY after the structural drawing is complete
-            tl.to(".draw-path path, path.draw-path", {
-                fill: "rgba(255,255,255,0.04)",
-                duration: 0.4,
-                ease: "power1.inOut"
-            }, "+=0.05");
-
-            tl.to(".arch-window-top path, .arch-window-bottom path", {
-                fill: "rgba(255,255,255,0.45)",
-                duration: 0.4,
-                ease: "power2.inOut"
-            }, "<"); // Sync with the main fill
-
-            // Stage 3: Activation (Red Finale)
-            // Starts strictly AFTER the fills are 100% complete
-            tl.to(".pulse-line", {
-                opacity: 1,
-                strokeDashoffset: -600,
-                duration: 0.6,
-                repeat: -1,
-                ease: "none"
-            }, "+=0.1");
-
-            tl.to(".mansion-svg", {
-                stroke: "#E63946",
-                duration: 0.05,
-                repeat: 5,
-                yoyo: true,
-                repeatDelay: 0.1
-            }, "<");
-
-            // Synchronization: 100% Counter & Final Exit
-            const percTarget = document.getElementById('loader-perc');
-            const counter = { val: 0 };
-
-            tl.to(counter, {
-                val: 100,
-                duration: 2.5,
-                ease: "power1.inOut",
-                onUpdate: () => {
-                    let displayVal = Math.floor(counter.val);
-                    if (Math.random() > 0.98) {
-                        displayVal = Math.floor(Math.random() * 100);
-                    }
-                    percTarget.innerText = `${displayVal.toString().padStart(2, '0')}%`;
-                },
-                onComplete: () => {
-                    percTarget.innerText = "100%";
-                }
-            }, 0);
-
-            // 6. Intense Glitch animation for text (starts immediately)
-            const glitchTimeline = gsap.timeline({ repeat: -1 });
-            glitchTimeline.to(".glitch-text", {
-                duration: 0.1,
-                skewX: 10,
-                ease: "none"
-            })
-                .to(".glitch-text", {
-                    duration: 0.1,
-                    skewX: 0,
-                    ease: "none"
-                })
-                .to(".glitch-text::before", {
-                    duration: 0.1,
-                    x: () => Math.random() * 4 - 2,
-                    y: () => Math.random() * 4 - 2,
-                    ease: "none"
-                }, 0)
-                .to(".glitch-text::after", {
-                    duration: 0.1,
-                    x: () => Math.random() * 4 - 2,
-                    y: () => Math.random() * 4 - 2,
-                    ease: "none"
-                }, 0);
-
-            // 8. Tech-Patriot Button Interactions
-            const tpBtn = document.querySelector('.tech-patriot-btn');
-            if (tpBtn) {
-                // Shimmer Loop
-                gsap.to(tpBtn.querySelector('.shimmer'), {
-                    left: '150%',
-                    duration: 1,
-                    repeat: -1,
-                    repeatDelay: 2,
-                    ease: "power2.inOut"
-                });
-
-                // Magnetic Hover
-                document.addEventListener('mousemove', (e) => {
-                    const rect = tpBtn.getBoundingClientRect();
-                    const btnX = rect.left + rect.width / 2;
-                    const btnY = rect.top + rect.height / 2;
-
-                    const dist = Math.hypot(e.clientX - btnX, e.clientY - btnY);
-
-                    if (dist < 80) {
-                        const x = (e.clientX - btnX) * 0.05;
-                        const y = (e.clientY - btnY) * 0.05;
-                        gsap.to(tpBtn, {
-                            x: x,
-                            y: y,
-                            duration: 0.4,
-                            ease: "power2.out"
-                        });
-                    } else {
-                        gsap.to(tpBtn, {
-                            x: 0,
-                            y: 0,
-                            duration: 0.6,
-                            ease: "power3.out"
-                        });
-                    }
-                });
-            }
-
-            // 7. FINAL EXIT TRANSITION
-            setTimeout(() => {
-                clearTimeout(loaderFailsafe);
-                dismissLoader();
-            }, 2500);
-
-
-
-
-        });
-    </script>
-
-    <script>
-        function toggleModal(show) {
-            const modal = document.getElementById('enlist-modal');
-            modal.classList.toggle('active', show);
-        }
-
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const hamburger = document.getElementById('hamburger-icon');
-            menu.classList.toggle('active');
-
-            // Toggle hamburger icon animation
-            const spans = hamburger.querySelectorAll('span');
-            if (menu.classList.contains('active')) {
-                spans[0].style.transform = "rotate(45deg) translate(5px, 5px)";
-                spans[0].style.background = "#fff";
-                spans[1].style.opacity = "0";
-                spans[2].style.transform = "rotate(-45deg) translate(7px, -7px)";
-                spans[2].style.background = "#fff";
-            } else {
-                spans[0].style.transform = "none";
-                spans[0].style.background = "#0f172a";
-                spans[1].style.opacity = "1";
-                spans[2].style.transform = "none";
-                spans[2].style.background = "#0f172a";
-            }
-        }
-
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('nav-pill');
-            if (window.scrollY > 100) {
-                nav.classList.add('scale-90', 'shadow-2xl');
-            } else {
-                nav.classList.remove('scale-90', 'shadow-2xl');
-            }
-        });
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('opacity-100', 'translate-y-0');
-                    entry.target.classList.remove('opacity-0', 'translate-y-10');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('section').forEach(section => {
-            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
-            observer.observe(section);
-        });
     </script>
 </body>
-
 </html>
