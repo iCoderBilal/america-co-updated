@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>America House | The Compound — Gallery</title>
+    <link rel="icon" type="image/jpg" href="favicon.jpg">
+
+    <meta name="description" content="Explore the America House compound — 938 Peacock Station Rd, McLean, Virginia. A neoclassical estate serving as the headquarters for a digital uprising.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.america.co/gallery.html">
+    <meta property="og:title" content="America House — The Compound Gallery">
+    <meta property="og:description" content="Explore the America House compound — a neoclassical estate in McLean, Virginia.">
+    <meta property="og:image" content="https://www.america.co/images/44cafcc234938fa6f5ef96d3f9fd1729-cc_ft_960.webp">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@400;600;700;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red-brand: #e62020;
+            --navy-brand: #0a1128;
+            --blue-accent: #1e3a8a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #0a1128;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-logo {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        #hamburger-btn.menu-open .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        #hamburger-btn.menu-open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        #hamburger-btn.menu-open .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .gallery-grid {
+            columns: 1;
+            column-gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .gallery-grid { columns: 2; }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid { columns: 3; }
+        }
+
+        @media (min-width: 1400px) {
+            .gallery-grid { columns: 4; }
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid rgba(0,0,0,0.06);
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--red-brand);
+            transform: scale(1.01);
+            box-shadow: 0 8px 30px rgba(230, 32, 32, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(20%) contrast(1.05);
+            transition: filter 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%) contrast(1);
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 20, 0.97);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            cursor: zoom-out;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border: 3px solid rgba(255,255,255,0.1);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.8);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(230, 32, 32, 0.8);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--red-brand);
+        }
+
+        .lightbox-prev { left: 1rem; }
+        .lightbox-next { right: 1rem; }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .lightbox-close:hover {
+            background: var(--red-brand);
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .hero-gallery {
+            position: relative;
+            height: 80vh;
+            min-height: 550px;
+            overflow: hidden;
+        }
+
+        .hero-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3) contrast(1.1);
+        }
+
+        .hero-gallery-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .property-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(230, 32, 32, 0.9);
+            padding: 0.4rem 1rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .partners-section {
+            padding: 2rem 0 2.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .partners-label {
+            text-align: center;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.28em;
+            color: rgba(255, 255, 255, 0.55);
+            margin: 0 0 1.25rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            justify-items: center;
+            align-items: center;
+            gap: 0.75rem 1.5rem;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .partner-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 56px;
+            padding: 0;
+            text-decoration: none;
+            transition: transform 0.22s ease, opacity 0.22s ease;
+        }
+
+        .partner-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .partner-item img {
+            max-height: 52px;
+            max-width: 180px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            transition: filter 0.22s ease;
+        }
+
+        .partner-item:hover img {
+            filter: drop-shadow(0 4px 14px rgba(255, 255, 255, 0.15));
+        }
+
+        .partners-row-center {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            justify-items: center;
+            align-items: center;
+            gap: 0.75rem 2rem;
+            width: 100%;
+            max-width: 780px;
+            margin: 0.25rem auto 0;
+        }
+
+        .partners-row-center .partner-item {
+            width: auto;
+            height: 52px;
+        }
+
+        .partner-item img[alt="Vote Impact"] { max-height: 46px; max-width: 180px; }
+        .partner-item img[alt="Impactline"] { max-height: 38px; max-width: 150px; }
+        .partner-item img[alt="Election Agency"] { max-height: 56px; max-width: 260px; }
+        .partner-item img[alt*="Kingsfoil"] { max-height: 50px; max-width: 160px; }
+        .partner-item img[alt="Pres2028.com"] { max-height: 44px; max-width: 200px; }
+        .partner-item img[alt="DIA"] { max-height: 50px; max-width: 80px; }
+        .partner-item img[alt="Pollitician.org"] { max-height: 44px; max-width: 200px; }
+
+        @keyframes partners-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .partners-marquee {
+            display: none;
+            overflow: hidden;
+            width: 100%;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+        }
+
+        .partners-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: partners-scroll 24s linear infinite;
+        }
+
+        .partners-track .pm-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            width: 180px;
+            height: 76px;
+            padding: 0 0.75rem;
+            text-decoration: none;
+        }
+
+        .partners-track .pm-item img {
+            max-height: 36px;
+            max-width: 130px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .partners-track .pm-item img[alt="Election Agency"] { max-height: 52px; max-width: 220px; }
+        .partners-track .pm-item img[alt*="Kingsfoil"] { max-height: 48px; max-width: 140px; }
+        .partners-track .pm-item img[alt="DIA"] { max-height: 56px; max-width: 72px; }
+        .partners-track .pm-item img[alt="Vote Impact"] { max-height: 42px; max-width: 150px; }
+        .partners-track .pm-item img[alt="Pres2028.com"] { max-height: 32px; max-width: 150px; }
+        .partners-track .pm-item img[alt="Impactline"] { max-height: 32px; max-width: 120px; }
+        .partners-track .pm-item img[alt="Pollitician.org"] { max-height: 40px; max-width: 160px; }
+
+        @media (max-width: 768px) {
+            .partners-grid { display: none; }
+            .partners-marquee { display: block; }
+            .partners-section { padding: 1.5rem 0 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
+        <div class="hidden lg:flex items-center gap-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="index.html#compound" class="hover:text-[#0a1128] transition">Compound</a>
+            <a href="index.html#interiors" class="hover:text-[#0a1128] transition">Interiors</a>
+        </div>
+
+        <a href="index.html" class="flex lg:hidden items-center gap-2">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-6 sm:h-8 w-auto flex-shrink-0">
+            <div class="text-lg sm:text-2xl font-logo font-black tracking-tighter whitespace-nowrap">
+                <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
+            </div>
+        </a>
+
+        <a href="index.html" class="hidden lg:flex items-center gap-3 absolute left-1/2 transform -translate-x-1/2">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-10 w-auto flex-shrink-0">
+            <div class="text-3xl font-logo font-black tracking-tighter whitespace-nowrap">
+                <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
+            </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-6 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="gallery.html" class="text-[#0a1128]">Gallery</a>
+            <a href="civictech.html" class="hover:text-[#0a1128] transition">Civic Tech</a>
+            <a href="index.html#council" class="hover:text-[#0a1128] transition">Council</a>
+            <a href="index.html" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-6 py-2 font-bold text-[10px] uppercase tracking-widest transition shadow-sm">ENLIST</a>
+        </div>
+
+        <button onclick="toggleMobileMenu()" id="hamburger-btn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]">
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="index.html#compound" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Compound</a>
+            <a href="index.html#interiors" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Interiors</a>
+            <a href="gallery.html" class="text-2xl font-editorial font-black tracking-tight text-[#e62020]">Gallery</a>
+            <a href="civictech.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Civic Tech</a>
+            <a href="index.html#council" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Council</a>
+            <a href="manifesto.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Manifesto</a>
+            <div class="w-12 h-[2px] bg-slate-200 my-2"></div>
+            <a href="index.html" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-10 py-4 font-bold text-xs uppercase tracking-widest transition">Sign The Ledger</a>
+        </div>
+    </div>
+
+    <section class="hero-gallery">
+        <img src="images/44cafcc234938fa6f5ef96d3f9fd1729-cc_ft_960.webp" alt="America House Exterior">
+        <div class="hero-gallery-overlay">
+            <div class="property-badge">Classified Compound</div>
+            <h1 class="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-editorial font-black tracking-tighter leading-[0.85] mb-6 text-white">THE<br>COMPOUND</h1>
+            <p class="text-sm md:text-lg text-white/80 max-w-lg font-medium mt-4">938 Peacock Station Rd &mdash; McLean, Virginia</p>
+            <p class="text-[10px] text-white/40 uppercase tracking-[0.3em] font-bold mt-3">34 Declassified Views</p>
+        </div>
+    </section>
+
+    <section class="max-w-[1600px] mx-auto px-3 md:px-6 py-12 md:py-20">
+
+        <div class="gallery-grid" id="gallery-grid">
+            <div class="gallery-item" data-category="exterior" onclick="openLightbox(0)">
+                <img src="images/44cafcc234938fa6f5ef96d3f9fd1729-cc_ft_960.webp" alt="Estate Exterior — Twilight" loading="eager">
+            </div>
+            <div class="gallery-item" data-category="exterior" onclick="openLightbox(1)">
+                <img src="images/1e98743ec0e2319adb6299ee4bc8dc2d-uncropped_scaled_within_1536_1152.webp" alt="Estate Grounds" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(2)">
+                <img src="images/f9e6653a8e488f57f0e71090ff98c986-uncropped_scaled_within_1536_1152.webp" alt="Grand Interior" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(3)">
+                <img src="images/370137ac347f1b0bd2a0ef8814f2120b-uncropped_scaled_within_1536_1152.webp" alt="Strategic Chambers" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(4)">
+                <img src="images/47fa5e5fa872dfcf4251d26e16807877-uncropped_scaled_within_1536_1152.webp" alt="Operations Wing" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="exterior" onclick="openLightbox(5)">
+                <img src="images/1d6e7213c9495122c741008a9845d7e0-uncropped_scaled_within_1536_1152.webp" alt="Compound Approach" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(6)">
+                <img src="images/49b2da45244439e095558522d7a2e416-uncropped_scaled_within_1536_1152.webp" alt="Command Suite" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(7)">
+                <img src="images/cc5e5ad118030acfa11b1e7d917241f7-uncropped_scaled_within_1536_1152.webp" alt="Executive Quarters" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(8)">
+                <img src="images/00b24faeb54ed730b608a66a03981568-uncropped_scaled_within_1536_1152.webp" alt="Communications Hub" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(9)">
+                <img src="images/cfabc1e3b500d68fa399dbec17620de8-uncropped_scaled_within_1536_1152.webp" alt="Media Production Bay" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(10)">
+                <img src="images/43138f448b654b584241bba96c6395a6-uncropped_scaled_within_1536_1152.webp" alt="Studio Complex" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(11)">
+                <img src="images/b4ba5c3b8974f125bbb4bb362a9184d6-uncropped_scaled_within_1536_1152.webp" alt="Residential Wing" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(12)">
+                <img src="images/431a24e722352aca2f2f55d308d68c01-uncropped_scaled_within_1536_1152.webp" alt="Council Chamber" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(13)">
+                <img src="images/aeca95625a3bfdf29a6c89f5014dda80-uncropped_scaled_within_1536_1152.webp" alt="War Room Annex" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(14)">
+                <img src="images/8420fe517962716f070022ca2b56b4c0-uncropped_scaled_within_1536_1152.webp" alt="Intelligence Center" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(15)">
+                <img src="images/1b14f149e0bed40fca233a0dd07283db-uncropped_scaled_within_1536_1152.webp" alt="Archive Room" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(16)">
+                <img src="images/d4e9b64ff83299e4ff224d1f141eee79-uncropped_scaled_within_1536_1152.webp" alt="Broadcast Suite" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(17)">
+                <img src="images/106ec8cbb195245e72ee21a991cc2cce-uncropped_scaled_within_1536_1152.webp" alt="Operations Floor" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(18)">
+                <img src="images/cf7d5a6e6f1f1c15151fd0f747344c13-uncropped_scaled_within_1536_1152.webp" alt="Situation Room" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(19)">
+                <img src="images/57e059a8aa51d5c745fbec8201b723f7-uncropped_scaled_within_1536_1152.webp" alt="Digital Arsenal" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(20)">
+                <img src="images/aadb23daf502945e28aa1d6610122753-uncropped_scaled_within_1536_1152.webp" alt="Logistics Wing" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(21)">
+                <img src="images/4166dc19b61036d38f64504398840947-uncropped_scaled_within_1536_1152.webp" alt="Planning Complex" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(22)">
+                <img src="images/d4b7f986a2619f5dcdbe9e5f0477b01a-uncropped_scaled_within_1536_1152.webp" alt="Tactical Corridor" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(23)">
+                <img src="images/9c697c74d55c474c9f225c8572d8348d-uncropped_scaled_within_1536_1152.webp" alt="Secure Wing" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(24)">
+                <img src="images/f28ba47ee148137d794f5a606a7d521b-uncropped_scaled_within_1536_1152.webp" alt="Command Post" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(25)">
+                <img src="images/7c4ef064cbfddcbfdcc9112de2ef1072-uncropped_scaled_within_1536_1152.webp" alt="Strategic Office" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(26)">
+                <img src="images/0c40f9fdf5dccc2a0d390a9622c0ede0-uncropped_scaled_within_1536_1152.webp" alt="Operations Suite" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="exterior" onclick="openLightbox(27)">
+                <img src="images/a18c9de7ef90a7e69e6b0323c935438a-uncropped_scaled_within_1536_1152.webp" alt="Estate Perimeter" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(28)">
+                <img src="images/6c26a89a08ee27b6387e2928472a7b01-uncropped_scaled_within_1536_1152.webp" alt="Briefing Room" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(29)">
+                <img src="images/7d6612fe31007b7634d69b2b345c09b0-uncropped_scaled_within_1536_1152.webp" alt="Comm Station" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="interior" onclick="openLightbox(30)">
+                <img src="images/eedb4cd5c7f428192a9c45ace619e0f9-uncropped_scaled_within_1536_1152.webp" alt="Assembly Hall" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="exterior" onclick="openLightbox(31)">
+                <img src="images/60b0b2764adf007d207159fd92f8b735-uncropped_scaled_within_1536_1152.webp" alt="Compound Grounds" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="exterior" onclick="openLightbox(32)">
+                <img src="images/b90c67c064defc204d453b2c219c3a18-uncropped_scaled_within_1536_1152.webp" alt="Entry Gate" loading="lazy">
+            </div>
+            <div class="gallery-item" data-category="exterior" onclick="openLightbox(33)">
+                <img src="images/1a0d435253f53f1f8eb2b736c668e04e-uncropped_scaled_within_1536_1152.webp" alt="Aerial Overview" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <section id="coalition" class="bg-[#0a1128] text-white">
+        <div class="max-w-[1400px] mx-auto px-6 partners-section">
+            <p class="partners-label">Coalition Ecosystem</p>
+            <div class="partners-grid">
+                <a href="https://www.pres2028.com/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Pres2028">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1783109083/logo_lxohtw_aenm2f.png" alt="Pres2028.com" loading="lazy">
+                </a>
+                <a href="https://www.kingsfoil.ai/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Kingsfoil">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771555/kingfoil_pq2kbs.png" alt="Kingsfoil — Palantir for the People" loading="lazy">
+                </a>
+                <a href="https://www.election.org/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Election Agency">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/election.org_dif9cr.png" alt="Election Agency" loading="lazy">
+                </a>
+                <a href="https://www.dia.wiki/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="DIA">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/dia_dnanyn.png" alt="DIA" loading="lazy">
+                </a>
+                <div class="partners-row-center">
+                    <a href="https://www.impactline.org/?country=us" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Impactline">
+                        <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/impactline_hmv5lp.png" alt="Impactline" loading="lazy">
+                    </a>
+                    <a href="https://www.voteimpact.org/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Vote Impact">
+                        <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771557/vote-impact_ebia2c.png" alt="Vote Impact" loading="lazy">
+                    </a>
+                    <a href="https://www.pollitician.org/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Pollitician.org">
+                        <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780934027/pllitician.org_tgmnmy.png" alt="Pollitician.org" loading="lazy">
+                    </a>
+                </div>
+            </div>
+
+            <div class="partners-marquee" aria-hidden="true">
+                <div class="partners-track">
+                    <a href="https://www.pres2028.com/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1783109083/logo_lxohtw_aenm2f.png" alt="Pres2028.com"></a>
+                    <a href="https://www.kingsfoil.ai/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771555/kingfoil_pq2kbs.png" alt="Kingsfoil — Palantir for the People"></a>
+                    <a href="https://www.election.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/election.org_dif9cr.png" alt="Election Agency"></a>
+                    <a href="https://www.dia.wiki/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/dia_dnanyn.png" alt="DIA"></a>
+                    <a href="https://www.impactline.org/?country=us" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/impactline_hmv5lp.png" alt="Impactline"></a>
+                    <a href="https://www.voteimpact.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771557/vote-impact_ebia2c.png" alt="Vote Impact"></a>
+                    <a href="https://www.pollitician.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780934027/pllitician.org_tgmnmy.png" alt="Pollitician.org"></a>
+                    <a href="https://www.pres2028.com/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1783109083/logo_lxohtw_aenm2f.png" alt="Pres2028.com"></a>
+                    <a href="https://www.kingsfoil.ai/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771555/kingfoil_pq2kbs.png" alt="Kingsfoil — Palantir for the People"></a>
+                    <a href="https://www.election.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/election.org_dif9cr.png" alt="Election Agency"></a>
+                    <a href="https://www.dia.wiki/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/dia_dnanyn.png" alt="DIA"></a>
+                    <a href="https://www.impactline.org/?country=us" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/impactline_hmv5lp.png" alt="Impactline"></a>
+                    <a href="https://www.voteimpact.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771557/vote-impact_ebia2c.png" alt="Vote Impact"></a>
+                    <a href="https://www.pollitician.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780934027/pllitician.org_tgmnmy.png" alt="Pollitician.org"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0a1128] text-white py-16 border-t-8 border-[#e62020]">
+        <div class="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                 <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-10 w-auto brightness-0 invert">
+                 <div class="text-3xl font-logo font-black tracking-tighter">
+                    <span class="text-[#e62020]">AMERICA</span><span class="text-white">HOUSE</span>
+                 </div>
+            </div>
+            
+            <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <a href="manifesto.html" class="hover:text-white transition">The Manifesto</a>
+                <a href="gallery.html" class="hover:text-white transition">Gallery</a>
+                <a href="civictech.html" class="hover:text-white transition">Civic Tech</a>
+            </div>
+            
+            <div class="text-center md:text-right">
+                <p class="text-[9px] text-slate-500 font-bold uppercase tracking-widest">
+                    &copy; 2026 America House Operations Group.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+        <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(event, -1)">&#8249;</button>
+        <img id="lightbox-img" src="" alt="Gallery Image">
+        <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(event, 1)">&#8250;</button>
+        <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('hamburger-btn');
+            const isOpen = !menu.classList.contains('translate-x-full');
+            
+            if (isOpen) {
+                menu.classList.add('translate-x-full');
+                btn.classList.remove('menu-open');
+                document.body.style.overflow = '';
+            } else {
+                menu.classList.remove('translate-x-full');
+                btn.classList.add('menu-open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        const galleryImages = [
+            'images/44cafcc234938fa6f5ef96d3f9fd1729-cc_ft_960.webp',
+            'images/1e98743ec0e2319adb6299ee4bc8dc2d-uncropped_scaled_within_1536_1152.webp',
+            'images/f9e6653a8e488f57f0e71090ff98c986-uncropped_scaled_within_1536_1152.webp',
+            'images/370137ac347f1b0bd2a0ef8814f2120b-uncropped_scaled_within_1536_1152.webp',
+            'images/47fa5e5fa872dfcf4251d26e16807877-uncropped_scaled_within_1536_1152.webp',
+            'images/1d6e7213c9495122c741008a9845d7e0-uncropped_scaled_within_1536_1152.webp',
+            'images/49b2da45244439e095558522d7a2e416-uncropped_scaled_within_1536_1152.webp',
+            'images/cc5e5ad118030acfa11b1e7d917241f7-uncropped_scaled_within_1536_1152.webp',
+            'images/00b24faeb54ed730b608a66a03981568-uncropped_scaled_within_1536_1152.webp',
+            'images/cfabc1e3b500d68fa399dbec17620de8-uncropped_scaled_within_1536_1152.webp',
+            'images/43138f448b654b584241bba96c6395a6-uncropped_scaled_within_1536_1152.webp',
+            'images/b4ba5c3b8974f125bbb4bb362a9184d6-uncropped_scaled_within_1536_1152.webp',
+            'images/431a24e722352aca2f2f55d308d68c01-uncropped_scaled_within_1536_1152.webp',
+            'images/aeca95625a3bfdf29a6c89f5014dda80-uncropped_scaled_within_1536_1152.webp',
+            'images/8420fe517962716f070022ca2b56b4c0-uncropped_scaled_within_1536_1152.webp',
+            'images/1b14f149e0bed40fca233a0dd07283db-uncropped_scaled_within_1536_1152.webp',
+            'images/d4e9b64ff83299e4ff224d1f141eee79-uncropped_scaled_within_1536_1152.webp',
+            'images/106ec8cbb195245e72ee21a991cc2cce-uncropped_scaled_within_1536_1152.webp',
+            'images/cf7d5a6e6f1f1c15151fd0f747344c13-uncropped_scaled_within_1536_1152.webp',
+            'images/57e059a8aa51d5c745fbec8201b723f7-uncropped_scaled_within_1536_1152.webp',
+            'images/aadb23daf502945e28aa1d6610122753-uncropped_scaled_within_1536_1152.webp',
+            'images/4166dc19b61036d38f64504398840947-uncropped_scaled_within_1536_1152.webp',
+            'images/d4b7f986a2619f5dcdbe9e5f0477b01a-uncropped_scaled_within_1536_1152.webp',
+            'images/9c697c74d55c474c9f225c8572d8348d-uncropped_scaled_within_1536_1152.webp',
+            'images/f28ba47ee148137d794f5a606a7d521b-uncropped_scaled_within_1536_1152.webp',
+            'images/7c4ef064cbfddcbfdcc9112de2ef1072-uncropped_scaled_within_1536_1152.webp',
+            'images/0c40f9fdf5dccc2a0d390a9622c0ede0-uncropped_scaled_within_1536_1152.webp',
+            'images/a18c9de7ef90a7e69e6b0323c935438a-uncropped_scaled_within_1536_1152.webp',
+            'images/6c26a89a08ee27b6387e2928472a7b01-uncropped_scaled_within_1536_1152.webp',
+            'images/7d6612fe31007b7634d69b2b345c09b0-uncropped_scaled_within_1536_1152.webp',
+            'images/eedb4cd5c7f428192a9c45ace619e0f9-uncropped_scaled_within_1536_1152.webp',
+            'images/60b0b2764adf007d207159fd92f8b735-uncropped_scaled_within_1536_1152.webp',
+            'images/b90c67c064defc204d453b2c219c3a18-uncropped_scaled_within_1536_1152.webp',
+            'images/1a0d435253f53f1f8eb2b736c668e04e-uncropped_scaled_within_1536_1152.webp'
+        ];
+
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const counter = document.getElementById('lightbox-counter');
+
+            img.src = galleryImages[index];
+            counter.textContent = `${index + 1} / ${galleryImages.length}`;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(e) {
+            if (e.target === document.getElementById('lightbox') || e.target.closest('.lightbox-close')) {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function navigateLightbox(e, direction) {
+            e.stopPropagation();
+            currentIndex = (currentIndex + direction + galleryImages.length) % galleryImages.length;
+            const img = document.getElementById('lightbox-img');
+            const counter = document.getElementById('lightbox-counter');
+            img.src = galleryImages[currentIndex];
+            counter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+        }
+
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('lightbox');
+            if (!lightbox.classList.contains('active')) return;
+
+            if (e.key === 'Escape') {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            } else if (e.key === 'ArrowLeft') {
+                navigateLightbox(e, -1);
+            } else if (e.key === 'ArrowRight') {
+                navigateLightbox(e, 1);
+            }
+        });
+
+    </script>
+</body>
+</html>

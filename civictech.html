@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>America House | Civic Tech Directory</title>
+    <link rel="icon" type="image/jpg" href="favicon.jpg">
+
+    <meta name="description" content="A public directory of civic technology — the tools, platforms, and organizations building the digital infrastructure of democracy.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.america.co/civictech">
+    <meta property="og:title" content="America House — Civic Tech Directory">
+    <meta property="og:description" content="A public directory of civic technology building the digital infrastructure of democracy.">
+    <meta property="og:image" content="https://www.america.co/meta-img.jpeg?v=3">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@400;600;700;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red-brand: #e62020;
+            --navy-brand: #0a1128;
+            --blue-accent: #1e3a8a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #0a1128;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-editorial { font-family: 'Playfair Display', serif; }
+        .font-logo { font-family: 'Montserrat', sans-serif; }
+
+        #hamburger-btn.menu-open .hamburger-line:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        #hamburger-btn.menu-open .hamburger-line:nth-child(2) { opacity: 0; }
+        #hamburger-btn.menu-open .hamburger-line:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        .ct-hero {
+            background: linear-gradient(135deg, #0a1128 0%, #111a3a 55%, #1e3a8a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ct-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%);
+            -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%);
+        }
+
+        .ct-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .ct-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(10, 17, 40, 0.12);
+            border-color: var(--red-brand);
+        }
+
+        .ct-tag {
+            display: inline-block;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+        }
+
+        .filter-pill {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-pill.active {
+            background: var(--navy-brand);
+            color: #fff;
+            border-color: var(--navy-brand);
+        }
+
+        .ct-card.hidden-item { display: none; }
+    </style>
+</head>
+<body>
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
+        <div class="hidden lg:flex items-center gap-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="index.html#compound" class="hover:text-[#0a1128] transition">Compound</a>
+            <a href="index.html#interiors" class="hover:text-[#0a1128] transition">Interiors</a>
+        </div>
+
+        <a href="index.html" class="flex lg:hidden items-center gap-2">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-6 sm:h-8 w-auto flex-shrink-0">
+            <div class="text-lg sm:text-2xl font-logo font-black tracking-tighter whitespace-nowrap">
+                <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
+            </div>
+        </a>
+
+        <a href="index.html" class="hidden lg:flex items-center gap-3 absolute left-1/2 transform -translate-x-1/2">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-10 w-auto flex-shrink-0">
+            <div class="text-3xl font-logo font-black tracking-tighter whitespace-nowrap">
+                <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
+            </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="gallery.html" class="hover:text-[#0a1128] transition">Gallery</a>
+            <a href="civictech.html" class="text-[#0a1128]">Civic Tech</a>
+            <a href="index.html" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-6 py-2 font-bold text-[10px] uppercase tracking-widest transition shadow-sm">ENLIST</a>
+        </div>
+
+        <button onclick="toggleMobileMenu()" id="hamburger-btn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]">
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="index.html#compound" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Compound</a>
+            <a href="index.html#interiors" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Interiors</a>
+            <a href="gallery.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Gallery</a>
+            <a href="civictech.html" class="text-2xl font-editorial font-black tracking-tight text-[#e62020]">Civic Tech</a>
+            <a href="manifesto.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Manifesto</a>
+            <div class="w-12 h-[2px] bg-slate-200 my-2"></div>
+            <a href="index.html" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-10 py-4 font-bold text-xs uppercase tracking-widest transition">Sign The Ledger</a>
+        </div>
+    </div>
+
+    <section class="ct-hero text-white pt-36 pb-20 md:pt-44 md:pb-28 px-6">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-block bg-[#e62020] text-white text-[10px] font-bold uppercase tracking-[0.3em] px-3 py-1 mb-6">Public Directory</span>
+            <h1 class="text-5xl md:text-7xl font-editorial font-black tracking-tighter leading-[0.9] mb-6">CIVIC TECH</h1>
+            <p class="text-base md:text-xl text-white/80 font-medium max-w-2xl mx-auto leading-relaxed">
+                The tools, platforms, and organizations building the digital infrastructure of democracy. A living directory of the people and projects putting technology to work for the public.
+            </p>
+        </div>
+    </section>
+
+    <section class="max-w-[1400px] mx-auto px-4 md:px-6 -mt-10 relative z-20">
+        <div class="bg-white border border-slate-200 shadow-lg p-4 md:p-6">
+            <div class="relative">
+                <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                <input type="text" id="ct-search" oninput="applyFilters()" placeholder="Search projects, tools, or organizations..." class="w-full bg-slate-50 border border-slate-200 pl-12 pr-4 py-3 md:py-4 outline-none focus:border-[#1e3a8a] transition font-medium text-[#0a1128]">
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4" id="filter-bar">
+                <button class="filter-pill active text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full" data-filter="all" onclick="setFilter(this)">All</button>
+                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="Voting &amp; Elections" onclick="setFilter(this)">Voting &amp; Elections</button>
+                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="Transparency" onclick="setFilter(this)">Transparency</button>
+                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="Engagement" onclick="setFilter(this)">Engagement</button>
+                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="Participation" onclick="setFilter(this)">Participation</button>
+                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="Open Data" onclick="setFilter(this)">Open Data</button>
+                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="GovTech" onclick="setFilter(this)">GovTech</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-[1400px] mx-auto px-4 md:px-6 py-12 md:py-16">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-8" id="result-count"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6" id="ct-grid"></div>
+        <div id="no-results" class="hidden text-center py-24">
+            <h3 class="font-editorial font-black text-3xl text-[#0a1128] mb-2">No matches found</h3>
+            <p class="text-slate-500 font-medium">Try a different search or category.</p>
+        </div>
+    </section>
+
+
+    <section id="coalition" class="bg-[#0a1128] text-white">
+        <div class="max-w-[1400px] mx-auto px-6" style="padding: 2rem 0 2.25rem; border-top: 1px solid rgba(255,255,255,0.08);">
+            <p style="text-align:center; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.28em; color:rgba(255,255,255,0.55); margin:0 0 1.25rem;">Coalition Ecosystem</p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:1.5rem 2.5rem; max-width:1040px; margin:0 auto;">
+                <a href="https://www.pres2028.com/" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center;"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1783109083/logo_lxohtw_aenm2f.png" alt="Pres2028.com" style="max-height:40px; max-width:180px; width:auto; object-fit:contain;" loading="lazy"></a>
+                <a href="https://www.kingsfoil.ai/" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center;"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771555/kingfoil_pq2kbs.png" alt="Kingsfoil" style="max-height:46px; max-width:160px; width:auto; object-fit:contain;" loading="lazy"></a>
+                <a href="https://www.election.org/" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center;"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/election.org_dif9cr.png" alt="Election Agency" style="max-height:52px; max-width:240px; width:auto; object-fit:contain;" loading="lazy"></a>
+                <a href="https://www.dia.wiki/" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center;"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/dia_dnanyn.png" alt="DIA" style="max-height:46px; max-width:80px; width:auto; object-fit:contain;" loading="lazy"></a>
+                <a href="https://www.impactline.org/?country=us" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center;"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/impactline_hmv5lp.png" alt="Impactline" style="max-height:36px; max-width:150px; width:auto; object-fit:contain;" loading="lazy"></a>
+                <a href="https://www.voteimpact.org/" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center;"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771557/vote-impact_ebia2c.png" alt="Vote Impact" style="max-height:44px; max-width:180px; width:auto; object-fit:contain;" loading="lazy"></a>
+                <a href="https://www.pollitician.org/" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center;"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780934027/pllitician.org_tgmnmy.png" alt="Pollitician.org" style="max-height:42px; max-width:200px; width:auto; object-fit:contain;" loading="lazy"></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0a1128] text-white py-16 border-t-8 border-[#e62020]">
+        <div class="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                 <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-10 w-auto brightness-0 invert">
+                 <div class="text-3xl font-logo font-black tracking-tighter">
+                    <span class="text-[#e62020]">AMERICA</span><span class="text-white">HOUSE</span>
+                 </div>
+            </div>
+
+            <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <a href="manifesto.html" class="hover:text-white transition">The Manifesto</a>
+                <a href="gallery.html" class="hover:text-white transition">Gallery</a>
+                <a href="civictech.html" class="hover:text-white transition">Civic Tech</a>
+            </div>
+
+            <div class="text-center md:text-right">
+                <p class="text-[9px] text-slate-500 font-bold uppercase tracking-widest">
+                    &copy; 2026 America House Operations Group.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('hamburger-btn');
+            const isOpen = !menu.classList.contains('translate-x-full');
+            if (isOpen) {
+                menu.classList.add('translate-x-full');
+                btn.classList.remove('menu-open');
+                document.body.style.overflow = '';
+            } else {
+                menu.classList.remove('translate-x-full');
+                btn.classList.add('menu-open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        const projects = [
+            { name: "Code for America", cat: "Engagement", url: "https://codeforamerica.org/", desc: "The leading U.S. civic tech nonprofit, partnering with government to build human-centered digital services for benefits, tax filing, and record clearance." },
+            { name: "BallotReady", cat: "Voting & Elections", url: "https://www.ballotready.org/", desc: "Personalized, nonpartisan information on every race and measure on your ballot, plus voter registration and polling place tools." },
+            { name: "Democracy Works / TurboVote", cat: "Voting & Elections", url: "https://www.democracy.works/", desc: "Builds the infrastructure that powers voter participation — election reminders, registration, and a nationwide Elections API." },
+            { name: "Verified Voting", cat: "Voting & Elections", url: "https://verifiedvoting.org/", desc: "Promotes the responsible use of technology in elections with databases on voting equipment, audit laws, and recount procedures." },
+            { name: "VotingWorks", cat: "Voting & Elections", url: "https://www.voting.works/", desc: "Develops open-source, auditable election technology to improve trust and security in how votes are cast and counted." },
+            { name: "Vote.org", cat: "Voting & Elections", url: "https://www.vote.org/", desc: "The largest nonpartisan voting registration and get-out-the-vote technology platform in the United States." },
+            { name: "Vote Smart", cat: "Voting & Elections", url: "https://justfacts.votesmart.org/", desc: "Nonpartisan research on candidates and elected officials — voting records, positions, ratings, and funding." },
+            { name: "Ballotpedia", cat: "Voting & Elections", url: "https://ballotpedia.org/", desc: "The digital encyclopedia of American politics, offering nonpartisan coverage of elections, officials, and policy at every level." },
+            { name: "Voting Information Project", cat: "Voting & Elections", url: "https://www.votinginfoproject.org/", desc: "A Democracy Works initiative delivering official ballot and polling-place data through open tools used by major platforms." },
+            { name: "Rock the Vote", cat: "Voting & Elections", url: "https://www.rockthevote.org/", desc: "Pioneering youth voter registration technology and an open online voter registration tool used across the country." },
+            { name: "GovTrack", cat: "Transparency", url: "https://www.govtrack.us/", desc: "Tracks the status of federal legislation, roll-call votes, and the voting records of members of Congress." },
+            { name: "OpenSecrets", cat: "Transparency", url: "https://www.opensecrets.org/", desc: "The nation's premier research group tracking money in U.S. politics and its effect on elections and policy." },
+            { name: "FollowTheMoney", cat: "Transparency", url: "https://www.followthemoney.org/", desc: "The National Institute on Money in Politics — a searchable database of state-level campaign contributions." },
+            { name: "ProPublica", cat: "Transparency", url: "https://www.propublica.org/", desc: "Investigative newsroom whose Represent and data tools expose how Congress and government agencies operate." },
+            { name: "Open States", cat: "Transparency", url: "https://openstates.org/", desc: "Aggregates and standardizes legislative data — bills, votes, and legislators — across all 50 states, D.C., and Congress." },
+            { name: "USASpending.gov", cat: "Transparency", url: "https://www.usaspending.gov/", desc: "The official open-data source for federal spending, showing where taxpayer dollars go across agencies and programs." },
+            { name: "MapLight", cat: "Transparency", url: "https://maplight.org/", desc: "Reveals the influence of money on politics with data connecting campaign contributions to legislative votes." },
+            { name: "Congress.gov", cat: "Transparency", url: "https://www.congress.gov/", desc: "The official source for federal legislative information — bills, laws, the Congressional Record, and member data." },
+            { name: "Resistbot", cat: "Engagement", url: "https://resist.bot/", desc: "Turns a text message into letters, faxes, and emails to your elected officials at every level of government." },
+            { name: "SeeClickFix", cat: "Engagement", url: "https://seeclickfix.com/", desc: "Lets residents report non-emergency neighborhood issues to local government and track their resolution." },
+            { name: "FixMyStreet", cat: "Engagement", url: "https://www.fixmystreet.com/", desc: "An open-source platform for reporting local problems like potholes and broken streetlights to the right authority." },
+            { name: "mySociety", cat: "Engagement", url: "https://www.mysociety.org/", desc: "Builds open-source civic tools used in 40+ countries for contacting representatives, FOI requests, and transparency." },
+            { name: "Countable", cat: "Engagement", url: "https://www.countable.us/", desc: "Helps citizens understand legislation in plain language and take action by contacting their lawmakers directly." },
+            { name: "Decidim", cat: "Participation", url: "https://decidim.org/", desc: "A free, open-source participatory democracy platform for proposals, debates, and budgeting — used by cities worldwide." },
+            { name: "Consul Democracy", cat: "Participation", url: "https://consuldemocracy.org/", desc: "One of the largest open-source citizen participation platforms, supporting proposals, budgeting, and e-voting at scale." },
+            { name: "Pol.is", cat: "Participation", url: "https://pol.is/", desc: "An open-source platform using machine learning to gather and map what large groups think and find consensus." },
+            { name: "Your Priorities", cat: "Participation", url: "https://www.citizens.is/", desc: "Citizens Foundation's open-source platform for idea generation, debate, and prioritization in public decision-making." },
+            { name: "Loomio", cat: "Participation", url: "https://www.loomio.com/", desc: "Collaborative decision-making software that helps groups discuss issues and reach clear outcomes together." },
+            { name: "Go Vocal (CitizenLab)", cat: "Participation", url: "https://www.govocal.com/", desc: "A community engagement platform for surveys, idea crowdsourcing, participatory budgeting, and analytics dashboards." },
+            { name: "Google Civic Information API", cat: "Open Data", url: "https://developers.google.com/civic-information", desc: "A developer API providing polling places, election officials, and elected representative data by address." },
+            { name: "Data.gov", cat: "Open Data", url: "https://data.gov/", desc: "The U.S. government's open-data portal with hundreds of thousands of datasets across every sector." },
+            { name: "OpenCorporates", cat: "Open Data", url: "https://opencorporates.com/", desc: "The largest open database of companies in the world, powering corporate transparency and accountability research." },
+            { name: "EveryPolitician", cat: "Open Data", url: "http://everypolitician.org/", desc: "Open, structured data on national politicians from every country — a shared resource for civic tech builders." },
+            { name: "Open Knowledge Foundation", cat: "Open Data", url: "https://okfn.org/", desc: "A global nonprofit promoting open data, open knowledge, and the tools that make information freely usable." },
+            { name: "Ushahidi", cat: "Open Data", url: "https://www.ushahidi.com/", desc: "Open-source crowdsourcing and crisis-mapping platform used in 150+ countries for election monitoring and civic response." },
+            { name: "OpenGov", cat: "GovTech", url: "https://opengov.com/", desc: "Modern cloud software for cities, counties, and state agencies covering budgeting, permitting, and procurement." },
+            { name: "Polco", cat: "GovTech", url: "https://polco.us/", desc: "A civic engagement and performance-analytics platform helping governments gather resident input and benchmark results." },
+            { name: "PublicInput", cat: "GovTech", url: "https://publicinput.com/", desc: "Community engagement software that helps government agencies collect, manage, and report on public feedback." },
+            { name: "Tyler Technologies", cat: "GovTech", url: "https://www.tylertech.com/", desc: "One of the largest providers of integrated software and services to the U.S. public sector." },
+            { name: "Civic Hall", cat: "GovTech", url: "https://civichall.org/", desc: "A community and collaborative space for civic technologists, organizations, and innovators to connect and build." },
+            { name: "Civic Tech Field Guide", cat: "Open Data", url: "https://civictech.guide/", desc: "The world's largest curated catalog of civic tech — over 15,000 projects using technology for the common good." },
+            { name: "Clean Slate Initiative", cat: "Engagement", url: "https://www.cleanslateinitiative.org/", desc: "A national coalition using policy and technology to automatically clear eligible criminal records at scale." }
+        ];
+
+        const catStyles = {
+            "Voting & Elections": "background:#fee2e2; color:#b91c1c;",
+            "Transparency": "background:#dbeafe; color:#1e40af;",
+            "Engagement": "background:#dcfce7; color:#15803d;",
+            "Participation": "background:#fef3c7; color:#b45309;",
+            "Open Data": "background:#ede9fe; color:#6d28d9;",
+            "GovTech": "background:#e0f2fe; color:#0369a1;"
+        };
+
+        let activeFilter = "all";
+
+        function renderProjects() {
+            const grid = document.getElementById('ct-grid');
+            grid.innerHTML = projects.map(p => `
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="ct-card p-6 group" data-cat="${p.cat}" data-name="${p.name.toLowerCase()}" data-desc="${p.desc.toLowerCase()}">
+                    <span class="ct-tag mb-4" style="${catStyles[p.cat]}">${p.cat}</span>
+                    <h3 class="font-editorial font-black text-xl text-[#0a1128] mb-2 group-hover:text-[#e62020] transition">${p.name}</h3>
+                    <p class="text-sm text-slate-600 font-medium leading-relaxed flex-1">${p.desc}</p>
+                    <span class="mt-5 text-[10px] font-bold uppercase tracking-widest text-[#1e3a8a] flex items-center gap-1">
+                        Visit
+                        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </span>
+                </a>
+            `).join('');
+            applyFilters();
+        }
+
+        function setFilter(btn) {
+            activeFilter = btn.dataset.filter;
+            document.querySelectorAll('.filter-pill').forEach(b => {
+                b.classList.remove('active');
+                b.classList.add('text-slate-600');
+            });
+            btn.classList.add('active');
+            btn.classList.remove('text-slate-600');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const term = document.getElementById('ct-search').value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.ct-card');
+            let visible = 0;
+            cards.forEach(card => {
+                const matchCat = activeFilter === "all" || card.dataset.cat === activeFilter;
+                const matchTerm = !term || card.dataset.name.includes(term) || card.dataset.desc.includes(term) || card.dataset.cat.toLowerCase().includes(term);
+                if (matchCat && matchTerm) {
+                    card.classList.remove('hidden-item');
+                    visible++;
+                } else {
+                    card.classList.add('hidden-item');
+                }
+            });
+            document.getElementById('result-count').textContent = visible + (visible === 1 ? " project" : " projects");
+            document.getElementById('no-results').classList.toggle('hidden', visible > 0);
+        }
+
+        renderProjects();
+    </script>
+</body>
+</html>

@@ -69,6 +69,16 @@
             z-index: 100;
             pointer-events: none;
         }
+
+        #hamburger-btn.menu-open .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        #hamburger-btn.menu-open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        #hamburger-btn.menu-open .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
         
         .font-logo {
             font-family: 'Montserrat', sans-serif;
@@ -93,6 +103,7 @@
             overflow: hidden;
             perspective: 1000px;
         }
+
 
         .video-loader-container {
             position: relative;
@@ -206,22 +217,15 @@
         }
         
         @media (max-width: 768px) {
-            .video-loader-container {
-                max-width: 100% !important;
-                height: 100vh !important;
-                border-radius: 0 !important;
-                margin-bottom: 0 !important;
-                box-shadow: none !important;
+            .loader-title {
+                font-size: 2.2rem;
             }
-            .video-loader-container iframe {
-                transform: scale(3.5);
-                transform-origin: center center;
+            .loader-bar-container {
+                width: 220px;
             }
-            .loader-content {
-                display: none !important;
-            }
-            .loader-scanline {
-                display: none !important;
+            .loader-status {
+                font-size: 0.5rem;
+                letter-spacing: 0.15em;
             }
         }
 
@@ -411,9 +415,11 @@
         <div class="loader-vignette"></div>
         <div class="loader-scanline"></div>
         
+        <!-- Video loader commented out — Streamable video archived/unavailable
         <div class="video-loader-container" id="video-loader">
             <iframe src="https://streamable.com/e/m224sj?autoplay=1&nocontrols=1&muted=1&loop=1" frameborder="0" width="100%" height="100%" allow="autoplay" style="width:100%;height:100%;position:absolute;left:0px;top:0px;pointer-events:none;"></iframe>
         </div>
+        -->
 
         <div class="loader-content">
             <div class="loader-title">AMERICA<span style="color:var(--blue-accent)">HOUSE</span></div>
@@ -424,28 +430,56 @@
         </div>
     </div>
 
-    <nav class="fixed top-3 left-3 right-3 md:top-4 md:left-4 md:right-4 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
-        <div class="hidden md:flex space-x-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
-            <a href="#compound" class="nav-link hover:text-navy-brand transition text-slate-800">Compound</a>
-            <a href="#interiors" class="nav-link hover:text-navy-brand transition text-slate-800">Interiors</a>
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 md:px-6 py-3 md:py-4 lg:pt-[27px] flex justify-between items-center">
+        <div class="hidden lg:flex items-center gap-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="#compound" class="hover:text-[#0a1128] transition">Compound</a>
+            <a href="#interiors" class="hover:text-[#0a1128] transition">Interiors</a>
         </div>
-        
-        <div class="flex items-center gap-2 md:gap-3 w-max md:absolute md:left-1/2 md:transform md:-translate-x-1/2">
-            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-6 sm:h-8 md:h-10 w-auto flex-shrink-0">
-            <div class="text-lg sm:text-2xl md:text-3xl font-logo font-black tracking-tighter text-navy-brand whitespace-nowrap">
+
+        <div class="flex lg:hidden items-center gap-2">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-6 sm:h-8 w-auto flex-shrink-0">
+            <div class="text-lg sm:text-2xl font-logo font-black tracking-tighter whitespace-nowrap">
                 <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
             </div>
         </div>
 
-        <div class="flex items-center gap-6 ml-auto">
-            <div class="hidden md:flex space-x-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500 mr-4">
-                <a href="#council" class="nav-link hover:text-navy-brand transition text-slate-800">Council</a>
+        <div class="hidden lg:flex items-center gap-3 absolute left-1/2 transform -translate-x-1/2">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-10 w-auto flex-shrink-0">
+            <div class="text-3xl font-logo font-black tracking-tighter whitespace-nowrap">
+                <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
             </div>
-            <button onclick="toggleModal(true)" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-4 md:px-6 py-2 font-bold text-[9px] md:text-[10px] uppercase tracking-widest transition shadow-sm">
+        </div>
+
+        <div class="hidden lg:flex items-center gap-6 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="gallery.html" class="hover:text-[#0a1128] transition">Gallery</a>
+            <a href="civictech.html" class="hover:text-[#0a1128] transition">Civic Tech</a>
+            <a href="#council" class="hover:text-[#0a1128] transition">Council</a>
+            <button onclick="toggleModal(true)" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-6 py-2 font-bold text-[10px] uppercase tracking-widest transition shadow-sm">
                 ENLIST
             </button>
         </div>
+
+        <button onclick="toggleMobileMenu()" id="hamburger-btn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]">
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+        </button>
     </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#compound" onclick="toggleMobileMenu()" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Compound</a>
+            <a href="#interiors" onclick="toggleMobileMenu()" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Interiors</a>
+            <a href="gallery.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Gallery</a>
+            <a href="civictech.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Civic Tech</a>
+            <a href="#council" onclick="toggleMobileMenu()" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Council</a>
+            <a href="manifesto.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Manifesto</a>
+            <div class="w-12 h-[2px] bg-slate-200 my-2"></div>
+            <button onclick="toggleMobileMenu(); toggleModal(true);" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-10 py-4 font-bold text-xs uppercase tracking-widest transition">
+                Sign The Ledger
+            </button>
+        </div>
+    </div>
 
     <div id="enlist-modal">
         <div class="bg-[#f8f9fa] p-8 md:p-12 max-w-2xl w-full mx-6 relative overflow-hidden max-h-[90vh] overflow-y-auto border border-slate-300 shadow-2xl">
@@ -490,8 +524,8 @@
         </div>
     </div>
 
-    <section class="relative min-h-screen pt-32 pb-20 px-6 flex flex-col md:flex-row items-center max-w-[1400px] mx-auto gap-12">
-        <div class="flex-1 z-10 w-full mt-10 md:mt-0">
+    <section class="relative min-h-screen pt-20 md:pt-32 pb-20 px-6 flex flex-col lg:flex-row items-center max-w-[1400px] mx-auto gap-12">
+        <div class="flex-1 z-10 w-full mt-10 lg:mt-0">
             <span class="inline-block bg-[#e62020] text-white text-[10px] font-bold uppercase tracking-[0.3em] px-3 py-1 mb-6">Vol. 1 &mdash; Issue 01</span>
             
             <h1 class="text-6xl md:text-[7rem] lg:text-[9rem] font-editorial font-black leading-[0.85] tracking-tighter text-[#0a1128] mb-8">
@@ -514,7 +548,7 @@
         
         <div class="flex-1 w-full relative">
             <div class="editorial-image-frame p-3 md:p-4 bg-white relative z-10">
-                <img src="https://i.imgur.com/sTrRnqc.jpg" alt="America House Site-01" class="w-full h-auto object-cover grayscale contrast-125">
+                <img src="images/44cafcc234938fa6f5ef96d3f9fd1729-cc_ft_960.webp" alt="America House — 938 Peacock Station Rd, McLean VA" class="w-full h-auto object-cover grayscale contrast-125">
             </div>
             <div class="absolute -top-4 -right-4 w-full h-full bg-[#1e3a8a] -z-0"></div>
         </div>
@@ -565,8 +599,8 @@
             
             <div class="lg:w-7/12 editorial-image-frame p-2 relative cursor-pointer group" onclick="toggleVideo(this)">
                 <video 
-                    poster="https://i.imgur.com/YW1u6K4.jpg"
-                    src="https://res.cloudinary.com/f6jqhl08/video/upload/v1783054021/FINISHED_oehgxy.mp4" 
+                    poster="video-poster.jpg"
+                    src="images/home-video.mp4" 
                     preload="none" 
                     playsinline
                     class="w-full aspect-video object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500 bg-slate-100">
@@ -582,15 +616,15 @@
 
     <section id="interiors" class="py-24 bg-[#0a1128] text-white">
         <div class="max-w-[1400px] mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-white/20 pb-8">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 border-b border-white/20 pb-8 gap-4">
                 <h2 class="text-5xl md:text-7xl font-editorial font-black tracking-tighter">INTERNAL <br>OPERATIONS</h2>
-                <p class="text-sm font-bold uppercase tracking-[0.3em] text-slate-400 max-w-xs mt-6 md:mt-0">Declassified views of the strategic chambers.</p>
+                <p class="text-sm font-bold uppercase tracking-[0.3em] text-slate-400 max-w-xs mt-4 lg:mt-0">Declassified views of the strategic chambers.</p>
             </div>
             
             <div class="grid md:grid-cols-2 gap-12">
                 <div class="space-y-4 md:mt-12">
                     <div class="aspect-[4/5] overflow-hidden border border-slate-700 p-2 bg-white shadow-sm">
-                        <img src="https://i.imgur.com/APV6cHv.jpg" alt="Interior Artery" class="w-full h-full object-cover">
+                        <img src="images/cc5e5ad118030acfa11b1e7d917241f7-uncropped_scaled_within_1536_1152.webp" alt="The Artery — Media Production Corridor" class="w-full h-full object-cover">
                     </div>
                     <h3 class="font-editorial font-black text-2xl uppercase text-[#1e3a8a]">The Artery</h3>
                     <p class="text-sm text-slate-300 font-medium">Media Production Corridor. Where tactical narratives are cut, compiled, and prepared for mass distribution.</p>
@@ -598,7 +632,7 @@
                 
                 <div class="space-y-4 md:mt-24">
                     <div class="aspect-[4/5] overflow-hidden border border-slate-700 p-2 bg-white shadow-sm">
-                        <img src="https://i.imgur.com/zBmPVZu.jpg" alt="War Room Interior" class="w-full h-full object-cover">
+                        <img src="images/370137ac347f1b0bd2a0ef8814f2120b-uncropped_scaled_within_1536_1152.webp" alt="The War Room — Strategic Council Chambers" class="w-full h-full object-cover">
                     </div>
                     <h3 class="font-editorial font-black text-2xl uppercase text-[#e62020]">The War Room</h3>
                     <p class="text-sm text-slate-300 font-medium">Strategic Council Chambers. The physical nexus where digital actions are plotted and institutional responses are analyzed.</p>
@@ -616,7 +650,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
             <div class="text-center group">
                 <div class="editorial-image-frame p-2 mb-4">
-                    <img src="https://i.imgur.com/BGI7elb.jpg" alt="Rob Nelson" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
+                    <img src="robnelson.jpg" alt="Rob Nelson" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
                 </div>
                 <h4 class="font-editorial font-black text-xl text-[#0a1128]">Rob Nelson</h4>
                 <p class="text-[9px] font-bold uppercase tracking-widest text-[#1e3a8a] mt-1">Strategic Council</p>
@@ -632,7 +666,7 @@
             
             <div class="text-center group">
                 <div class="editorial-image-frame p-2 mb-4">
-                    <img src="https://i.imgur.com/GN9z4Rk.jpg" alt="James Rex" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
+                    <img src="james-rex.jpg" alt="James Rex" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
                 </div>
                 <h4 class="font-editorial font-black text-xl text-[#0a1128]">James Rex</h4>
                 <p class="text-[9px] font-bold uppercase tracking-widest text-[#1e3a8a] mt-1">Political Expertise</p>
@@ -714,8 +748,8 @@
             
             <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                 <a href="manifesto.html" class="hover:text-white transition">The Manifesto</a>
-                <a href="javascript:void(0)" class="hover:text-white transition">Intel Vault</a>
-                <a href="javascript:void(0)" class="hover:text-white transition">Directives</a>
+                <a href="gallery.html" class="hover:text-white transition">Gallery</a>
+                <a href="civictech.html" class="hover:text-white transition">Civic Tech</a>
             </div>
             
             <div class="text-center md:text-right">
@@ -731,6 +765,22 @@
         function toggleModal(show) {
             const modal = document.getElementById('enlist-modal');
             modal.classList.toggle('active', show);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('hamburger-btn');
+            const isOpen = !menu.classList.contains('translate-x-full');
+            
+            if (isOpen) {
+                menu.classList.add('translate-x-full');
+                btn.classList.remove('menu-open');
+                document.body.style.overflow = '';
+            } else {
+                menu.classList.remove('translate-x-full');
+                btn.classList.add('menu-open');
+                document.body.style.overflow = 'hidden';
+            }
         }
         
         function toggleVideo(container) {
@@ -766,7 +816,7 @@
             let currentStep = 0;
             let progress = 0;
             
-            const totalLoadTime = 4900; 
+            const totalLoadTime = 2500; 
             const intervalTime = 50; 
             const steps = totalLoadTime / intervalTime;
             const progressIncrement = 100 / steps;
