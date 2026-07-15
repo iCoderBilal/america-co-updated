@@ -13,6 +13,7 @@
     <meta property="og:title" content="America House — Civic Tech Directory">
     <meta property="og:description" content="A public directory of civic technology building the digital infrastructure of democracy.">
     <meta property="og:image" content="https://www.america.co/meta-img.jpeg?v=3">
+    <link rel="canonical" href="https://www.america.co/civictech">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@400;600;700;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
@@ -94,6 +95,50 @@
         }
 
         .ct-card.hidden-item { display: none; }
+
+        .ct-favicon {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            object-fit: contain;
+            background: #f1f5f9;
+            flex-shrink: 0;
+        }
+
+        .oss-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #0a1128;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+        }
+
+        .filter-pill:focus-visible,
+        #ct-search:focus-visible,
+        #ct-sort:focus-visible {
+            outline: 2px solid #1e3a8a;
+            outline-offset: 2px;
+        }
+
+        #suggest-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 105;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 17, 40, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 1.5rem;
+        }
+        #suggest-modal.active { display: flex; }
     </style>
 </head>
 <body>
@@ -154,31 +199,82 @@
 
     <section class="max-w-[1400px] mx-auto px-4 md:px-6 -mt-10 relative z-20">
         <div class="bg-white border border-slate-200 shadow-lg p-4 md:p-6">
-            <div class="relative">
-                <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-                <input type="text" id="ct-search" oninput="applyFilters()" placeholder="Search projects, tools, or organizations..." class="w-full bg-slate-50 border border-slate-200 pl-12 pr-4 py-3 md:py-4 outline-none focus:border-[#1e3a8a] transition font-medium text-[#0a1128]">
+            <div class="flex flex-col md:flex-row gap-3">
+                <div class="relative flex-1">
+                    <svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                    <input type="text" id="ct-search" aria-label="Search civic tech projects" placeholder="Search projects, tools, or organizations..." class="w-full bg-slate-50 border border-slate-200 pl-12 pr-4 py-3 md:py-4 outline-none focus:border-[#1e3a8a] transition font-medium text-[#0a1128]">
+                </div>
+                <select id="ct-sort" aria-label="Sort results" class="bg-slate-50 border border-slate-200 px-4 py-3 md:py-4 outline-none focus:border-[#1e3a8a] transition font-bold text-[10px] uppercase tracking-widest text-slate-600">
+                    <option value="featured">Sort: Featured Order</option>
+                    <option value="name">Sort: Name (A&ndash;Z)</option>
+                </select>
+                <button onclick="toggleSuggestModal(true)" class="bg-[#0a1128] hover:bg-[#e62020] text-white px-6 py-3 md:py-4 font-bold text-[10px] uppercase tracking-widest transition whitespace-nowrap">
+                    + Suggest a Resource
+                </button>
             </div>
-            <div class="flex flex-wrap gap-2 mt-4" id="filter-bar">
-                <button class="filter-pill active text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full" data-filter="all" onclick="setFilter(this)">All</button>
-                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="Voting &amp; Elections" onclick="setFilter(this)">Voting &amp; Elections</button>
-                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="Transparency" onclick="setFilter(this)">Transparency</button>
-                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="Engagement" onclick="setFilter(this)">Engagement</button>
-                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="Participation" onclick="setFilter(this)">Participation</button>
-                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="Open Data" onclick="setFilter(this)">Open Data</button>
-                <button class="filter-pill text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full text-slate-600" data-filter="GovTech" onclick="setFilter(this)">GovTech</button>
-            </div>
+            <div class="flex flex-wrap gap-2 mt-4" id="filter-bar" role="group" aria-label="Filter by category"></div>
         </div>
     </section>
 
     <section class="max-w-[1400px] mx-auto px-4 md:px-6 py-12 md:py-16">
-        <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-8" id="result-count"></p>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-8" id="result-count" aria-live="polite"></p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6" id="ct-grid"></div>
         <div id="no-results" class="hidden text-center py-24">
             <h3 class="font-editorial font-black text-3xl text-[#0a1128] mb-2">No matches found</h3>
-            <p class="text-slate-500 font-medium">Try a different search or category.</p>
+            <p class="text-slate-500 font-medium mb-6">Try a different search or category.</p>
+            <button onclick="toggleSuggestModal(true)" class="border border-[#0a1128] text-[#0a1128] px-8 py-3 font-bold text-xs uppercase tracking-widest hover:bg-[#0a1128] hover:text-white transition">Suggest it instead &rarr;</button>
         </div>
     </section>
 
+
+    <div id="suggest-modal">
+        <div class="bg-[#f8f9fa] p-8 md:p-12 max-w-2xl w-full mx-6 relative overflow-hidden max-h-[90vh] overflow-y-auto border border-slate-300 shadow-2xl">
+            <button onclick="toggleSuggestModal(false)" class="absolute top-6 right-8 text-slate-400 hover:text-[#e62020] font-editorial text-3xl">&times;</button>
+            <div class="text-center mb-8">
+                <div class="text-[#1e3a8a] font-bold text-[10px] uppercase tracking-[0.4em] mb-4">Public Directory</div>
+                <h2 class="text-3xl md:text-5xl font-editorial font-black uppercase tracking-tighter mb-2 text-[#0a1128] leading-none">SUGGEST A <br> RESOURCE</h2>
+                <div class="w-16 h-1 bg-[#e62020] mx-auto mt-6"></div>
+                <p class="text-sm text-slate-500 font-medium mt-6 max-w-md mx-auto">Know a civic tech tool, dataset, or organization that belongs here? Submit it below — our team reviews every suggestion before it's added.</p>
+            </div>
+
+            <form id="suggest-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Project Name</label>
+                        <input type="text" id="suggest-name" placeholder="e.g. Open Democracy Labs" required class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Category</label>
+                        <select id="suggest-category" required class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none"></select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Website URL</label>
+                    <input type="url" id="suggest-url" placeholder="https://" required class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">What does it do?</label>
+                    <textarea id="suggest-desc" placeholder="A one or two sentence description of the project and who it serves." required rows="3" class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] resize-none rounded-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Your Email (optional)</label>
+                    <input type="email" id="suggest-email" placeholder="In case we have questions" class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                </div>
+
+                <button type="submit" id="suggest-submit-btn" class="w-full bg-[#0a1128] hover:bg-[#e62020] text-white font-bold py-4 uppercase tracking-[0.2em] transition">
+                    Submit Suggestion
+                </button>
+            </form>
+
+            <div id="suggest-success-msg" class="hidden text-center py-10">
+                <h4 class="font-editorial font-black text-3xl mb-4 text-[#1e3a8a]">SUGGESTION RECEIVED</h4>
+                <p class="text-sm font-medium text-slate-600 max-w-md mx-auto">Thanks for helping grow the directory. Our team reviews every submission before it goes live.</p>
+            </div>
+        </div>
+    </div>
 
     <section id="coalition" class="bg-[#0a1128] text-white">
         <div class="max-w-[1400px] mx-auto px-6" style="padding: 2rem 0 2.25rem; border-top: 1px solid rgba(255,255,255,0.08);">
@@ -234,67 +330,159 @@
             }
         }
 
+        function toggleSuggestModal(show) {
+            document.getElementById('suggest-modal').classList.toggle('active', show);
+        }
+
+        const categoryOrder = [
+            "Voting & Elections",
+            "Legislative Tracking",
+            "Transparency",
+            "Engagement",
+            "Participation",
+            "Open Data",
+            "GovTech",
+            "Redistricting",
+            "Public Records & FOIA",
+            "Fact-Checking & Media",
+            "Global Democracy"
+        ];
+
+        const catStyles = {
+            "Voting & Elections": "background:#fee2e2; color:#b91c1c;",
+            "Legislative Tracking": "background:#ffedd5; color:#c2410c;",
+            "Transparency": "background:#dbeafe; color:#1e40af;",
+            "Engagement": "background:#dcfce7; color:#15803d;",
+            "Participation": "background:#fef3c7; color:#b45309;",
+            "Open Data": "background:#ede9fe; color:#6d28d9;",
+            "GovTech": "background:#e0f2fe; color:#0369a1;",
+            "Redistricting": "background:#ecfccb; color:#4d7c0f;",
+            "Public Records & FOIA": "background:#fae8ff; color:#a21caf;",
+            "Fact-Checking & Media": "background:#ccfbf1; color:#0f766e;",
+            "Global Democracy": "background:#e0e7ff; color:#4338ca;"
+        };
+
         const projects = [
-            { name: "Code for America", cat: "Engagement", url: "https://codeforamerica.org/", desc: "The leading U.S. civic tech nonprofit, partnering with government to build human-centered digital services for benefits, tax filing, and record clearance." },
+            // Voting & Elections
             { name: "BallotReady", cat: "Voting & Elections", url: "https://www.ballotready.org/", desc: "Personalized, nonpartisan information on every race and measure on your ballot, plus voter registration and polling place tools." },
             { name: "Democracy Works / TurboVote", cat: "Voting & Elections", url: "https://www.democracy.works/", desc: "Builds the infrastructure that powers voter participation — election reminders, registration, and a nationwide Elections API." },
             { name: "Verified Voting", cat: "Voting & Elections", url: "https://verifiedvoting.org/", desc: "Promotes the responsible use of technology in elections with databases on voting equipment, audit laws, and recount procedures." },
-            { name: "VotingWorks", cat: "Voting & Elections", url: "https://www.voting.works/", desc: "Develops open-source, auditable election technology to improve trust and security in how votes are cast and counted." },
+            { name: "VotingWorks", cat: "Voting & Elections", url: "https://www.voting.works/", desc: "Develops open-source, auditable election technology to improve trust and security in how votes are cast and counted.", oss: true },
             { name: "Vote.org", cat: "Voting & Elections", url: "https://www.vote.org/", desc: "The largest nonpartisan voting registration and get-out-the-vote technology platform in the United States." },
             { name: "Vote Smart", cat: "Voting & Elections", url: "https://justfacts.votesmart.org/", desc: "Nonpartisan research on candidates and elected officials — voting records, positions, ratings, and funding." },
             { name: "Ballotpedia", cat: "Voting & Elections", url: "https://ballotpedia.org/", desc: "The digital encyclopedia of American politics, offering nonpartisan coverage of elections, officials, and policy at every level." },
             { name: "Voting Information Project", cat: "Voting & Elections", url: "https://www.votinginfoproject.org/", desc: "A Democracy Works initiative delivering official ballot and polling-place data through open tools used by major platforms." },
             { name: "Rock the Vote", cat: "Voting & Elections", url: "https://www.rockthevote.org/", desc: "Pioneering youth voter registration technology and an open online voter registration tool used across the country." },
-            { name: "GovTrack", cat: "Transparency", url: "https://www.govtrack.us/", desc: "Tracks the status of federal legislation, roll-call votes, and the voting records of members of Congress." },
+            { name: "FairVote", cat: "Voting & Elections", url: "https://fairvote.org/", desc: "The national driving force behind ranked choice voting and proportional representation reforms in U.S. elections." },
+            { name: "VOTE411", cat: "Voting & Elections", url: "https://www.vote411.org/", desc: "The League of Women Voters' bilingual one-stop shop for registration status, polling places, and personalized ballot information." },
+            { name: "National Vote at Home Institute", cat: "Voting & Elections", url: "https://voteathome.org/", desc: "Research and support for election officials expanding secure, accessible mail and at-home voting options nationwide." },
+
+            // Legislative Tracking
+            { name: "GovTrack", cat: "Legislative Tracking", url: "https://www.govtrack.us/", desc: "Tracks the status of federal legislation, roll-call votes, and the voting records of members of Congress." },
+            { name: "Congress.gov", cat: "Legislative Tracking", url: "https://www.congress.gov/", desc: "The official source for federal legislative information — bills, laws, the Congressional Record, and member data." },
+            { name: "Open States", cat: "Legislative Tracking", url: "https://openstates.org/", desc: "Aggregates and standardizes legislative data — bills, votes, and legislators — across all 50 states, D.C., and Congress." },
+            { name: "LegiScan", cat: "Legislative Tracking", url: "https://legiscan.com/", desc: "A real-time bill-tracking API and dataset covering every state legislature and Congress, powering apps and newsroom tools nationwide." },
+            { name: "Federal Register", cat: "Legislative Tracking", url: "https://www.federalregister.gov/", desc: "The daily journal of the U.S. government — proposed and final rules, executive orders, and public comment periods, fully searchable." },
+            { name: "Regulations.gov", cat: "Legislative Tracking", url: "https://www.regulations.gov/", desc: "The federal government's official portal for reading proposed rules and submitting public comments directly into the rulemaking record." },
+            { name: "POPVOX Foundation", cat: "Legislative Tracking", url: "https://www.popvox.org/", desc: "Builds tools and research that help legislatures and constituents communicate more directly, from digital parliaments to engagement dashboards." },
+            { name: "Quorum", cat: "Legislative Tracking", url: "https://www.quorum.us/", desc: "Public affairs software tracking bills and regulations across Congress, all 50 states, and hundreds of cities for advocacy teams." },
+
+            // Transparency
             { name: "OpenSecrets", cat: "Transparency", url: "https://www.opensecrets.org/", desc: "The nation's premier research group tracking money in U.S. politics and its effect on elections and policy." },
             { name: "FollowTheMoney", cat: "Transparency", url: "https://www.followthemoney.org/", desc: "The National Institute on Money in Politics — a searchable database of state-level campaign contributions." },
             { name: "ProPublica", cat: "Transparency", url: "https://www.propublica.org/", desc: "Investigative newsroom whose Represent and data tools expose how Congress and government agencies operate." },
-            { name: "Open States", cat: "Transparency", url: "https://openstates.org/", desc: "Aggregates and standardizes legislative data — bills, votes, and legislators — across all 50 states, D.C., and Congress." },
             { name: "USASpending.gov", cat: "Transparency", url: "https://www.usaspending.gov/", desc: "The official open-data source for federal spending, showing where taxpayer dollars go across agencies and programs." },
             { name: "MapLight", cat: "Transparency", url: "https://maplight.org/", desc: "Reveals the influence of money on politics with data connecting campaign contributions to legislative votes." },
-            { name: "Congress.gov", cat: "Transparency", url: "https://www.congress.gov/", desc: "The official source for federal legislative information — bills, laws, the Congressional Record, and member data." },
+            { name: "GAO", cat: "Transparency", url: "https://www.gao.gov/", desc: "Congress's independent watchdog, auditing federal spending and publishing nonpartisan reports on how well agencies do their jobs." },
+            { name: "USAFacts", cat: "Transparency", url: "https://usafacts.org/", desc: "Turns government data into plain-language, sourced-only-from-government visualizations of spending and outcomes at every level." },
+            { name: "FEC.gov", cat: "Transparency", url: "https://www.fec.gov/data/", desc: "The Federal Election Commission's public database of campaign contributions, spending, and filings for every federal candidate." },
+
+            // Engagement
+            { name: "Code for America", cat: "Engagement", url: "https://codeforamerica.org/", desc: "The leading U.S. civic tech nonprofit, partnering with government to build human-centered digital services for benefits, tax filing, and record clearance." },
             { name: "Resistbot", cat: "Engagement", url: "https://resist.bot/", desc: "Turns a text message into letters, faxes, and emails to your elected officials at every level of government." },
             { name: "SeeClickFix", cat: "Engagement", url: "https://seeclickfix.com/", desc: "Lets residents report non-emergency neighborhood issues to local government and track their resolution." },
-            { name: "FixMyStreet", cat: "Engagement", url: "https://www.fixmystreet.com/", desc: "An open-source platform for reporting local problems like potholes and broken streetlights to the right authority." },
-            { name: "mySociety", cat: "Engagement", url: "https://www.mysociety.org/", desc: "Builds open-source civic tools used in 40+ countries for contacting representatives, FOI requests, and transparency." },
+            { name: "FixMyStreet", cat: "Engagement", url: "https://www.fixmystreet.com/", desc: "An open-source platform for reporting local problems like potholes and broken streetlights to the right authority.", oss: true },
+            { name: "mySociety", cat: "Engagement", url: "https://www.mysociety.org/", desc: "Builds open-source civic tools used in 40+ countries for contacting representatives, FOI requests, and transparency.", oss: true },
             { name: "Countable", cat: "Engagement", url: "https://www.countable.us/", desc: "Helps citizens understand legislation in plain language and take action by contacting their lawmakers directly." },
-            { name: "Decidim", cat: "Participation", url: "https://decidim.org/", desc: "A free, open-source participatory democracy platform for proposals, debates, and budgeting — used by cities worldwide." },
-            { name: "Consul Democracy", cat: "Participation", url: "https://consuldemocracy.org/", desc: "One of the largest open-source citizen participation platforms, supporting proposals, budgeting, and e-voting at scale." },
-            { name: "Pol.is", cat: "Participation", url: "https://pol.is/", desc: "An open-source platform using machine learning to gather and map what large groups think and find consensus." },
-            { name: "Your Priorities", cat: "Participation", url: "https://www.citizens.is/", desc: "Citizens Foundation's open-source platform for idea generation, debate, and prioritization in public decision-making." },
-            { name: "Loomio", cat: "Participation", url: "https://www.loomio.com/", desc: "Collaborative decision-making software that helps groups discuss issues and reach clear outcomes together." },
+            { name: "Clean Slate Initiative", cat: "Engagement", url: "https://www.cleanslateinitiative.org/", desc: "A national coalition using policy and technology to automatically clear eligible criminal records at scale." },
+            { name: "5 Calls", cat: "Engagement", url: "https://5calls.org/", desc: "Turns any political issue into a script and your representatives' phone numbers, making it easy to call Congress in minutes." },
+            { name: "RepresentUs", cat: "Engagement", url: "https://represent.us/", desc: "A cross-partisan anti-corruption campaign passing local and state laws on ethics, gerrymandering, and money in politics." },
+            { name: "Indivisible", cat: "Engagement", url: "https://indivisible.org/", desc: "A national network of local grassroots groups organizing constituents to hold elected officials accountable." },
+            { name: "Town Hall Project", cat: "Engagement", url: "https://townhallproject.com/", desc: "A crowdsourced, volunteer-researched database of town halls and constituent events held by members of Congress." },
+
+            // Participation
+            { name: "Decidim", cat: "Participation", url: "https://decidim.org/", desc: "A free, open-source participatory democracy platform for proposals, debates, and budgeting — used by cities worldwide.", oss: true },
+            { name: "Consul Democracy", cat: "Participation", url: "https://consuldemocracy.org/", desc: "One of the largest open-source citizen participation platforms, supporting proposals, budgeting, and e-voting at scale.", oss: true },
+            { name: "Pol.is", cat: "Participation", url: "https://pol.is/", desc: "An open-source platform using machine learning to gather and map what large groups think and find consensus.", oss: true },
+            { name: "Your Priorities", cat: "Participation", url: "https://www.citizens.is/", desc: "Citizens Foundation's open-source platform for idea generation, debate, and prioritization in public decision-making.", oss: true },
+            { name: "Loomio", cat: "Participation", url: "https://www.loomio.com/", desc: "Collaborative decision-making software that helps groups discuss issues and reach clear outcomes together.", oss: true },
             { name: "Go Vocal (CitizenLab)", cat: "Participation", url: "https://www.govocal.com/", desc: "A community engagement platform for surveys, idea crowdsourcing, participatory budgeting, and analytics dashboards." },
+            { name: "Bang the Table / EngagementHQ", cat: "Participation", url: "https://www.bangthetable.com/", desc: "An online engagement toolbox — forums, surveys, mapping, and Q&A — used by governments worldwide to consult residents." },
+            { name: "Balancing Act", cat: "Participation", url: "https://abalancingact.com/", desc: "Interactive budget simulators that let residents allocate real municipal and federal dollars and see the trade-offs of their choices." },
+            { name: "Cap Collectif", cat: "Participation", url: "https://www.cap-collectif.com/", desc: "An open-source French participatory democracy platform for consultations, participatory budgets, and citizen proposals.", oss: true },
+
+            // Open Data
             { name: "Google Civic Information API", cat: "Open Data", url: "https://developers.google.com/civic-information", desc: "A developer API providing polling places, election officials, and elected representative data by address." },
             { name: "Data.gov", cat: "Open Data", url: "https://data.gov/", desc: "The U.S. government's open-data portal with hundreds of thousands of datasets across every sector." },
             { name: "OpenCorporates", cat: "Open Data", url: "https://opencorporates.com/", desc: "The largest open database of companies in the world, powering corporate transparency and accountability research." },
             { name: "EveryPolitician", cat: "Open Data", url: "http://everypolitician.org/", desc: "Open, structured data on national politicians from every country — a shared resource for civic tech builders." },
             { name: "Open Knowledge Foundation", cat: "Open Data", url: "https://okfn.org/", desc: "A global nonprofit promoting open data, open knowledge, and the tools that make information freely usable." },
-            { name: "Ushahidi", cat: "Open Data", url: "https://www.ushahidi.com/", desc: "Open-source crowdsourcing and crisis-mapping platform used in 150+ countries for election monitoring and civic response." },
+            { name: "Ushahidi", cat: "Open Data", url: "https://www.ushahidi.com/", desc: "Open-source crowdsourcing and crisis-mapping platform used in 150+ countries for election monitoring and civic response.", oss: true },
+            { name: "Civic Tech Field Guide", cat: "Open Data", url: "https://civictech.guide/", desc: "The world's largest curated catalog of civic tech — over 15,000 projects using technology for the common good." },
+            { name: "CKAN", cat: "Open Data", url: "https://ckan.org/", desc: "The open-source data management system that powers Data.gov and hundreds of government open-data portals worldwide.", oss: true },
+            { name: "Census Bureau API", cat: "Open Data", url: "https://www.census.gov/data/developers.html", desc: "Free programmatic access to America's demographic, economic, and housing data straight from the source that collects it." },
+            { name: "Socrata (Tyler Data & Insights)", cat: "Open Data", url: "https://www.tylertech.com/products/data-insights/open-data-platform", desc: "The open-data platform technology behind thousands of government portals, letting agencies publish datasets the public can query." },
+
+            // GovTech
             { name: "OpenGov", cat: "GovTech", url: "https://opengov.com/", desc: "Modern cloud software for cities, counties, and state agencies covering budgeting, permitting, and procurement." },
             { name: "Polco", cat: "GovTech", url: "https://polco.us/", desc: "A civic engagement and performance-analytics platform helping governments gather resident input and benchmark results." },
             { name: "PublicInput", cat: "GovTech", url: "https://publicinput.com/", desc: "Community engagement software that helps government agencies collect, manage, and report on public feedback." },
             { name: "Tyler Technologies", cat: "GovTech", url: "https://www.tylertech.com/", desc: "One of the largest providers of integrated software and services to the U.S. public sector." },
             { name: "Civic Hall", cat: "GovTech", url: "https://civichall.org/", desc: "A community and collaborative space for civic technologists, organizations, and innovators to connect and build." },
-            { name: "Civic Tech Field Guide", cat: "Open Data", url: "https://civictech.guide/", desc: "The world's largest curated catalog of civic tech — over 15,000 projects using technology for the common good." },
-            { name: "Clean Slate Initiative", cat: "Engagement", url: "https://www.cleanslateinitiative.org/", desc: "A national coalition using policy and technology to automatically clear eligible criminal records at scale." }
-        ];
+            { name: "Granicus", cat: "GovTech", url: "https://granicus.com/", desc: "A citizen-experience platform combining government website, records, and communications tools used by thousands of agencies." },
+            { name: "CivicPlus", cat: "GovTech", url: "https://www.civicplus.com/", desc: "Software for local government covering municipal websites, 311 requests, permitting, and public records management." },
+            { name: "Zencity", cat: "GovTech", url: "https://zencity.io/", desc: "An AI analytics platform helping city governments understand resident sentiment from surveys, social media, and 311 data." },
 
-        const catStyles = {
-            "Voting & Elections": "background:#fee2e2; color:#b91c1c;",
-            "Transparency": "background:#dbeafe; color:#1e40af;",
-            "Engagement": "background:#dcfce7; color:#15803d;",
-            "Participation": "background:#fef3c7; color:#b45309;",
-            "Open Data": "background:#ede9fe; color:#6d28d9;",
-            "GovTech": "background:#e0f2fe; color:#0369a1;"
-        };
+            // Redistricting
+            { name: "DistrictBuilder", cat: "Redistricting", url: "https://www.districtbuilder.org/", desc: "Free, open-source web software that lets anyone draw legally compliant congressional and legislative district maps.", oss: true },
+            { name: "PlanScore", cat: "Redistricting", url: "https://planscore.org/", desc: "Upload any district map and get an instant, nonpartisan gerrymandering score based on leading academic fairness measures." },
+            { name: "Dave's Redistricting App", cat: "Redistricting", url: "https://davesredistricting.org/", desc: "A free, widely used web app for drawing, analyzing, and sharing redistricting plans for every U.S. state." },
+
+            // Public Records & FOIA
+            { name: "MuckRock", cat: "Public Records & FOIA", url: "https://www.muckrock.com/", desc: "A nonprofit newsroom and toolkit that helps anyone file, track, and publish Freedom of Information Act and public-records requests." },
+            { name: "NextRequest", cat: "Public Records & FOIA", url: "https://www.civicplus.com/nextrequest-public-records-software/", desc: "Public records request software used by hundreds of cities and counties to intake, track, and fulfill FOIA requests online." },
+
+            // Fact-Checking & Media
+            { name: "PolitiFact", cat: "Fact-Checking & Media", url: "https://www.politifact.com/", desc: "Rates the accuracy of claims by elected officials and pundits on its Truth-O-Meter, one of the nation's leading fact-checking operations." },
+            { name: "FactCheck.org", cat: "Fact-Checking & Media", url: "https://www.factcheck.org/", desc: "A project of the Annenberg Public Policy Center that monitors the factual accuracy of claims by major U.S. political figures." },
+            { name: "City Bureau / Documenters", cat: "Fact-Checking & Media", url: "https://www.documenters.org/", desc: "Trains and pays everyday residents to attend and report on public government meetings, publishing notes the public can use." },
+
+            // Global Democracy
+            { name: "Code for All", cat: "Global Democracy", url: "https://codeforall.org/", desc: "A network of civic tech organizations spanning 30+ countries, connecting builders working on transparency and accountability." },
+            { name: "vTaiwan", cat: "Global Democracy", url: "https://www.vtaiwan.tw/", desc: "Taiwan's open, government-and-civil-society consultation process using digital deliberation tools to build consensus on new legislation." },
+            { name: "National Democratic Institute", cat: "Global Democracy", url: "https://www.ndi.org/", desc: "Supports democratic institutions and civic-tech tools in over 150 countries, from election monitoring to legislative modernization." },
+            { name: "International IDEA", cat: "Global Democracy", url: "https://www.idea.int/", desc: "An intergovernmental organization publishing the Global State of Democracy indices and supporting electoral and constitutional reform." }
+        ];
 
         let activeFilter = "all";
 
-        function renderProjects() {
-            const grid = document.getElementById('ct-grid');
-            grid.innerHTML = projects.map(p => `
-                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="ct-card p-6 group" data-cat="${p.cat}" data-name="${p.name.toLowerCase()}" data-desc="${p.desc.toLowerCase()}">
-                    <span class="ct-tag mb-4" style="${catStyles[p.cat]}">${p.cat}</span>
+        function faviconUrl(url) {
+            try {
+                const host = new URL(url).hostname;
+                return `https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(host)}`;
+            } catch (e) {
+                return "";
+            }
+        }
+
+        function cardHTML(p) {
+            return `
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="ct-card p-6 group">
+                    <div class="flex items-center gap-2 mb-4 flex-wrap">
+                        <img src="${faviconUrl(p.url)}" alt="" class="ct-favicon" loading="lazy">
+                        <span class="ct-tag" style="${catStyles[p.cat]}">${p.cat}</span>
+                        ${p.oss ? '<span class="oss-badge">Open Source</span>' : ''}
+                    </div>
                     <h3 class="font-editorial font-black text-xl text-[#0a1128] mb-2 group-hover:text-[#e62020] transition">${p.name}</h3>
                     <p class="text-sm text-slate-600 font-medium leading-relaxed flex-1">${p.desc}</p>
                     <span class="mt-5 text-[10px] font-bold uppercase tracking-widest text-[#1e3a8a] flex items-center gap-1">
@@ -302,40 +490,163 @@
                         <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </span>
                 </a>
+            `;
+        }
+
+        function renderFilterBar() {
+            const bar = document.getElementById('filter-bar');
+            const counts = {};
+            projects.forEach(p => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+            const pills = [{ key: "all", label: `All (${projects.length})` }].concat(
+                categoryOrder.filter(c => counts[c]).map(c => ({ key: c, label: `${c} (${counts[c]})` }))
+            );
+            bar.innerHTML = pills.map(p => `
+                <button class="filter-pill ${p.key === 'all' ? 'active' : 'text-slate-600'} text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-slate-300 rounded-full" data-filter="${p.key}" aria-pressed="${p.key === 'all'}" onclick="setFilter(this)">${p.label}</button>
             `).join('');
-            applyFilters();
+        }
+
+        function populateSuggestCategories() {
+            const sel = document.getElementById('suggest-category');
+            sel.innerHTML = categoryOrder.map(c => `<option value="${c}">${c}</option>`).join('') + '<option value="Other">Other / Not Sure</option>';
         }
 
         function setFilter(btn) {
             activeFilter = btn.dataset.filter;
             document.querySelectorAll('.filter-pill').forEach(b => {
-                b.classList.remove('active');
-                b.classList.add('text-slate-600');
+                const isActive = b === btn;
+                b.classList.toggle('active', isActive);
+                b.classList.toggle('text-slate-600', !isActive);
+                b.setAttribute('aria-pressed', isActive);
             });
-            btn.classList.add('active');
-            btn.classList.remove('text-slate-600');
-            applyFilters();
+            renderGrid();
         }
 
-        function applyFilters() {
+        function renderGrid() {
             const term = document.getElementById('ct-search').value.trim().toLowerCase();
-            const cards = document.querySelectorAll('.ct-card');
-            let visible = 0;
-            cards.forEach(card => {
-                const matchCat = activeFilter === "all" || card.dataset.cat === activeFilter;
-                const matchTerm = !term || card.dataset.name.includes(term) || card.dataset.desc.includes(term) || card.dataset.cat.toLowerCase().includes(term);
-                if (matchCat && matchTerm) {
-                    card.classList.remove('hidden-item');
-                    visible++;
-                } else {
-                    card.classList.add('hidden-item');
-                }
+            const sortMode = document.getElementById('ct-sort').value;
+
+            let list = projects.filter(p => {
+                const matchCat = activeFilter === "all" || p.cat === activeFilter;
+                const matchTerm = !term || p.name.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term) || p.cat.toLowerCase().includes(term);
+                return matchCat && matchTerm;
             });
-            document.getElementById('result-count').textContent = visible + (visible === 1 ? " project" : " projects");
-            document.getElementById('no-results').classList.toggle('hidden', visible > 0);
+
+            if (sortMode === "name") {
+                list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            document.getElementById('ct-grid').innerHTML = list.map(cardHTML).join('');
+            document.getElementById('result-count').textContent = list.length + (list.length === 1 ? " project" : " projects");
+            document.getElementById('no-results').classList.toggle('hidden', list.length > 0);
         }
 
-        renderProjects();
+        function debounce(fn, delay) {
+            let timer;
+            return (...args) => {
+                clearTimeout(timer);
+                timer = setTimeout(() => fn(...args), delay);
+            };
+        }
+
+        function injectStructuredData() {
+            const data = {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": "America House Civic Tech Directory",
+                "description": "A public directory of civic technology tools, platforms, and organizations building the digital infrastructure of democracy.",
+                "url": "https://www.america.co/civictech",
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "itemListElement": projects.map((p, i) => ({
+                        "@type": "ListItem",
+                        "position": i + 1,
+                        "name": p.name,
+                        "url": p.url
+                    }))
+                }
+            };
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.textContent = JSON.stringify(data);
+            document.head.appendChild(script);
+        }
+
+        renderFilterBar();
+        populateSuggestCategories();
+        renderGrid();
+        injectStructuredData();
+
+        document.getElementById('ct-search').addEventListener('input', debounce(renderGrid, 120));
+        document.getElementById('ct-sort').addEventListener('change', renderGrid);
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        import { firebaseConfig } from "./firebase-config.js";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let currentUser = null;
+
+        onAuthStateChanged(auth, (user) => { if (user) currentUser = user; });
+
+        (async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined') {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) { console.error("Auth error", e); }
+        })();
+
+        document.getElementById('suggest-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('suggest-name').value;
+            const category = document.getElementById('suggest-category').value;
+            const url = document.getElementById('suggest-url').value;
+            const desc = document.getElementById('suggest-desc').value;
+            const email = document.getElementById('suggest-email').value;
+            const submitBtn = document.getElementById('suggest-submit-btn');
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Submitting...";
+
+            try {
+                await addDoc(collection(db, "civictech-submissions"), {
+                    name,
+                    category,
+                    url,
+                    desc,
+                    email,
+                    status: "pending",
+                    timestamp: new Date().toISOString(),
+                    userId: currentUser ? currentUser.uid : null
+                });
+
+                document.getElementById('suggest-form').classList.add('hidden');
+                document.getElementById('suggest-success-msg').classList.remove('hidden');
+
+                setTimeout(() => {
+                    toggleSuggestModal(false);
+                    document.getElementById('suggest-form').classList.remove('hidden');
+                    document.getElementById('suggest-success-msg').classList.add('hidden');
+                    document.getElementById('suggest-form').reset();
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Submit Suggestion";
+                }, 3000);
+
+            } catch (err) {
+                console.error("Suggestion failed:", err);
+                submitBtn.innerText = "Retry";
+                submitBtn.disabled = false;
+            }
+        });
     </script>
 </body>
 </html>
