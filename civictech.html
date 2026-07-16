@@ -8,37 +8,28 @@
 
     <!-- Meta Tags -->
     <meta name="description"
-        content="More than a residence, America House is the physical anchor for a digital uprising. We are reclaiming the narrative from the pillars of this compound.">
-    <meta name="keywords" content="America House, Revolution, Digital Uprising, Sovereignty, Site-01">
+        content="A public directory of civic tech tools, platforms, and organizations building the digital infrastructure of democracy — curated by America House.">
+    <meta name="keywords" content="Civic Tech, America House, Democracy Tools, Voting Technology, Open Government, Public Directory">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.america.co/">
-    <meta property="og:title" content="America House">
+    <meta property="og:url" content="https://www.america.co/civictech">
+    <meta property="og:title" content="America House | Civic Tech Directory">
     <meta property="og:description"
-        content="More than a residence, America House is the physical anchor for a digital uprising. We are reclaiming the narrative from the pillars of this compound.">
-
-    <!-- Primary: Animated GIF for Playback -->
-    <meta property="og:image" content="https://www.america.co/meta-img-v3.gif?v=3">
-    <meta property="og:image:type" content="image/gif">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-
-    <!-- Fallback: Static JPEG for Signal/WhatsApp -->
-    <meta property="og:image" content="https://www.america.co/meta-img.jpeg?v=3">
+        content="A public directory of civic tech tools, platforms, and organizations building the digital infrastructure of democracy — curated by America House.">
+    <meta property="og:image" content="https://www.america.co/civictech-meta.jpg?v=1">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-
     <meta property="og:site_name" content="America House">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://www.america.co/">
-    <meta name="twitter:title" content="America House">
+    <meta name="twitter:url" content="https://www.america.co/civictech">
+    <meta name="twitter:title" content="America House | Civic Tech Directory">
     <meta name="twitter:description"
-        content="More than a residence, America House is the physical anchor for a digital uprising. We are reclaiming the narrative from the pillars of this compound.">
-    <meta name="twitter:image" content="https://www.america.co/meta-img-v3.gif?v=3">
+        content="A public directory of civic tech tools, platforms, and organizations building the digital infrastructure of democracy — curated by America House.">
+    <meta name="twitter:image" content="https://www.america.co/civictech-meta.jpg?v=1">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@400;600;700;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
@@ -118,6 +109,12 @@
             color: #fff;
             border-color: var(--navy-brand);
         }
+
+        #filter-bar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        #filter-bar::-webkit-scrollbar { display: none; }
 
         .ct-card.hidden-item { display: none; }
 
@@ -203,6 +200,31 @@
             padding: 1.5rem;
         }
         #review-modal.active { display: flex; }
+
+        @media (max-width: 767px) {
+            #filter-bar {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+                scroll-snap-type: x proximity;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 2px;
+            }
+
+            #filter-bar .filter-pill {
+                flex: 0 0 auto;
+                white-space: nowrap;
+                scroll-snap-align: start;
+            }
+
+            #review-modal { padding: 3px; }
+
+            #review-dialog {
+                width: 100%;
+                max-height: calc(100dvh - 6px);
+                margin: 0;
+            }
+        }
 
         .star-input { display: inline-flex; gap: 4px; }
         .star-input button {
@@ -296,9 +318,6 @@
                     <option value="featured">Sort: Featured Order</option>
                     <option value="name">Sort: Name (A&ndash;Z)</option>
                 </select>
-                <button onclick="toggleSuggestModal(true)" class="bg-[#0a1128] hover:bg-[#e62020] text-white px-6 py-3 md:py-4 font-bold text-[10px] uppercase tracking-widest transition whitespace-nowrap">
-                    + Suggest a Resource
-                </button>
             </div>
             <div class="flex flex-wrap gap-2 mt-4" id="filter-bar" role="group" aria-label="Filter by category"></div>
         </div>
@@ -365,7 +384,7 @@
     </div>
 
     <div id="review-modal">
-        <div class="bg-[#f8f9fa] max-w-2xl w-full mx-6 relative max-h-[92vh] overflow-y-auto border border-slate-300 shadow-2xl">
+        <div id="review-dialog" class="bg-[#f8f9fa] max-w-2xl w-full relative max-h-[92vh] overflow-y-auto border border-slate-300 shadow-2xl">
             <button onclick="closeReviewModal()" class="absolute top-5 right-6 text-slate-400 hover:text-[#e62020] font-editorial text-3xl z-10">&times;</button>
 
             <div class="p-8 md:p-10">
