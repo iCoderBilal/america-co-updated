@@ -31,6 +31,11 @@
         content="A public directory of civic tech tools, platforms, and organizations building the digital infrastructure of democracy — curated by America House.">
     <meta name="twitter:image" content="https://www.america.co/civictech-meta.jpg?v=1">
 
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js">
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js">
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@400;600;700;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
     <style>
@@ -636,6 +641,22 @@
 
         let activeFilter = "all";
         let reviewsBySlug = {};
+        let reviewsLoaded = false;
+
+        // Show the last known rating summaries immediately while Firestore refreshes.
+        try {
+            const cachedRatings = JSON.parse(localStorage.getItem('civictech-rating-cache-v1'));
+            if (cachedRatings && cachedRatings.data) {
+                reviewsBySlug = Object.fromEntries(
+                    Object.entries(cachedRatings.data).map(([slug, rating]) => [
+                        slug,
+                        { avg: rating.avg, count: rating.count, reviews: [] }
+                    ])
+                );
+            }
+        } catch (e) {
+            localStorage.removeItem('civictech-rating-cache-v1');
+        }
 
         function slugify(s) {
             return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -668,7 +689,7 @@
             const agg = reviewsBySlug[p.slug];
             const summary = (agg && agg.count)
                 ? `<span class="stars">${starsHTML(agg.avg)}</span><span class="text-xs font-bold text-slate-600">${agg.avg.toFixed(1)}</span><span class="text-xs font-medium text-slate-400">(${agg.count})</span>`
-                : `<span class="text-xs font-medium text-slate-400">No ratings yet</span>`;
+                : `<span class="text-xs font-medium text-slate-400">${reviewsLoaded ? 'No ratings yet' : 'Loading ratings\u2026'}</span>`;
             return `
                 <div class="ct-card p-6" data-slug="${p.slug}">
                     <div class="flex items-center gap-2 mb-4 flex-wrap">
@@ -859,12 +880,17 @@
             const agg = reviewsBySlug[currentReviewSlug];
             const avg = agg && agg.count ? agg.avg : 0;
             const count = agg ? agg.count : 0;
+            const hasSummary = agg && typeof agg.count === 'number';
 
-            document.getElementById('review-avg-num').textContent = avg.toFixed(1);
+            document.getElementById('review-avg-num').textContent =
+                !reviewsLoaded && !hasSummary ? '\u2014' : avg.toFixed(1);
             document.getElementById('review-avg-stars').innerHTML = starsHTML(avg);
-            document.getElementById('review-count').textContent = count === 0
-                ? 'No ratings yet'
-                : `${count} rating${count > 1 ? 's' : ''}`;
+            document.getElementById('review-count').textContent =
+                !reviewsLoaded && !hasSummary
+                    ? 'Loading ratings\u2026'
+                    : count === 0
+                        ? 'No ratings yet'
+                        : `${count} rating${count > 1 ? 's' : ''}`;
 
             const comments = (agg ? agg.reviews : []).filter(r => r.text && r.text.trim());
             const listEl = document.getElementById('reviews-list');
@@ -875,6 +901,9 @@
 
             if (!comments.length) {
                 listEl.innerHTML = '';
+                emptyEl.textContent = reviewsLoaded
+                    ? 'Be the first to review this project.'
+                    : 'Loading community reviews\u2026';
                 emptyEl.classList.remove('hidden');
                 return;
             }
@@ -961,7 +990,26 @@
 
         // Called by the Firebase module whenever review data changes
         window.__onReviewsData = (data) => {
+            reviewsLoaded = true;
             reviewsBySlug = data || {};
+            const summaries = {};
+            Object.entries(reviewsBySlug).forEach(([slug, value]) => {
+                summaries[slug] = { avg: value.avg || 0, count: value.count || 0 };
+            });
+            try {
+                localStorage.setItem('civictech-rating-cache-v1', JSON.stringify({
+                    updatedAt: Date.now(),
+                    data: summaries
+                }));
+            } catch (e) {
+                // Ratings still work if browser storage is unavailable.
+            }
+            renderGrid();
+            refreshReviewModal();
+        };
+
+        window.__onReviewsError = () => {
+            reviewsLoaded = true;
             renderGrid();
             refreshReviewModal();
         };
@@ -1011,7 +1059,10 @@
                 map[k].reviews.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             });
             if (window.__onReviewsData) window.__onReviewsData(map);
-        }, (err) => console.error("Reviews listener error:", err));
+        }, (err) => {
+            console.error("Reviews listener error:", err);
+            if (window.__onReviewsError) window.__onReviewsError();
+        });
 
         // One review per user per project; re-submitting updates the same document
         window.submitCivicReview = async ({ slug, projectName, name, rating, text }) => {
