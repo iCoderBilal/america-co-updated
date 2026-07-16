@@ -164,6 +164,69 @@
             padding: 1.5rem;
         }
         #suggest-modal.active { display: flex; }
+
+        /* Ratings & Reviews */
+        .stars { display: inline-flex; align-items: center; gap: 1px; }
+        .star { width: 15px; height: 15px; flex-shrink: 0; }
+        .rating-row { display: flex; align-items: center; gap: 6px; min-height: 20px; }
+
+        .ct-card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #eef2f6;
+            margin-top: 1rem;
+            padding-top: 0.85rem;
+        }
+
+        .review-trigger {
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            margin: 0;
+            font: inherit;
+            text-align: left;
+            width: fit-content;
+        }
+        .review-trigger:hover .stars svg[fill="#e2e8f0"] { fill: #cbd5e1; }
+
+        #review-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 110;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 17, 40, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 1.5rem;
+        }
+        #review-modal.active { display: flex; }
+
+        .star-input { display: inline-flex; gap: 4px; }
+        .star-input button {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            line-height: 0;
+            color: #cbd5e1;
+            transition: color 0.15s ease, transform 0.15s ease;
+        }
+        .star-input button:hover { transform: scale(1.12); }
+        .star-input button.on { color: #f59e0b; }
+        .star-input button .star { width: 34px; height: 34px; }
+
+        .review-item { border-top: 1px solid #e2e8f0; padding: 1.1rem 0; }
+        .review-item:first-child { border-top: none; }
+        .review-avatar {
+            width: 38px; height: 38px; border-radius: 999px;
+            background: #0a1128; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 0.8rem; flex-shrink: 0;
+        }
+        #reviews-scroll { max-height: 320px; overflow-y: auto; }
     </style>
 </head>
 <body>
@@ -297,6 +360,65 @@
             <div id="suggest-success-msg" class="hidden text-center py-10">
                 <h4 class="font-editorial font-black text-3xl mb-4 text-[#1e3a8a]">SUGGESTION RECEIVED</h4>
                 <p class="text-sm font-medium text-slate-600 max-w-md mx-auto">Thanks for helping grow the directory. Our team reviews every submission before it goes live.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="review-modal">
+        <div class="bg-[#f8f9fa] max-w-2xl w-full mx-6 relative max-h-[92vh] overflow-y-auto border border-slate-300 shadow-2xl">
+            <button onclick="closeReviewModal()" class="absolute top-5 right-6 text-slate-400 hover:text-[#e62020] font-editorial text-3xl z-10">&times;</button>
+
+            <div class="p-8 md:p-10">
+                <div class="flex items-center gap-3 mb-3">
+                    <img id="review-favicon" src="" alt="" class="ct-favicon">
+                    <span id="review-cat" class="ct-tag"></span>
+                </div>
+                <h2 id="review-title" class="text-3xl md:text-4xl font-editorial font-black tracking-tighter text-[#0a1128] leading-none mb-3">Project</h2>
+                <a id="review-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold uppercase tracking-widest text-[#1e3a8a] hover:text-[#e62020] transition inline-flex items-center gap-1">
+                    Visit Site
+                    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+
+                <div class="flex items-center gap-5 mt-6 pt-6 border-t border-slate-200">
+                    <div id="review-avg-num" class="text-5xl font-editorial font-black text-[#0a1128] leading-none">0.0</div>
+                    <div>
+                        <div id="review-avg-stars" class="stars mb-1"></div>
+                        <div id="review-count" class="text-[10px] font-bold uppercase tracking-widest text-slate-500">No ratings yet</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border-y border-slate-200 p-8 md:p-10">
+                <form id="review-form" class="space-y-5">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-3">Your Rating</label>
+                        <div id="star-input" class="star-input" role="radiogroup" aria-label="Your rating"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Display Name <span class="text-slate-400 normal-case tracking-normal">(optional)</span></label>
+                            <input type="text" id="review-name" maxlength="40" placeholder="Anonymous" class="w-full bg-slate-50 border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Comment <span class="text-slate-400 normal-case tracking-normal">(optional)</span></label>
+                        <textarea id="review-text" maxlength="500" rows="3" placeholder="Share your experience with this tool..." class="w-full bg-slate-50 border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] resize-none rounded-none"></textarea>
+                        <p class="text-[10px] text-slate-400 mt-1 text-right"><span id="review-char">0</span>/500</p>
+                    </div>
+                    <p id="review-error" class="hidden text-[11px] font-bold text-[#e62020] uppercase tracking-widest"></p>
+                    <button type="submit" id="review-submit" class="w-full bg-[#0a1128] hover:bg-[#e62020] text-white font-bold py-4 uppercase tracking-[0.2em] transition text-xs">
+                        Post Review
+                    </button>
+                    <p id="review-success" class="hidden text-center text-[11px] font-bold text-[#1e3a8a] uppercase tracking-widest">Thanks — your review is live.</p>
+                </form>
+            </div>
+
+            <div class="p-8 md:p-10">
+                <h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500 mb-4" id="reviews-heading">Community Reviews</h3>
+                <div id="reviews-scroll">
+                    <div id="reviews-list"></div>
+                    <div id="reviews-empty" class="text-sm text-slate-400 font-medium py-6 text-center">Be the first to review this project.</div>
+                </div>
             </div>
         </div>
     </div>
@@ -494,6 +616,14 @@
         ];
 
         let activeFilter = "all";
+        let reviewsBySlug = {};
+
+        function slugify(s) {
+            return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        }
+
+        const projectsBySlug = {};
+        projects.forEach(p => { p.slug = slugify(p.name); projectsBySlug[p.slug] = p; });
 
         function faviconUrl(url) {
             try {
@@ -504,21 +634,43 @@
             }
         }
 
+        function starsHTML(value, sizeClass) {
+            const cls = sizeClass || 'star';
+            const rounded = Math.round(value);
+            let out = '';
+            for (let i = 1; i <= 5; i++) {
+                const fill = rounded >= i ? '#f59e0b' : '#e2e8f0';
+                out += `<svg class="${cls}" viewBox="0 0 20 20" fill="${fill}"><path d="M10 1.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L10 15l-5.3 2.6 1-5.8L1.5 7.7l5.9-.9z"/></svg>`;
+            }
+            return out;
+        }
+
         function cardHTML(p) {
+            const agg = reviewsBySlug[p.slug];
+            const summary = (agg && agg.count)
+                ? `<span class="stars">${starsHTML(agg.avg)}</span><span class="text-xs font-bold text-slate-600">${agg.avg.toFixed(1)}</span><span class="text-xs font-medium text-slate-400">(${agg.count})</span>`
+                : `<span class="text-xs font-medium text-slate-400">No ratings yet</span>`;
             return `
-                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="ct-card p-6 group">
+                <div class="ct-card p-6" data-slug="${p.slug}">
                     <div class="flex items-center gap-2 mb-4 flex-wrap">
                         <img src="${faviconUrl(p.url)}" alt="" class="ct-favicon" loading="lazy">
                         <span class="ct-tag" style="${catStyles[p.cat]}">${p.cat}</span>
                         ${p.oss ? '<span class="oss-badge">Open Source</span>' : ''}
                     </div>
-                    <h3 class="font-editorial font-black text-xl text-[#0a1128] mb-2 group-hover:text-[#e62020] transition">${p.name}</h3>
+                    <h3 class="font-editorial font-black text-xl text-[#0a1128] mb-2">${p.name}</h3>
                     <p class="text-sm text-slate-600 font-medium leading-relaxed flex-1">${p.desc}</p>
-                    <span class="mt-5 text-[10px] font-bold uppercase tracking-widest text-[#1e3a8a] flex items-center gap-1">
-                        Visit
-                        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </span>
-                </a>
+                    <button type="button" class="review-trigger rating-row mt-4" onclick="openReviewModal('${p.slug}')" aria-label="View ratings and reviews for ${p.name}">${summary}</button>
+                    <div class="ct-card-actions">
+                        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold uppercase tracking-widest text-[#1e3a8a] hover:text-[#e62020] transition flex items-center gap-1">
+                            Visit
+                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                        <button type="button" onclick="openReviewModal('${p.slug}')" class="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-[#0a1128] transition flex items-center gap-1">
+                            Rate &amp; Review
+                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4-.8L3 20l1.3-3.5A7.6 7.6 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                        </button>
+                    </div>
+                </div>
             `;
         }
 
@@ -607,12 +759,199 @@
 
         document.getElementById('ct-search').addEventListener('input', debounce(renderGrid, 120));
         document.getElementById('ct-sort').addEventListener('change', renderGrid);
+
+        /* ---------- Ratings & Reviews ---------- */
+        let currentReviewSlug = null;
+        let selectedRating = 0;
+
+        function escapeHTML(str) {
+            return (str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        const badWords = ['fuck', 'shit', 'bitch', 'asshole', 'cunt', 'nigger', 'faggot'];
+        function cleanText(str) {
+            let out = str;
+            badWords.forEach(w => {
+                out = out.replace(new RegExp(w, 'gi'), m => m[0] + '*'.repeat(Math.max(1, m.length - 1)));
+            });
+            return out;
+        }
+
+        function timeAgo(ts) {
+            if (!ts) return '';
+            const s = Math.floor((Date.now() - ts) / 1000);
+            if (s < 60) return 'just now';
+            const m = Math.floor(s / 60); if (m < 60) return m + 'm ago';
+            const h = Math.floor(m / 60); if (h < 24) return h + 'h ago';
+            const d = Math.floor(h / 24); if (d < 30) return d + 'd ago';
+            const mo = Math.floor(d / 30); if (mo < 12) return mo + 'mo ago';
+            return Math.floor(mo / 12) + 'y ago';
+        }
+
+        function renderStarInput() {
+            const wrap = document.getElementById('star-input');
+            let out = '';
+            for (let i = 1; i <= 5; i++) {
+                out += `<button type="button" data-val="${i}" class="${i <= selectedRating ? 'on' : ''}" role="radio" aria-checked="${i === selectedRating}" aria-label="${i} star${i > 1 ? 's' : ''}" onclick="setRating(${i})">
+                    <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L10 15l-5.3 2.6 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+                </button>`;
+            }
+            wrap.innerHTML = out;
+        }
+
+        function setRating(v) {
+            selectedRating = v;
+            renderStarInput();
+            document.getElementById('review-error').classList.add('hidden');
+        }
+
+        function openReviewModal(slug) {
+            const p = projectsBySlug[slug];
+            if (!p) return;
+            currentReviewSlug = slug;
+            selectedRating = 0;
+
+            document.getElementById('review-favicon').src = faviconUrl(p.url);
+            document.getElementById('review-cat').textContent = p.cat;
+            document.getElementById('review-cat').setAttribute('style', catStyles[p.cat]);
+            document.getElementById('review-title').textContent = p.name;
+            document.getElementById('review-link').href = p.url;
+
+            document.getElementById('review-form').reset();
+            document.getElementById('review-char').textContent = '0';
+            document.getElementById('review-success').classList.add('hidden');
+            document.getElementById('review-error').classList.add('hidden');
+            document.getElementById('review-form').classList.remove('hidden');
+            renderStarInput();
+            refreshReviewModal();
+
+            document.getElementById('review-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReviewModal() {
+            document.getElementById('review-modal').classList.remove('active');
+            document.body.style.overflow = '';
+            currentReviewSlug = null;
+        }
+
+        function refreshReviewModal() {
+            if (!currentReviewSlug) return;
+            const agg = reviewsBySlug[currentReviewSlug];
+            const avg = agg && agg.count ? agg.avg : 0;
+            const count = agg ? agg.count : 0;
+
+            document.getElementById('review-avg-num').textContent = avg.toFixed(1);
+            document.getElementById('review-avg-stars').innerHTML = starsHTML(avg);
+            document.getElementById('review-count').textContent = count === 0
+                ? 'No ratings yet'
+                : `${count} rating${count > 1 ? 's' : ''}`;
+
+            const comments = (agg ? agg.reviews : []).filter(r => r.text && r.text.trim());
+            const listEl = document.getElementById('reviews-list');
+            const emptyEl = document.getElementById('reviews-empty');
+            document.getElementById('reviews-heading').textContent = comments.length
+                ? `Community Reviews (${comments.length})`
+                : 'Community Reviews';
+
+            if (!comments.length) {
+                listEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+            emptyEl.classList.add('hidden');
+            listEl.innerHTML = comments.map(r => {
+                const name = escapeHTML(r.name || 'Anonymous');
+                const initial = (name.trim()[0] || 'A').toUpperCase();
+                return `
+                    <div class="review-item flex gap-3">
+                        <div class="review-avatar">${initial}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <span class="font-bold text-sm text-[#0a1128]">${name}</span>
+                                <span class="text-[10px] text-slate-400 font-medium">${timeAgo(r.createdAt)}</span>
+                            </div>
+                            <div class="stars my-1">${starsHTML(r.rating)}</div>
+                            <p class="text-sm text-slate-600 font-medium leading-relaxed break-words">${escapeHTML(cleanText(r.text))}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('review-text').addEventListener('input', (e) => {
+            document.getElementById('review-char').textContent = e.target.value.length;
+        });
+
+        document.getElementById('review-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'review-modal') closeReviewModal();
+        });
+
+        document.getElementById('review-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById('review-error');
+            if (selectedRating < 1) {
+                errEl.textContent = 'Please select a star rating.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (typeof window.submitCivicReview !== 'function') {
+                errEl.textContent = 'Still connecting — try again in a moment.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            const p = projectsBySlug[currentReviewSlug];
+            const btn = document.getElementById('review-submit');
+            btn.disabled = true;
+            btn.textContent = 'Posting...';
+            try {
+                await window.submitCivicReview({
+                    slug: currentReviewSlug,
+                    projectName: p ? p.name : currentReviewSlug,
+                    name: document.getElementById('review-name').value.trim().slice(0, 40),
+                    rating: selectedRating,
+                    text: cleanText(document.getElementById('review-text').value.trim().slice(0, 500))
+                });
+                document.getElementById('review-form').classList.add('hidden');
+                document.getElementById('review-success').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('review-form').classList.remove('hidden');
+                    document.getElementById('review-success').classList.add('hidden');
+                    document.getElementById('review-form').reset();
+                    document.getElementById('review-char').textContent = '0';
+                    selectedRating = 0;
+                    renderStarInput();
+                    btn.disabled = false;
+                    btn.textContent = 'Post Review';
+                }, 1800);
+            } catch (err) {
+                console.error('Review failed:', err);
+                errEl.textContent = 'Could not post review. Please try again.';
+                errEl.classList.remove('hidden');
+                btn.disabled = false;
+                btn.textContent = 'Post Review';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (document.getElementById('review-modal').classList.contains('active')) closeReviewModal();
+                if (document.getElementById('suggest-modal').classList.contains('active')) toggleSuggestModal(false);
+            }
+        });
+
+        // Called by the Firebase module whenever review data changes
+        window.__onReviewsData = (data) => {
+            reviewsBySlug = data || {};
+            renderGrid();
+            refreshReviewModal();
+        };
     </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, addDoc, setDoc, doc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         import { firebaseConfig } from "./firebase-config.js";
 
@@ -633,6 +972,43 @@
                 }
             } catch (e) { console.error("Auth error", e); }
         })();
+
+        /* ---------- Ratings & Reviews data ---------- */
+        // Live listener: one review document per user per project (id = slug__uid)
+        onSnapshot(collection(db, "civictech-reviews"), (snap) => {
+            const map = {};
+            snap.forEach(d => {
+                const r = d.data();
+                if (!r || !r.slug) return;
+                const m = map[r.slug] || (map[r.slug] = { count: 0, sum: 0, reviews: [] });
+                if (typeof r.rating === 'number' && r.rating >= 1 && r.rating <= 5) {
+                    m.sum += r.rating;
+                    m.count++;
+                }
+                m.reviews.push(r);
+            });
+            Object.keys(map).forEach(k => {
+                map[k].avg = map[k].count ? map[k].sum / map[k].count : 0;
+                map[k].reviews.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            });
+            if (window.__onReviewsData) window.__onReviewsData(map);
+        }, (err) => console.error("Reviews listener error:", err));
+
+        // One review per user per project; re-submitting updates the same document
+        window.submitCivicReview = async ({ slug, projectName, name, rating, text }) => {
+            if (!currentUser) throw new Error("not-authenticated");
+            const id = `${slug}__${currentUser.uid}`;
+            await setDoc(doc(db, "civictech-reviews", id), {
+                slug,
+                projectName: projectName || slug,
+                name: (name || "Anonymous").slice(0, 40),
+                rating,
+                text: (text || "").slice(0, 500),
+                uid: currentUser.uid,
+                createdAt: Date.now(),
+                timestamp: new Date().toISOString()
+            });
+        };
 
         document.getElementById('suggest-form').addEventListener('submit', async (e) => {
             e.preventDefault();
