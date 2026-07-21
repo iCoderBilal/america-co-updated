@@ -466,8 +466,8 @@
         </button>
     </nav>
 
-    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden">
-        <div class="flex flex-col items-center justify-center h-full gap-8">
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden overflow-y-auto">
+        <div class="flex flex-col items-center justify-center min-h-full gap-8 pt-28 pb-12 overflow-y-auto">
             <a href="#compound" onclick="toggleMobileMenu()" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Compound</a>
             <a href="#interiors" onclick="toggleMobileMenu()" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Interiors</a>
             <a href="gallery.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Gallery</a>
@@ -540,9 +540,9 @@
                 <button onclick="toggleModal(true)" class="bg-[#e62020] text-white px-10 py-4 font-bold text-xs uppercase tracking-widest hover:bg-[#0a1128] transition">
                     Sign The Ledger
                 </button>
-                <button onclick="document.getElementById('mission').scrollIntoView({behavior: 'smooth'})" class="border border-[#0a1128] text-[#0a1128] px-10 py-4 font-bold text-xs uppercase tracking-widest hover:bg-slate-100 transition text-center">
+                <a href="manifesto.html" class="border border-[#0a1128] text-[#0a1128] px-10 py-4 font-bold text-xs uppercase tracking-widest hover:bg-slate-100 transition text-center">
                     Read The Manifesto
-                </button>
+                </a>
             </div>
         </div>
         
@@ -624,7 +624,7 @@
             <div class="grid md:grid-cols-2 gap-12">
                 <div class="space-y-4 md:mt-12">
                     <div class="aspect-[4/5] overflow-hidden border border-slate-700 p-2 bg-white shadow-sm">
-                        <img src="images/artery-media-studio-v2.png" alt="The Artery — Media Production Corridor" class="w-full h-full object-cover">
+                        <img src="images/7c4ef064cbfddcbfdcc9112de2ef1072-uncropped_scaled_within_1536_1152.webp" alt="The Artery — Media Production Corridor" class="w-full h-full object-cover" style="overflow-clip-margin: unset;">
                     </div>
                     <h3 class="font-editorial font-black text-2xl uppercase text-[#1e3a8a]">The Artery</h3>
                     <p class="text-sm text-slate-300 font-medium">Media Production Corridor. Where tactical narratives are cut, compiled, and prepared for mass distribution.</p>
@@ -632,7 +632,7 @@
                 
                 <div class="space-y-4 md:mt-24">
                     <div class="aspect-[4/5] overflow-hidden border border-slate-700 p-2 bg-white shadow-sm">
-                        <img src="images/1d6e7213c9495122c741008a9845d7e0-uncropped_scaled_within_1536_1152.webp" alt="The Cabinet — Strategic Council Chambers" class="w-full h-full object-cover">
+                        <img src="images/1d6e7213c9495122c741008a9845d7e0-uncropped_scaled_within_1536_1152.webp" alt="The Cabinet — Strategic Council Chambers" class="w-full h-full object-cover" style="overflow-clip-margin: unset;">
                     </div>
                     <h3 class="font-editorial font-black text-2xl uppercase text-[#e62020]">The Cabinet</h3>
                     <p class="text-sm text-slate-300 font-medium">Strategic Council Chambers. The physical nexus where digital actions are plotted and institutional responses are analyzed.</p>

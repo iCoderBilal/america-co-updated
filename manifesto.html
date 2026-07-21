@@ -42,7 +42,7 @@
     <meta name="twitter:image" content="https://www.america.co/meta-img-v3.gif?v=3">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Montserrat:wght@900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -50,6 +50,10 @@
             color: #1e293b;
             overflow-x: hidden;
             min-height: 100vh;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
         }
 
         .manifesto-gradient {
@@ -72,13 +76,8 @@
             border-color: #e2e8f0;
         }
 
-        .red-accent {
-            color: #ef4444;
-        }
-
-        .blue-accent {
-            color: #3b82f6;
-        }
+        .red-accent { color: #ef4444; }
+        .blue-accent { color: #3b82f6; }
 
         .section-reveal {
             opacity: 0;
@@ -91,20 +90,69 @@
             transform: translateY(0);
         }
 
-        .bullet-point {
-            position: relative;
-            padding-left: 1.5rem;
+        /* Long-form reading typography */
+        .prose-manifesto p {
+            font-size: 1.075rem;
+            line-height: 1.85;
+            color: #334155;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
         }
 
-        .bullet-point::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: #ef4444;
+        @media (min-width: 768px) {
+            .prose-manifesto p {
+                font-size: 1.2rem;
+                line-height: 1.9;
+            }
+        }
+
+        .prose-manifesto strong { color: #0f172a; font-weight: 800; }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: #3b82f6;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.9rem, 5vw, 3.25rem);
+            line-height: 1.0;
+            letter-spacing: -0.03em;
+            color: #0f172a;
             font-weight: 900;
         }
 
-        /* Subtle scanline for light mode */
+        .pull-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 900;
+            font-size: clamp(1.6rem, 4.5vw, 2.75rem);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            color: #0f172a;
+        }
+
+        .bullet-point {
+            position: relative;
+            padding-left: 1.75rem;
+            line-height: 1.7;
+        }
+
+        .bullet-point::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.6em;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            transform: rotate(45deg);
+        }
+
         .scanlines {
             position: fixed;
             inset: 0;
@@ -116,20 +164,24 @@
         }
 
         .hero-title {
-            font-size: clamp(3rem, 10vw, 7rem);
-            line-height: 0.9;
+            font-size: clamp(2.75rem, 9.5vw, 6.5rem);
+            line-height: 0.85;
             letter-spacing: -0.05em;
             color: #0f172a;
-            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
         }
 
-        /* Ensure all headings are high-contrast */
-        h2 {
-            color: #0f172a !important;
-            letter-spacing: -0.02em;
+        /* Blue hero band */
+        .hero-band {
+            background:
+                radial-gradient(circle at 50% -20%, rgba(82, 132, 242, 0.35) 0%, transparent 60%),
+                linear-gradient(135deg, #0a1128 0%, #16296b 55%, #1e3a8a 100%);
         }
 
-        /* Header Accent */
+        .hero-band .hero-title { color: #ffffff; }
+        .hero-band .header-meta { color: #7aa2ff; }
+
+        h2 { letter-spacing: -0.02em; }
+
         .header-meta {
             color: #3b82f6;
             font-weight: 900;
@@ -138,7 +190,6 @@
             letter-spacing: 0.5em;
         }
 
-        /* Shared Pill Component */
         .nav-pill-sync {
             background: #0F172A;
             backdrop-filter: blur(15px);
@@ -146,8 +197,322 @@
             box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
         }
 
-        .font-logo {
-            font-family: 'Montserrat', sans-serif;
+        .font-logo { font-family: 'Montserrat', sans-serif; }
+
+        /* Header (matches homepage) */
+        #hamburger-btn.menu-open .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        #hamburger-btn.menu-open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        #hamburger-btn.menu-open .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        #enlist-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 105;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 17, 40, 0.95);
+            backdrop-filter: blur(5px);
+        }
+        #enlist-modal.active {
+            display: flex;
+        }
+
+        /* Editorial figure / image */
+        .editorial-figure {
+            margin: 0;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        .editorial-figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .figure-caption {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        /* Guiding principles */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .principles-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+        }
+
+        .principle {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            background: #ffffff;
+            border: 1px solid #eef2f7;
+            border-radius: 18px;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .principle:hover {
+            transform: translateY(-3px);
+            border-color: #dbe4f0;
+            box-shadow: 0 18px 40px -22px rgba(30, 58, 138, 0.4);
+        }
+
+        .principle .idx {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #e62020;
+            line-height: 1.4;
+            min-width: 2.25rem;
+        }
+
+        .principle p {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #334155;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* Big stat */
+        .stat-huge {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(4.5rem, 16vw, 11rem);
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            background: linear-gradient(120deg, #1e3a8a 0%, #e62020 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Why axis quote band */
+        .quote-band {
+            background: #0a1128;
+            color: #fff;
+        }
+
+        /* Closing eagle */
+        .closing-figure { position: relative; }
+        .closing-figure .cta-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .floaty { animation: floaty 6s ease-in-out infinite; }
+
+        /* Reading progress bar */
+        #read-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            width: 0%;
+            z-index: 110;
+            background: linear-gradient(90deg, #e62020 0%, #1e3a8a 100%);
+            box-shadow: 0 0 10px rgba(30, 58, 138, 0.5);
+            transition: width 0.08s linear;
+        }
+
+        /* Hero floating glow orbs + scroll cue */
+        .hero-band { position: relative; overflow: hidden; }
+        .hero-band::before,
+        .hero-band::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero-band::before {
+            width: 360px; height: 360px;
+            background: radial-gradient(circle, rgba(82, 132, 242, 0.55), transparent 70%);
+            top: -90px; left: -70px;
+            animation: orbFloat 13s ease-in-out infinite;
+        }
+        .hero-band::after {
+            width: 320px; height: 320px;
+            background: radial-gradient(circle, rgba(230, 32, 32, 0.35), transparent 70%);
+            bottom: -110px; right: -50px;
+            animation: orbFloat 17s ease-in-out infinite reverse;
+        }
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(35px, 22px); }
+        }
+
+        .scroll-cue {
+            display: inline-flex;
+            margin-top: 2.5rem;
+            color: rgba(255, 255, 255, 0.55);
+            animation: bounceDown 2.2s ease-in-out infinite;
+        }
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); opacity: 0.5; }
+            50% { transform: translateY(9px); opacity: 1; }
+        }
+
+        /* Staggered principle cards */
+        .principle {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .section-reveal.active .principle { opacity: 1; transform: translateY(0); }
+        .section-reveal.active .principle:nth-child(1) { transition-delay: 0.05s; }
+        .section-reveal.active .principle:nth-child(2) { transition-delay: 0.10s; }
+        .section-reveal.active .principle:nth-child(3) { transition-delay: 0.15s; }
+        .section-reveal.active .principle:nth-child(4) { transition-delay: 0.20s; }
+        .section-reveal.active .principle:nth-child(5) { transition-delay: 0.25s; }
+        .section-reveal.active .principle:nth-child(6) { transition-delay: 0.30s; }
+        .section-reveal.active .principle:nth-child(7) { transition-delay: 0.35s; }
+        .section-reveal.active .principle:nth-child(8) { transition-delay: 0.40s; }
+        .section-reveal.active .principle:nth-child(9) { transition-delay: 0.45s; }
+        .section-reveal.active .principle:nth-child(10) { transition-delay: 0.50s; }
+
+        /* Moonshot comparison bars */
+        .vote-bars {
+            max-width: 620px;
+            margin: 2.75rem auto 0;
+            display: grid;
+            gap: 1.15rem;
+            text-align: left;
+        }
+        .vote-bar-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #64748b;
+            margin-bottom: 0.45rem;
+        }
+        .vote-bar-label .val { font-family: 'Playfair Display', serif; font-size: 1rem; color: #0f172a; }
+        .vote-bar-track {
+            height: 14px;
+            background: #eef2f7;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .vote-bar-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 999px;
+            transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .vote-bar-fill.even { background: #94a3b8; }
+        .vote-bar-fill.lbj { background: #1e3a8a; }
+        .vote-bar-fill.goal { background: linear-gradient(90deg, #1e3a8a, #e62020); }
+        .vote-bar-row.goal .vote-bar-label .val { color: #e62020; }
+
+        /* Typewriter (President-You example) */
+        .typewriter { display: inline; }
+        .typewriter.typing::after {
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: 1.05em;
+            margin-left: 2px;
+            background: #7aa2ff;
+            vertical-align: text-bottom;
+            animation: caretBlink 0.9s step-end infinite;
+        }
+        @keyframes caretBlink { 50% { opacity: 0; } }
+
+        /* Why Axis pulsing glow */
+        .why-glow {
+            animation: floaty 6s ease-in-out infinite, whyPulse 5s ease-in-out infinite;
+        }
+        @keyframes whyPulse {
+            0%, 100% { box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5), 0 0 40px rgba(82,132,242,0.12); }
+            50% { box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5), 0 0 75px rgba(82,132,242,0.42); }
+        }
+
+        /* Text play — word-by-word heading reveal */
+        .word-anim {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(0.6em) rotate(2deg);
+            transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+        .word-anim.in { opacity: 1; transform: translateY(0) rotate(0); }
+
+        /* Text play — highlighter marker sweep */
+        .mark {
+            background-image: linear-gradient(120deg, rgba(230, 32, 32, 0.22), rgba(230, 32, 32, 0.22));
+            background-repeat: no-repeat;
+            background-size: 0% 40%;
+            background-position: 0 88%;
+            transition: background-size 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 0 0.06em;
+        }
+        .mark.lit { background-size: 100% 40%; }
+        .mark.blue { background-image: linear-gradient(120deg, rgba(30, 58, 138, 0.22), rgba(30, 58, 138, 0.22)); }
+        .mark.on-dark { background-image: linear-gradient(120deg, rgba(230, 32, 32, 0.45), rgba(230, 32, 32, 0.45)); }
+
+        /* Text play — interactive hero word */
+        .hero-title span {
+            display: inline-block;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.35s ease;
+        }
+        .hero-title span:hover {
+            transform: skewX(-6deg) scale(1.03);
+            text-shadow: 0 12px 36px rgba(230, 32, 32, 0.5);
+        }
+
+        /* Text play — principle number hover */
+        .principle .idx { display: inline-block; transition: transform 0.3s ease, color 0.3s ease; }
+        .principle:hover .idx { transform: scale(1.28) translateY(-2px); color: #1e3a8a; }
+
+        /* Text play — animated gradient text */
+        .grad-anim {
+            background: linear-gradient(90deg, #e62020, #1e3a8a, #e62020);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradText 4.5s linear infinite;
+        }
+        @keyframes gradText { to { background-position: 200% center; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-band::before, .hero-band::after, .scroll-cue, .why-glow, .floaty { animation: none !important; }
+            .section-reveal, .section-reveal .principle { transition: none !important; }
+            .word-anim { opacity: 1 !important; transform: none !important; }
+            .grad-anim { animation: none !important; }
+            .mark { transition: none !important; }
         }
 
         /* Coalition Ecosystem */
@@ -188,9 +553,7 @@
             transition: transform 0.22s ease, opacity 0.22s ease;
         }
 
-        .partner-item:hover {
-            transform: translateY(-3px);
-        }
+        .partner-item:hover { transform: translateY(-3px); }
 
         .partner-item img {
             max-height: 52px;
@@ -218,10 +581,7 @@
             margin: 0.25rem auto 0;
         }
 
-        .partners-row-center .partner-item {
-            width: auto;
-            height: 52px;
-        }
+        .partners-row-center .partner-item { width: auto; height: 52px; }
 
         .partner-item img[alt="Pres2028.com"] { max-height: 44px; max-width: 200px; }
         .partner-item img[alt="Vote Impact"] { max-height: 46px; max-width: 180px; }
@@ -288,113 +648,393 @@
 </head>
 
 <body class="antialiased selection:bg-red-600 selection:text-white manifesto-gradient min-h-screen font-medium">
+    <div id="read-progress"></div>
     <div class="scanlines"></div>
 
-    <!-- Navigation -->
-    <nav class="fixed top-8 w-full z-[100] px-6 flex justify-center">
-        <div class="nav-pill-sync px-6 md:px-10 py-3 rounded-full flex items-center gap-4 md:gap-10">
-            <a href="index.html" class="flex items-center gap-4 group">
-                <div class="text-base md:text-lg font-black italic tracking-wide">
-                    <span class="text-[#5284f2]">AMERICA</span><span class="text-red-600">HOUSE</span>
-                </div>
-            </a>
-            <div class="h-4 w-px bg-slate-200"></div>
-            <a href="index.html"
-                class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-100 hover:text-slate-200 transition">Home</a>
-            <div class="h-4 w-px bg-slate-200"></div>
-            <a href="gallery.html"
-                class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-100 hover:text-slate-200 transition">Gallery</a>
-            <div class="h-4 w-px bg-slate-200"></div>
-            <a href="civictech.html"
-                class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-100 hover:text-slate-200 transition">Civic Tech</a>
+    <!-- Navigation (matches homepage) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 md:px-6 py-3 md:py-4 lg:pt-[27px] flex justify-between items-center">
+        <div class="hidden lg:flex items-center gap-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="index.html#compound" class="hover:text-[#0a1128] transition">Compound</a>
+            <a href="index.html#interiors" class="hover:text-[#0a1128] transition">Interiors</a>
         </div>
+
+        <a href="index.html" class="flex lg:hidden items-center gap-2">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-6 sm:h-8 w-auto flex-shrink-0">
+            <div class="text-lg sm:text-2xl font-logo font-black tracking-tighter whitespace-nowrap">
+                <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
+            </div>
+        </a>
+
+        <a href="index.html" class="hidden lg:flex items-center gap-3 absolute left-1/2 transform -translate-x-1/2">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-10 w-auto flex-shrink-0">
+            <div class="text-3xl font-logo font-black tracking-tighter whitespace-nowrap">
+                <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
+            </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-6 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="gallery.html" class="hover:text-[#0a1128] transition">Gallery</a>
+            <a href="civictech.html" class="hover:text-[#0a1128] transition">Civic Tech</a>
+            <a href="index.html#council" class="hover:text-[#0a1128] transition">Council</a>
+            <button onclick="toggleModal(true)" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-6 py-2 font-bold text-[10px] uppercase tracking-widest transition shadow-sm">
+                ENLIST
+            </button>
+        </div>
+
+        <button onclick="toggleMobileMenu()" id="hamburger-btn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]">
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+        </button>
     </nav>
 
-    <main class="max-w-5xl mx-auto px-2 md:px-6 pt-48 pb-8 md:pb-32 relative z-10">
-        <!-- Header -->
-        <header class="mb-24 text-center section-reveal">
-            <div class="header-meta mb-6">Foundational Document // Alpha-01</div>
-            <h1 class="hero-title font-black italic uppercase mb-8">
-                THE <br>
-                <span class="text-red-600 underline decoration-[12px] underline-offset-[12px]">MANIFESTO</span>
-            </h1>
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden overflow-y-auto">
+        <div class="flex flex-col items-center justify-center min-h-full gap-8 pt-28 pb-12 overflow-y-auto">
+            <a href="index.html#compound" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Compound</a>
+            <a href="index.html#interiors" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Interiors</a>
+            <a href="gallery.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Gallery</a>
+            <a href="civictech.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Civic Tech</a>
+            <a href="index.html#council" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Council</a>
+            <a href="manifesto.html" class="text-2xl font-editorial font-black tracking-tight text-[#e62020] hover:text-[#0a1128] transition">Manifesto</a>
+            <div class="w-12 h-[2px] bg-slate-200 my-2"></div>
+            <button onclick="toggleMobileMenu(); toggleModal(true);" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-10 py-4 font-bold text-xs uppercase tracking-widest transition">
+                Sign The Ledger
+            </button>
+        </div>
+    </div>
+
+    <div id="enlist-modal">
+        <div class="bg-[#f8f9fa] p-8 md:p-12 max-w-2xl w-full mx-6 relative overflow-hidden max-h-[90vh] overflow-y-auto border border-slate-300 shadow-2xl">
+            <button onclick="toggleModal(false)" class="absolute top-6 right-8 text-slate-400 hover:text-[#e62020] font-editorial text-3xl">&times;</button>
+            <div class="text-center mb-8">
+                <div class="text-[#1e3a8a] font-bold text-[10px] uppercase tracking-[0.4em] mb-4">Official Intake</div>
+                <h2 class="text-3xl md:text-5xl font-editorial font-black uppercase tracking-tighter mb-2 text-[#0a1128] leading-none">THE NATIONAL <br> LEDGER</h2>
+                <div class="w-16 h-1 bg-[#e62020] mx-auto mt-6"></div>
+            </div>
+
+            <form id="enlistment-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Legal Designation</label>
+                        <input type="text" id="enlist-name" placeholder="Full Name" required class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Primary Comms</label>
+                        <input type="email" id="enlist-email" placeholder="Email Address" required class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Strategic Utility</label>
+                    <textarea id="enlist-superpowers" placeholder="Detail your specific skills, superpowers, resources, or capabilities that benefit the movement." required rows="3" class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] resize-none rounded-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Public Nodes (Optional)</label>
+                    <input type="url" id="enlist-social" placeholder="Link to primary social media presence" class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full bg-[#0a1128] hover:bg-[#e62020] text-white font-bold py-4 uppercase tracking-[0.2em] transition">
+                    Submit to Record
+                </button>
+            </form>
+
+            <div id="success-msg" class="hidden text-center py-10">
+                <h4 class="font-editorial font-black text-3xl mb-4 text-[#1e3a8a]">RECORD CONFIRMED</h4>
+                <p class="text-sm font-medium text-slate-600 max-w-md mx-auto">Your details have been securely logged. Stand by for further directives from Site-01.</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="relative z-10">
+        <!-- Hero -->
+        <header class="hero-band pt-32 md:pt-40 pb-14 md:pb-20 section-reveal">
+            <div class="max-w-5xl mx-auto px-5 md:px-6 text-center relative z-10">
+                <div class="header-meta mb-6">Foundational Document // Alpha-01</div>
+                <h1 class="hero-title font-black italic uppercase mb-8">
+                    THE <br>
+                    <span class="text-red-500 underline decoration-[8px] md:decoration-[12px] underline-offset-[8px] md:underline-offset-[14px]">MANIFESTO</span>
+                </h1>
+                <p class="text-base md:text-xl font-editorial italic text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    America House exists to create the Great American Awakening 2.0.
+                </p>
+                <a href="#why-here" aria-label="Scroll to read" class="scroll-cue">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </a>
+            </div>
         </header>
 
-        <section class="mb-20 section-reveal">
-            <div class="glass-card p-8 md:p-12 rounded-[40px]">
-                <h2 class="text-2xl md:text-4xl font-black italic uppercase mb-8 border-l-4 border-red-600 pl-6">The
-                    Crisis of Representation</h2>
-                <p class="text-lg md:text-2xl text-slate-700 leading-relaxed mb-10 font-bold italic">
-                    "The current political system operates exactly as designed for everyone except the American people.
-                    We are running on a 200-year-old operating system characterized by institutional gridlock, party
-                    tribalism, and zero transparency."
-                </p>
-                <ul class="space-y-6 text-slate-500 font-semibold text-sm md:text-base">
-                    <li class="bullet-point">Congress maintains a 13% approval rating while incumbents win re-election
-                        at rates exceeding 90%.</li>
-                    <li class="bullet-point">Politicians answer primarily to party leadership and the donor class,
-                        leaving a massive vacuum at the center of American power.</li>
-                    <li class="bullet-point">Voters under the age of 35 have completely abandoned legacy cable news,
-                        creating an information gap now filled by raw social platforms.</li>
-                </ul>
+        <!-- Why We Are Here -->
+        <section id="why-here" class="max-w-3xl mx-auto px-5 md:px-6 py-14 md:py-20 section-reveal">
+            <span class="eyebrow">Why We Are Here</span>
+            <h2 class="section-title mb-8">We are here to amplify the people&rsquo;s voices.</h2>
+            <div class="prose-manifesto">
+                <p>To end apathy and despair&mdash;and catalyze widespread participation in bringing our invisible potential to light.</p>
+                <p>We are beginning to harness the power of the internet to coordinate real-world systemic change. This is just the beginning&hellip;</p>
+                <p>We have yet to see a national narrative pointed in the direction laid out in this manifesto. Many people and groups have crafted visions of a better future, but no coordinated effort has risen above the corporatocracy.</p>
+                <p>Thus, we remain divided, while common-sense upgrades remain invisible because no light is cast on them.</p>
+                <p>That is why we decided to build a narrative HQ to carry the American Revolution/Revelation/Reclamation forward.</p>
+            </div>
+
+            <figure class="editorial-figure my-10">
+                <img src="images/44cafcc234938fa6f5ef96d3f9fd1729-cc_ft_960.webp" alt="America House — the physical narrative HQ, 30 minutes from the Capitol" loading="lazy">
+            </figure>
+            <figcaption class="figure-caption -mt-6 mb-10">America House &mdash; the narrative HQ, minutes from the Capitol.</figcaption>
+
+            <div class="prose-manifesto">
+                <p><strong>America House is building the future of political media:</strong> a new kind of transparent institution designed to rebuild trust.</p>
+                <p>We believe in common-sense politics. We rise above labels and into the Why Axis.</p>
+                <p>Our goal is to become the nation&rsquo;s leading civic/political institution. Being universally supportable is not only virtuous&mdash;it is practical. It&rsquo;s common sense.</p>
+                <p>To become the biggest media institution in politics, we need to be loved by all.</p>
             </div>
         </section>
 
-        <!-- Section 2: The New Infrastructure -->
-        <section class="mb-20 section-reveal">
-            <div class="glass-card p-8 md:p-12 rounded-[40px]">
-                <h2 class="text-2xl md:text-4xl font-black italic uppercase mb-8 border-l-4 border-blue-600 pl-6">The
-                    New Infrastructure</h2>
-                <p class="text-lg md:text-2xl text-slate-700 leading-relaxed mb-10 font-bold italic">
-                    "More than just a desire for change, the public requires an entirely new distribution infrastructure
-                    for democracy. America House scales the reality of the modern attention economy."
-                </p>
-                <ul class="space-y-6 text-slate-500 font-semibold text-sm md:text-base">
-                    <li class="bullet-point">We are building a physical hub 30 minutes from the Capitol that intersects
-                        modern media with the purpose of a civic institution.</li>
-                    <li class="bullet-point">Independent candidates, civic tech builders, and top-tier influencers will
-                        live and collaborate under one roof.</li>
-                    <li class="bullet-point">By leveraging compound virality and daily outputs like podcasts and live
-                        streams, we replace curated political talking points with radical transparency and unfiltered
-                        human connection.</li>
-                    <li class="bullet-point">America House empowers both citizens and candidates to challenge broken
-                        assumptions and speak honestly about exponential threats like AI and job displacement.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Section 3: The Mathematical Leverage -->
-        <section class="mb-24 section-reveal">
-            <div
-                class="bg-blue-600/5 border border-blue-600/10 p-8 md:p-12 rounded-[40px] shadow-2xl shadow-blue-900/10">
-                <h2 class="text-2xl md:text-4xl font-black italic uppercase mb-8 border-l-4 border-blue-600 pl-6">The
-                    Mathematical Leverage</h2>
-                <p class="text-lg md:text-2xl text-slate-700 leading-relaxed mb-10 font-bold italic">
-                    "This movement relies on arithmetic rather than pure ideology. The system survives through division,
-                    but mathematically, the two-party duopoly remains highly vulnerable."
-                </p>
-                <div class="mb-10 p-6 bg-blue-50/50 rounded-2xl border border-blue-100">
-                    <p class="text-blue-600 font-black text-[10px] uppercase tracking-widest mb-4">Strategic Execution
-                        Phase</p>
-                    <p class="text-slate-600 font-bold leading-relaxed">To execute this takeover, we are targeting the
-                        precise point of leverage:</p>
+        <!-- Guiding Principles -->
+        <section class="py-14 md:py-20 bg-[#f7f9fc] border-y border-slate-200 section-reveal">
+            <div class="max-w-5xl mx-auto px-5 md:px-6">
+                <div class="text-center mb-10 md:mb-14">
+                    <span class="eyebrow">Guiding Principles</span>
+                    <h2 class="section-title mb-5">What We Stand For</h2>
+                    <p class="max-w-2xl mx-auto text-slate-500 font-medium leading-relaxed">
+                        Our values are not set in stone, and we will build infrastructure for collective representation through digital polling. For now, this is what we stand for:
+                    </p>
                 </div>
-                <ul class="space-y-6 text-slate-500 font-semibold text-sm md:text-base leading-relaxed">
-                    <li class="bullet-point">We only need to elect six coordinated, independent candidates to the U.S.
-                        House of Representatives to break the current gridlock.</li>
-                    <li class="bullet-point">In a narrowly divided legislature, six independent votes hold the decisive
-                        balance of power and determine which side wins.</li>
-                    <li class="bullet-point">This fulcrum caucus denies either major party a working majority, meaning
-                        they cannot confirm a Speaker or pass a budget without our coalition.</li>
-                    <li class="bullet-point">These six seats will act as a gravitational center, forcing moderate
-                        Republicans and Democrats toward actual governance and structural reform.</li>
-                </ul>
+                <div class="principles-grid">
+                    <div class="principle"><span class="idx">01</span><p>You will know where your tax dollars go.</p></div>
+                    <div class="principle"><span class="idx">02</span><p>Your lawful money cannot be arbitrarily frozen.</p></div>
+                    <div class="principle"><span class="idx">03</span><p>Your healthcare will not bankrupt you.</p></div>
+                    <div class="principle"><span class="idx">04</span><p>The costs of energy, rent, food, and insurance will be attacked with national-priority urgency.</p></div>
+                    <div class="principle"><span class="idx">05</span><p>AI will work for you, not rule over you.</p></div>
+                    <div class="principle"><span class="idx">06</span><p>Robots will build public abundance.</p></div>
+                    <div class="principle"><span class="idx">07</span><p>Scammers, monopolies, and corrupt insiders will lose their advantage.</p></div>
+                    <div class="principle"><span class="idx">08</span><p>Communities will get power back under open national standards.</p></div>
+                    <div class="principle"><span class="idx">09</span><p>America will become a country its citizens can trust again.</p></div>
+                    <div class="principle"><span class="idx">10</span><p>Transparent government. Private souls. Abundant life.</p></div>
+                </div>
+                <div class="mt-10 text-center">
+                    <p class="pull-quote max-w-3xl mx-auto">
+                        No more black boxes. No more arbitrary power. No more artificial scarcity.
+                    </p>
+                    <p class="mt-6 text-base md:text-lg font-bold uppercase tracking-[0.15em] text-[#1e3a8a]">
+                        Make the government visible. Make the citizen free. Make the country and its citizens thrive.
+                    </p>
+                </div>
             </div>
         </section>
 
+        <!-- Opening Up The Republic -->
+        <section class="max-w-3xl mx-auto px-5 md:px-6 py-14 md:py-20 section-reveal">
+            <span class="eyebrow">Opening The Republic</span>
+            <h2 class="section-title mb-8">The old republic was built for paperwork, banks, and broadcast TV.</h2>
+            <div class="prose-manifesto">
+                <p>We are opening up the republic. We are making the system <strong class="mark blue">ACTUALLY run by the people, for the people.</strong></p>
+                <p>Not another election that leaves us choosing the lesser of two evils from a well-oiled machine.</p>
+                <p>I mean, why the fuck don&rsquo;t we let the people decide what the presidential debates are about? Is it not our voices that are supposed to be represented?</p>
+                <p>Today we do not have AMERICAN-RUN ELECTIONS; we have party-controlled elections.</p>
+                <p>We do not have a simple way to aggregate our thoughts and send them to the president&mdash;or even a Change.org-style tool for our states.</p>
+                <p>We live in an age of light speed, and yet <strong class="mark">WE ARE NOT REPRESENTED.</strong></p>
+                <p>The failure to establish these systems is one symptom of a government that does not function as a PUBLIC SERVANT.</p>
+            </div>
+        </section>
+
+        <!-- President-You -->
+        <section class="py-14 md:py-20 bg-[#0a1128] text-white section-reveal">
+            <div class="max-w-3xl mx-auto px-5 md:px-6">
+                <span class="eyebrow !text-[#7aa2ff]">A Live Experiment</span>
+                <h2 class="section-title !text-white mb-8">If YOU were President, what would be your first executive order?</h2>
+                <div class="prose-manifesto">
+                    <p class="!text-slate-300">Imagine a live site, constantly updated, with an open invitation to answer one question:</p>
+                </div>
+
+                <div class="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-[#7aa2ff] mb-4">Example Answer</p>
+                    <p class="font-editorial text-xl md:text-2xl italic leading-snug mb-4">
+                        <span class="typewriter" data-text="Mandatory transparency for every taxed dollar spent.">Mandatory transparency for every taxed dollar spent.</span>
+                    </p>
+                    <p class="text-lg md:text-xl font-bold text-white mb-2">&ldquo;No Taxation Without Transparent Spending&rdquo;</p>
+                    <p class="text-slate-400 font-medium">Auto-calculated taxes! (We already know what&rsquo;s owed&mdash;why are we taxing your time to tell us?)</p>
+                </div>
+
+                <div class="prose-manifesto mt-8">
+                    <p class="!text-slate-300">This would give the nation a voice. It would bring the common-sense upgrades that can make this country thrive to the top of everyone&rsquo;s mind. I want a president who runs on that mission: coordinate the nation&rsquo;s voice, bring common sense to the forefront, and rise above the noise.</p>
+                </div>
+
+                <div class="mt-8 flex flex-col sm:flex-row items-center gap-4">
+                    <span class="inline-flex items-center gap-3 rounded-full bg-[#e62020]/15 border border-[#e62020]/30 px-5 py-3">
+                        <span class="text-[10px] font-black uppercase tracking-[0.25em] text-[#ff6b6b]">Coming Soon</span>
+                        <span class="font-bold text-white">america.co/president-you</span>
+                    </span>
+                </div>
+
+                <div class="prose-manifesto mt-10">
+                    <p class="!text-slate-300 font-bold italic">The question we are answering is: If America were run like a public benefit corporation, with all the people as shareholders, how would it actually operate?</p>
+                    <p class="!text-slate-400 text-base uppercase tracking-wide">We can track the concerns of the planet and run the government like the public service it should be. The government should serve its people by providing protections, abundance, services, and good tidings.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Math of a Unifying Election -->
+        <section class="max-w-4xl mx-auto px-5 md:px-6 py-14 md:py-24 section-reveal">
+            <div class="text-center">
+                <span class="eyebrow">The Moonshot</span>
+                <h2 class="section-title mb-4">A Win-Win Election</h2>
+                <p class="max-w-2xl mx-auto text-slate-500 font-medium mb-10">
+                    We are divided only because narratives of division are beating narratives of common sense. We believe it is possible to run a campaign that ends not with a winning half and a losing half&mdash;but with a WIN-WIN, where Americans form a supermajority and collectively say, <em>fuck yes,</em> to the future.
+                </p>
+                <div class="stat-huge" id="moonshot-stat" data-target="61.2">0.0%</div>
+                <p class="mt-4 text-sm md:text-base font-bold uppercase tracking-[0.15em] text-slate-500">2028 Nationwide Popular-Vote Share Moonshot</p>
+
+                <div class="vote-bars" id="vote-bars">
+                    <div class="vote-bar-row">
+                        <div class="vote-bar-label"><span>Even Split</span><span class="val">50%</span></div>
+                        <div class="vote-bar-track"><div class="vote-bar-fill even" data-pct="50"></div></div>
+                    </div>
+                    <div class="vote-bar-row">
+                        <div class="vote-bar-label"><span>LBJ &mdash; 1964 (200-yr record)</span><span class="val">61.1%</span></div>
+                        <div class="vote-bar-track"><div class="vote-bar-fill lbj" data-pct="61.1"></div></div>
+                    </div>
+                    <div class="vote-bar-row goal">
+                        <div class="vote-bar-label"><span>America House &mdash; 2028 Moonshot</span><span class="val">61.2%</span></div>
+                        <div class="vote-bar-track"><div class="vote-bar-fill goal" data-pct="61.2"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prose-manifesto mt-12 max-w-3xl mx-auto">
+                <p>We have not had a unifying election in 200 years. Statistically, we have not seen a presidential popular-vote share more than 11.1 percentage points above an even split in two centuries.</p>
+                <p class="!text-slate-500 !text-base border-l-4 border-[#1e3a8a] pl-6 italic">&ldquo;Since competitive popular-vote presidential elections began after 1824, no president has hit even 61.2% of the popular vote. The last 80%+ figure was Monroe in 1820, when he ran basically unopposed.&rdquo; The highest post-1824 share was Lyndon B. Johnson&rsquo;s 61.1% in 1964.</p>
+                <p>That should not be considered unrealistic. In the age of digital connectedness, we have more capability than ever to sense-make together and find a candidate we can all agree is vital, amazing, and exciting for the future of America.</p>
+                <p>Yet the systems&mdash;and the narrative&mdash;America needs to elect the best possible representative of the people&rsquo;s interests simply DO NOT EXIST. It is high time we as Americans decide our own fate. Otherwise, we keep accepting a divided vote and a choice between the lesser of two evils.</p>
+                <p>Trump was always a corporate politician&mdash;there was no disguise there. Nobody thought he was perfect. I believe most people just thought he was at least less deep state than the alternative.</p>
+                <p>We are more than capable of moving from party/corporate puppets to stewards of the people, because that&rsquo;s what representatives are meant to be.</p>
+            </div>
+
+            <figure class="mt-12 max-w-2xl mx-auto glass-card rounded-[32px] p-8 md:p-10 text-center">
+                <p class="pull-quote mb-4">&ldquo;There is nothing which I dread so much as a division of the republic into two great parties&hellip; this is to be dreaded as the greatest political evil.&rdquo;</p>
+                <figcaption class="text-sm font-bold uppercase tracking-[0.2em] text-[#e62020]">&mdash; John Adams</figcaption>
+            </figure>
+        </section>
+
+        <!-- The Why Axis -->
+        <section class="quote-band py-16 md:py-24 section-reveal">
+            <div class="max-w-5xl mx-auto px-5 md:px-6">
+                <div class="text-center mb-12">
+                    <span class="eyebrow !text-[#7aa2ff]">Above The Noise</span>
+                    <h2 class="section-title !text-white mb-4">Not Left. Not Right. <span class="text-[#ffb020]">Up.</span></h2>
+                    <p class="max-w-2xl mx-auto text-slate-300 font-medium">
+                        America House is BIPARTISAN, UNDIVIDED, ABOVE DIVISION, and rests on the Y-Axis. When people ask me where I fall on party lines, I say:
+                    </p>
+                    <p class="pull-quote !text-white mt-6 max-w-3xl mx-auto">&ldquo;I&rsquo;m on the Why Axis&mdash;I&rsquo;m above it all.&rdquo;</p>
+                </div>
+
+                <figure class="editorial-figure max-w-3xl mx-auto why-glow">
+                    <img src="images/why-axis.png" alt="The Political Spectrum reimagined — Not Left, Not Right, Up: Transparency, Truth, Technology, Solutions on the Why Axis" loading="lazy">
+                </figure>
+
+                <div class="prose-manifesto mt-14 max-w-3xl mx-auto text-center">
+                    <p class="!text-slate-300">Stay above the noise. Join the Y Axis.</p>
+                    <p class="!text-white font-bold">We are meant to be a 300-million-party system&mdash;one party for every diverse soul and opinion. Labels are devices of division.</p>
+                    <p class="!text-slate-400">This is only the way the system is because WE HAVE LET IT BE. It is our fault. And taking responsibility is exactly what gives us the response ability.</p>
+                    <p class="!text-slate-400">We have failed to coordinate. We have failed to step up to the challenge greed creates. The Founding Fathers warned against a two-party system. We are there. And it is our fault.</p>
+                    <p class="!text-slate-400">We have let a few trees grow deep roots through our oasis, pulling its power into themselves instead of fostering the entire ecosystem.</p>
+                    <p class="!text-slate-300">We have all the tools and capabilities to run an &ldquo;America&rsquo;s Got President&rdquo; election cycle&mdash;one that does not begin with two candidates, but searches nationwide for the unifying voice we so desperately need. We the people can coordinate our voices, our common sense, and our visions of a greater future&mdash;and give that candidate the firepower to spread a campaign <strong class="!text-white mark on-dark">BUILT TO WIN. By the people. For the people.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Existential Crossroads -->
+        <section class="max-w-3xl mx-auto px-5 md:px-6 py-14 md:py-20 section-reveal">
+            <span class="eyebrow">The Crossroads</span>
+            <h2 class="section-title mb-8">Today, we stand at an existential crossroads as a nation.</h2>
+            <div class="prose-manifesto">
+                <p>Insanely powerful AI systems. Authoritarian technology pressures. The end of jobs as we&rsquo;ve known them. At the same time, we&rsquo;ve become wide awake to the corruption holding us back.</p>
+                <p>So much of the world is asking&hellip; What can I do about all this evil I am aware of? What can I do about this fear I feel about the future?</p>
+                <p>The fact of the matter is: this is an uprising of care. And care is kind of like motivation&mdash;it may come in waves. When you CARE A LOT and the world does not receive it, you build a wall of apathy and despair.</p>
+            </div>
+
+            <div class="my-10 rounded-[32px] bg-gradient-to-br from-[#1e3a8a] to-[#0a1128] p-8 md:p-12 text-center">
+                <p class="pull-quote !text-white">
+                    We have the power to make a new America. A new world order&mdash;not granted by them, but built by us&mdash;is not just possible. It is necessary.
+                </p>
+            </div>
+
+            <div class="prose-manifesto">
+                <p>We need a leader who TEACHES US. Have you ever met a genius&mdash;someone who understands the world&rsquo;s complex systems and can explain solutions so clearly they become common sense to you? One way to classify this kind of mind is as a <strong>meta-crisis thinker.</strong></p>
+                <p>The key distinction is &ldquo;understands several crises&rdquo; versus &ldquo;understands the common incentive, coordination, and sense-making failures generating them.&rdquo; That means understanding the systems that make the crises we face pervasive. That second standard is much harder.</p>
+                <p>This way of thinking gives someone the ability to rise above the &ldquo;noise&rdquo; of an issue. Rather than trying to solve the issue itself&mdash;often impossible&mdash;they push to solve the underlying system that created it.</p>
+                <p>The problem with pouring so much of our collective energy into basically unsolvable crises is that it induces despair. Even if we solved THAT THING, it would be like putting a Band-Aid on a diseased body. And if we spend our time and energy on the Band-Aid instead of the common-sense cure, the symptoms become overwhelming.</p>
+                <p>There is a road ahead beyond left- and right-wing rhetoric&mdash;a place where we can appreciate diverse perspectives, reason with the reasons, and UNDERSTAND each other.</p>
+                <p>We may never be done with the Great American Experiment. Utopia is not a finishable project; it is an experiment we must ensure is never captured by false rulers.</p>
+                <p>We&rsquo;re building the election season before they build it for us: electing a unifying president and creating a new kind of politician&mdash;left or right&mdash;who uses tools to promote trustless technology, truth, transparency, and accountability.</p>
+            </div>
+        </section>
+
+        <!-- How We Will Do This -->
+        <section class="py-14 md:py-20 bg-[#f7f9fc] border-y border-slate-200 section-reveal">
+            <div class="max-w-3xl mx-auto px-5 md:px-6">
+                <span class="eyebrow">How We Will Do This</span>
+                <h2 class="section-title mb-8">Narrative is the outer layer of reality.</h2>
+                <div class="prose-manifesto">
+                    <p>We are in the fifth dimension of warfare&mdash;narratives&mdash;and the people need a NARRATIVE HQ in order to rise. Politics has always been a social phenomenon, but today&rsquo;s politics simply doesn&rsquo;t understand social media.</p>
+                    <p>Belief is the limiting resource that unlocks all other resources necessary to construct the inevitable good. Our latent belief in potential&mdash;this understanding that our world could be so much better&mdash;is uncoordinated.</p>
+                    <p>For example, even though independents have double the numbers of either Republicans or Democrats today, independent victories remain extremely rare. This is because we, the people, are uncoordinated and currently do not have real control over the election system.</p>
+                    <p>Social media itself has been co-opted by the same engagement-extracting force of greed that divides us. Yet we are beginning to bring this realization to the surface and spend our attention more intentionally.</p>
+                    <p>Political influencers are rising in a hyper-similar pattern to early TikTok creators. In TikTok&rsquo;s early influencer days, some creators joined together and created the first content house. It skyrocketed each creator&rsquo;s following by more than 50x and made them the superstars of an emerging category.</p>
+                </div>
+            </div>
+
+            <figure class="editorial-figure max-w-4xl mx-auto mt-10 px-5 md:px-0">
+                <img src="images/hype-house.png" alt="Hype House: The Power of Community — before and after follower growth across creators" loading="lazy">
+            </figure>
+            <figcaption class="figure-caption px-5">Hype House proved the power of community. Political media is just like early TikTok&mdash;yet to break out.</figcaption>
+
+            <div class="max-w-3xl mx-auto px-5 md:px-6 mt-12">
+                <div class="prose-manifesto">
+                    <p>Elections come down to trust, and today there is a trust vacuum. That is why so many separate voices are rising online&mdash;but they lack a unified front.</p>
+                    <p><strong>I believe America House will rise like Hype House, but unlike Hype House, it will not dissipate, because it has a purpose.</strong></p>
+                    <p>A content house with a real purpose has NEVER BEEN DONE. All our common sense needs is an idealistic group of avengers with enough attention to make the truth we already know in our hearts obvious.</p>
+                    <p class="pull-quote !text-[#0f172a]">WE have the power to change the world.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Remarks -->
+        <section class="max-w-3xl mx-auto px-5 md:px-6 py-14 md:py-20 section-reveal">
+            <span class="eyebrow">Closing Remarks</span>
+            <h2 class="section-title mb-8">The biggest bottleneck to heaven is the government.</h2>
+            <div class="prose-manifesto">
+                <p>The greatest potential lies in a collective rising that is by the people and for the people. Unlike the founders of the prior American Awakening, we have the speed of light in our hands.</p>
+                <p>This war against corruption does not need insurrection or guns&mdash;only intention and thumbs.</p>
+                <p>As always, remember: this nation was built on American spirit, not American&rsquo;t.</p>
+                <p><strong>Your participation in bringing about this idealistic future is the only thing that can make it happen.</strong></p>
+            </div>
+
+            <p class="pull-quote text-center my-10">All Citizens Are Founding Fathers of America.co.</p>
+            <p class="text-center text-lg md:text-xl font-bold uppercase tracking-[0.2em]"><span class="grad-anim">So Join, Or Join Later.</span></p>
+        </section>
+
+        <!-- Declaration + Eagle -->
+        <section class="section-reveal">
+            <div class="max-w-3xl mx-auto px-5 md:px-6 text-center mb-10">
+                <p class="font-editorial italic text-xl md:text-3xl leading-relaxed text-[#0f172a]">
+                    &ldquo;We hold these truths to be self-evident: that all men and women are created equal; that they are endowed by their Creator with certain unalienable Rights; and that among these are Life, Liberty, and the pursuit of Happiness.&rdquo;
+                </p>
+            </div>
+            <div class="max-w-5xl mx-auto px-5 md:px-6">
+                <figure class="editorial-figure closing-figure">
+                    <img src="images/vibes-to-the-people.png" alt="Vibes To The People — a bald eagle in flight over red and blue">
+                </figure>
+            </div>
+
+            <div class="max-w-2xl mx-auto px-5 md:px-6 text-center mt-12">
+                <button onclick="toggleModal(true)" class="inline-block bg-[#e62020] text-white px-10 py-4 font-bold text-xs uppercase tracking-widest hover:bg-[#0a1128] transition rounded-none">
+                    Become A Founding Father
+                </button>
+            </div>
+        </section>
+
+        <div class="h-16 md:h-24"></div>
     </main>
-
-
 
     <!-- Coalition Ecosystem -->
     <section id="coalition" class="bg-[#0a1128] text-white">
@@ -472,11 +1112,28 @@
     </footer>
 
     <script>
-        // Intersection Observer for section reveal
-        const observerOptions = {
-            threshold: 0.1
-        };
+        // Header interactions (match homepage)
+        function toggleModal(show) {
+            const modal = document.getElementById('enlist-modal');
+            modal.classList.toggle('active', show);
+        }
 
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('hamburger-btn');
+            const isOpen = !menu.classList.contains('translate-x-full');
+            if (isOpen) {
+                menu.classList.add('translate-x-full');
+                btn.classList.remove('menu-open');
+                document.body.style.overflow = '';
+            } else {
+                menu.classList.remove('translate-x-full');
+                btn.classList.add('menu-open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Intersection Observer for section reveal
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -484,11 +1141,231 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.12 });
 
         document.querySelectorAll('.section-reveal').forEach(section => {
             observer.observe(section);
         });
+
+        // Count-up for the 61.2% moonshot stat
+        const stat = document.getElementById('moonshot-stat');
+        if (stat) {
+            const target = parseFloat(stat.dataset.target);
+            let started = false;
+            const runCount = () => {
+                if (started) return;
+                started = true;
+                const duration = 1600;
+                const start = performance.now();
+                const step = (now) => {
+                    const p = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    stat.textContent = (eased * target).toFixed(1) + '%';
+                    if (p < 1) requestAnimationFrame(step);
+                    else stat.textContent = target.toFixed(1) + '%';
+                };
+                requestAnimationFrame(step);
+            };
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) { runCount(); statObserver.unobserve(e.target); } });
+            }, { threshold: 0.5 });
+            statObserver.observe(stat);
+        }
+
+        // Reading progress bar
+        const progressBar = document.getElementById('read-progress');
+        if (progressBar) {
+            const updateProgress = () => {
+                const h = document.documentElement;
+                const scrolled = h.scrollTop;
+                const max = h.scrollHeight - h.clientHeight;
+                progressBar.style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
+            };
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            window.addEventListener('resize', updateProgress);
+            updateProgress();
+        }
+
+        // Animated comparison bars (Moonshot)
+        const voteBars = document.getElementById('vote-bars');
+        if (voteBars) {
+            const fills = voteBars.querySelectorAll('.vote-bar-fill');
+            const barObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        fills.forEach(f => { f.style.width = f.dataset.pct + '%'; });
+                        barObserver.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+            barObserver.observe(voteBars);
+        }
+
+        // Typewriter effect (President-You example)
+        document.querySelectorAll('.typewriter').forEach(el => {
+            const full = el.dataset.text || el.textContent;
+            let done = false;
+            const type = () => {
+                if (done) return;
+                done = true;
+                el.textContent = '';
+                el.classList.add('typing');
+                let i = 0;
+                const tick = () => {
+                    el.textContent = full.slice(0, i);
+                    i++;
+                    if (i <= full.length) {
+                        setTimeout(tick, 32);
+                    } else {
+                        setTimeout(() => el.classList.remove('typing'), 1200);
+                    }
+                };
+                tick();
+            };
+            const twObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) { type(); twObserver.unobserve(e.target); } });
+            }, { threshold: 0.6 });
+            twObserver.observe(el);
+        });
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Text play — scramble/decode reveal on labels (Site-01 vibe)
+        const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#@%&*<>';
+        function scrambleReveal(el) {
+            const final = el.dataset.text;
+            let frame = 0;
+            const revealSpeed = 1.6;
+            const iv = setInterval(() => {
+                frame++;
+                let out = '';
+                for (let i = 0; i < final.length; i++) {
+                    if (final[i] === ' ') { out += ' '; continue; }
+                    out += (i < frame / revealSpeed)
+                        ? final[i]
+                        : scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+                }
+                el.textContent = out;
+                if (frame / revealSpeed >= final.length) { el.textContent = final; clearInterval(iv); }
+            }, 30);
+        }
+        document.querySelectorAll('.eyebrow').forEach(el => {
+            el.dataset.text = el.textContent.trim();
+            if (reduceMotion) return;
+            const o = new IntersectionObserver((es) => {
+                es.forEach(e => { if (e.isIntersecting) { scrambleReveal(e.target); o.unobserve(e.target); } });
+            }, { threshold: 0.8 });
+            o.observe(el);
+        });
+
+        // Text play — word-by-word reveal for plain section titles
+        if (!reduceMotion) {
+            document.querySelectorAll('.section-title').forEach(h => {
+                if (h.childElementCount > 0) return; // skip titles with inner markup
+                const words = h.textContent.trim().split(/\s+/);
+                h.textContent = '';
+                words.forEach((w, i) => {
+                    const span = document.createElement('span');
+                    span.className = 'word-anim';
+                    span.textContent = w;
+                    span.style.transitionDelay = (i * 0.06) + 's';
+                    h.appendChild(span);
+                    h.appendChild(document.createTextNode(' '));
+                });
+                const o = new IntersectionObserver((es) => {
+                    es.forEach(e => {
+                        if (e.isIntersecting) {
+                            h.querySelectorAll('.word-anim').forEach(s => s.classList.add('in'));
+                            o.unobserve(e.target);
+                        }
+                    });
+                }, { threshold: 0.25 });
+                o.observe(h);
+            });
+        }
+
+        // Text play — highlighter marker sweep
+        document.querySelectorAll('.mark').forEach(el => {
+            const o = new IntersectionObserver((es) => {
+                es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); o.unobserve(e.target); } });
+            }, { threshold: 0.9 });
+            o.observe(el);
+        });
+    </script>
+
+    <!-- Firebase Integration (enlist form) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        import { firebaseConfig } from "./firebase-config.js";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let currentUser = null;
+
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined') {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) { console.error("Auth error", e); }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) currentUser = user;
+        });
+
+        const form = document.getElementById('enlistment-form');
+        if (form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('enlist-name').value;
+                const email = document.getElementById('enlist-email').value;
+                const superpowers = document.getElementById('enlist-superpowers').value;
+                const social = document.getElementById('enlist-social').value;
+                const submitBtn = document.getElementById('submit-btn');
+
+                if (!currentUser) return;
+
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Transmitting to Site-01...";
+
+                try {
+                    await setDoc(doc(db, "america-co", currentUser.uid), {
+                        name,
+                        email,
+                        superpowers,
+                        social,
+                        timestamp: new Date().toISOString(),
+                        userId: currentUser.uid
+                    });
+
+                    form.classList.add('hidden');
+                    document.getElementById('success-msg').classList.remove('hidden');
+
+                    setTimeout(() => {
+                        toggleModal(false);
+                        form.classList.remove('hidden');
+                        document.getElementById('success-msg').classList.add('hidden');
+                        form.reset();
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = "Submit to Record";
+                    }, 3000);
+                } catch (err) {
+                    console.error("Enlistment failed:", err);
+                    submitBtn.innerText = "Retry";
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        initAuth();
     </script>
 </body>
 
