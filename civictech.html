@@ -3,33 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>America House | Civic Tech Directory</title>
+    <title>Civic Tech Directory — Tools & Platforms for Democracy | America House</title>
     <link rel="icon" type="image/jpg" href="favicon.jpg">
 
     <!-- Meta Tags -->
     <meta name="description"
-        content="A public directory of civic tech tools, platforms, and organizations building the digital infrastructure of democracy — curated by America House.">
-    <meta name="keywords" content="Civic Tech, America House, Democracy Tools, Voting Technology, Open Government, Public Directory">
+        content="A curated, searchable directory of civic tech tools, platforms, and organizations for voting, legislation tracking, government transparency, open data, and public participation.">
+    <meta name="keywords" content="civic tech, civic technology, civic tech directory, civic tech tools, tools for democracy, voting technology, legislation tracking, government transparency, open government data, public consultation software, deliberation platforms, participatory democracy, GovTech, America House">
+    <meta name="author" content="America House">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#0a1128">
+    <link rel="canonical" href="https://www.america.co/civictech">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://www.america.co/civictech">
-    <meta property="og:title" content="America House | Civic Tech Directory">
+    <meta property="og:title" content="Civic Tech Directory — Tools & Platforms for Democracy">
     <meta property="og:description"
-        content="A public directory of civic tech tools, platforms, and organizations building the digital infrastructure of democracy — curated by America House.">
+        content="A curated, searchable directory of civic tech tools, platforms, and organizations for voting, legislation tracking, government transparency, open data, and public participation.">
     <meta property="og:image" content="https://www.america.co/civictech-meta.jpg?v=1">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="America House Civic Tech Directory">
     <meta property="og:site_name" content="America House">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://www.america.co/civictech">
-    <meta name="twitter:title" content="America House | Civic Tech Directory">
+    <meta name="twitter:title" content="Civic Tech Directory — Tools & Platforms for Democracy">
     <meta name="twitter:description"
-        content="A public directory of civic tech tools, platforms, and organizations building the digital infrastructure of democracy — curated by America House.">
+        content="A curated, searchable directory of civic tech tools, platforms, and organizations for voting, legislation tracking, government transparency, open data, and public participation.">
     <meta name="twitter:image" content="https://www.america.co/civictech-meta.jpg?v=1">
+    <meta name="twitter:image:alt" content="America House Civic Tech Directory">
 
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -254,6 +261,79 @@
             font-weight: 800; font-size: 0.8rem; flex-shrink: 0;
         }
         #reviews-scroll { max-height: 320px; overflow-y: auto; }
+
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.15rem 0;
+            font-weight: 700;
+            color: #0a1128;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary .faq-icon {
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+            color: #e62020;
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+        .faq-item[open] summary .faq-icon { transform: rotate(45deg); }
+        .faq-item .faq-answer {
+            padding: 0 0 1.25rem;
+            color: #475569;
+            font-weight: 500;
+            line-height: 1.7;
+            max-width: 72ch;
+        }
+
+        .page-btn {
+            min-width: 40px;
+            height: 40px;
+            padding: 0 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #0a1128;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .page-btn:hover:not(:disabled):not(.active) { border-color: #0a1128; }
+        .page-btn.active { background: #0a1128; color: #fff; border-color: #0a1128; cursor: default; }
+        .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .page-ellipsis {
+            min-width: 24px;
+            text-align: center;
+            color: #94a3b8;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #pagination {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        #pagination::-webkit-scrollbar { display: none; }
+        @media (max-width: 480px) {
+            .page-btn {
+                min-width: 36px;
+                height: 36px;
+                padding: 0 0.5rem;
+                font-size: 0.75rem;
+            }
+            .page-ellipsis { min-width: 18px; }
+            #pagination { gap: 0.35rem; }
+        }
     </style>
 </head>
 <body>
@@ -305,9 +385,9 @@
     <section class="ct-hero text-white pt-36 pb-20 md:pt-44 md:pb-28 px-6">
         <div class="max-w-4xl mx-auto text-center relative z-10">
             <span class="inline-block bg-[#e62020] text-white text-[10px] font-bold uppercase tracking-[0.3em] px-3 py-1 mb-6">Public Directory</span>
-            <h1 class="text-5xl md:text-7xl font-editorial font-black tracking-tighter leading-[0.9] mb-6">CIVIC TECH</h1>
+            <h1 class="text-5xl md:text-7xl font-editorial font-black tracking-tighter leading-[0.9] mb-6">CIVIC TECH DIRECTORY</h1>
             <p class="text-base md:text-xl text-white/80 font-medium max-w-2xl mx-auto leading-relaxed">
-                The tools, platforms, and organizations building the digital infrastructure of democracy. A living directory of the projects putting technology to work for the public.
+                A curated, searchable directory of the tools, platforms, and organizations building the digital infrastructure of democracy — spanning voting and elections, legislation tracking, government transparency, open data, and public participation.
             </p>
         </div>
     </section>
@@ -328,7 +408,7 @@
         </div>
     </section>
 
-    <section class="max-w-[1400px] mx-auto px-4 md:px-6 py-12 md:py-16">
+    <section id="directory" class="max-w-[1400px] mx-auto px-4 md:px-6 py-12 md:py-16">
         <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-8" id="result-count" aria-live="polite"></p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6" id="ct-grid"></div>
         <div id="no-results" class="hidden text-center py-24">
@@ -336,6 +416,7 @@
             <p class="text-slate-500 font-medium mb-6">Try a different search or category.</p>
             <button onclick="toggleSuggestModal(true)" class="border border-[#0a1128] text-[#0a1128] px-8 py-3 font-bold text-xs uppercase tracking-widest hover:bg-[#0a1128] hover:text-white transition">Suggest it instead &rarr;</button>
         </div>
+        <nav id="pagination" class="hidden mt-12 flex-wrap items-center justify-center gap-2" aria-label="Directory pagination"></nav>
     </section>
 
 
@@ -447,6 +528,31 @@
         </div>
     </div>
 
+    <section class="max-w-[860px] mx-auto px-4 md:px-6 pb-16 md:pb-24">
+        <div class="border-t border-slate-200 pt-12 md:pt-16">
+            <h2 class="font-editorial font-black text-3xl md:text-4xl text-[#0a1128] mb-5 tracking-tight">What is civic tech?</h2>
+            <div class="space-y-4 text-slate-600 font-medium leading-relaxed text-base md:text-lg">
+                <p><strong class="text-[#0a1128]">Civic technology</strong> — often shortened to <strong class="text-[#0a1128]">civic tech</strong> — is software, data, and digital infrastructure that helps people participate in democracy and hold government accountable. It includes tools for voting and elections, legislation and bill tracking, government transparency, open data, public consultation, deliberation, and community engagement.</p>
+                <p>The <strong class="text-[#0a1128]">America House Civic Tech Directory</strong> is a curated, regularly updated, and fully searchable index of the most useful civic tech tools, platforms, and organizations. Every entry links directly to the project, is organized by category, and can be rated and reviewed by the public — so you can quickly find, compare, and trust the right tool for the job.</p>
+            </div>
+        </div>
+
+        <div class="mt-12">
+            <h2 class="font-editorial font-black text-2xl md:text-3xl text-[#0a1128] mb-5 tracking-tight">How to use this directory</h2>
+            <ul class="space-y-3 text-slate-600 font-medium leading-relaxed">
+                <li class="flex gap-3"><span class="text-[#e62020] font-black">01</span><span><strong class="text-[#0a1128]">Search</strong> by name, keyword, or category to find a specific tool or topic.</span></li>
+                <li class="flex gap-3"><span class="text-[#e62020] font-black">02</span><span><strong class="text-[#0a1128]">Filter</strong> by category — from Voting &amp; Elections to Transparency, Open Data, and Participation.</span></li>
+                <li class="flex gap-3"><span class="text-[#e62020] font-black">03</span><span><strong class="text-[#0a1128]">Rate &amp; review</strong> any tool to help others find what actually works.</span></li>
+                <li class="flex gap-3"><span class="text-[#e62020] font-black">04</span><span><strong class="text-[#0a1128]">Suggest</strong> a civic tech resource that belongs here — the directory grows with the community.</span></li>
+            </ul>
+        </div>
+
+        <div class="mt-12">
+            <h2 class="font-editorial font-black text-2xl md:text-3xl text-[#0a1128] mb-6 tracking-tight">Frequently asked questions</h2>
+            <div id="faq-list" class="divide-y divide-slate-200 border-y border-slate-200"></div>
+        </div>
+    </section>
+
     <section id="coalition" class="bg-[#0a1128] text-white">
         <div class="max-w-[1400px] mx-auto px-6" style="padding: 2rem 0 2.25rem; border-top: 1px solid rgba(255,255,255,0.08);">
             <p style="text-align:center; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.28em; color:rgba(255,255,255,0.55); margin:0 0 1.25rem;">Coalition Ecosystem</p>
@@ -511,6 +617,7 @@
             "Transparency",
             "Engagement",
             "Participation",
+            "Digital Governance",
             "Open Data",
             "GovTech",
             "Redistricting",
@@ -525,6 +632,7 @@
             "Transparency": "background:#dbeafe; color:#1e40af;",
             "Engagement": "background:#dcfce7; color:#15803d;",
             "Participation": "background:#fef3c7; color:#b45309;",
+            "Digital Governance": "background:#e2e8f0; color:#334155;",
             "Open Data": "background:#ede9fe; color:#6d28d9;",
             "GovTech": "background:#e0f2fe; color:#0369a1;",
             "Redistricting": "background:#ecfccb; color:#4d7c0f;",
@@ -595,6 +703,13 @@
             { name: "Bang the Table / EngagementHQ", cat: "Participation", url: "https://www.bangthetable.com/", desc: "An online engagement toolbox — forums, surveys, mapping, and Q&A — used by governments worldwide to consult residents." },
             { name: "Balancing Act", cat: "Participation", url: "https://abalancingact.com/", desc: "Interactive budget simulators that let residents allocate real municipal and federal dollars and see the trade-offs of their choices." },
             { name: "Cap Collectif", cat: "Participation", url: "https://www.cap-collectif.com/", desc: "An open-source French participatory democracy platform for consultations, participatory budgets, and citizen proposals.", oss: true },
+            { name: "CrownShy", cat: "Participation", url: "https://crown-shy.com/", desc: "Makers of Comhairle, a deliberation platform that helps governments, councils, and facilitators run hybrid online and offline conversations to listen to their communities at scale. Used by the Scottish Government and UC Berkeley's Possibility Lab." },
+            { name: "Agora Citizen Network", cat: "Participation", url: "https://www.agoracitizen.network/", desc: "An open-source deliberation platform (a modern take on Pol.is) that maps where participants agree and disagree to surface common ground for citizen assemblies, public consultations, and participatory policy-making. Used by UNESCO, the UN, and the EU.", oss: true },
+
+            // Digital Governance
+            { name: "Metagov", cat: "Digital Governance", url: "https://metagov.org/", desc: "A nonprofit research-to-infrastructure lab (spun out of Harvard's Berkman Klein Center and the MIT Media Lab) building tools, standards, and communities for self-governance in the digital age." },
+            { name: "Polycentricity", cat: "Digital Governance", url: "https://odin.endogon.com/polycentricity", desc: "A roleplaying game engine for collaborative governance where players negotiate agreements by trading obligations and benefits, mapping emergent networks of cooperation. A Metagov project piloted with Stanford, Edge Esmeralda, and the KOI team." },
+            { name: "PolicyKit", cat: "Digital Governance", url: "https://policykit.org/", desc: "An open-source engine that lets online community members author a wide range of governance procedures and automatically carry them out on their home platforms. A Metagov project.", oss: true },
 
             // Open Data
             { name: "Google Civic Information API", cat: "Open Data", url: "https://developers.google.com/civic-information", desc: "A developer API providing polling places, election officials, and elected representative data by address." },
@@ -640,6 +755,8 @@
         ];
 
         let activeFilter = "all";
+        let currentPage = 1;
+        const PER_PAGE = 15;
         let reviewsBySlug = {};
         let reviewsLoaded = false;
 
@@ -739,10 +856,11 @@
                 b.classList.toggle('text-slate-600', !isActive);
                 b.setAttribute('aria-pressed', isActive);
             });
+            currentPage = 1;
             renderGrid();
         }
 
-        function renderGrid() {
+        function getFilteredList() {
             const term = document.getElementById('ct-search').value.trim().toLowerCase();
             const sortMode = document.getElementById('ct-sort').value;
 
@@ -755,10 +873,69 @@
             if (sortMode === "name") {
                 list = [...list].sort((a, b) => a.name.localeCompare(b.name));
             }
+            return list;
+        }
 
-            document.getElementById('ct-grid').innerHTML = list.map(cardHTML).join('');
-            document.getElementById('result-count').textContent = list.length + (list.length === 1 ? " project" : " projects");
-            document.getElementById('no-results').classList.toggle('hidden', list.length > 0);
+        function renderGrid() {
+            const list = getFilteredList();
+            const total = list.length;
+            const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const start = (currentPage - 1) * PER_PAGE;
+            const pageItems = list.slice(start, start + PER_PAGE);
+
+            document.getElementById('ct-grid').innerHTML = pageItems.map(cardHTML).join('');
+
+            const countEl = document.getElementById('result-count');
+            if (total === 0) {
+                countEl.textContent = "0 projects";
+            } else {
+                countEl.textContent = `Showing ${start + 1}\u2013${start + pageItems.length} of ${total} ${total === 1 ? "project" : "projects"}`;
+            }
+            document.getElementById('no-results').classList.toggle('hidden', total > 0);
+
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            const nav = document.getElementById('pagination');
+            if (totalPages <= 1) {
+                nav.classList.add('hidden');
+                nav.classList.remove('flex');
+                nav.innerHTML = '';
+                return;
+            }
+            nav.classList.remove('hidden');
+            nav.classList.add('flex');
+
+            const siblings = window.matchMedia('(max-width: 480px)').matches ? 0 : 1;
+            const pages = [];
+            const add = (n) => pages.push(n);
+            add(1);
+            const from = Math.max(2, currentPage - siblings);
+            const to = Math.min(totalPages - 1, currentPage + siblings);
+            if (from > 2) pages.push('...');
+            for (let i = from; i <= to; i++) add(i);
+            if (to < totalPages - 1) pages.push('...');
+            if (totalPages > 1) add(totalPages);
+
+            let html = `<button class="page-btn" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} aria-label="Previous page">&larr;</button>`;
+            html += pages.map(p => p === '...'
+                ? `<span class="page-ellipsis">&hellip;</span>`
+                : `<button class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})" aria-label="Page ${p}" ${p === currentPage ? 'aria-current="page"' : ''}>${p}</button>`
+            ).join('');
+            html += `<button class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} aria-label="Next page">&rarr;</button>`;
+            nav.innerHTML = html;
+        }
+
+        function goToPage(n) {
+            currentPage = n;
+            renderGrid();
+            const anchor = document.getElementById('directory');
+            if (anchor) window.scrollTo({ top: anchor.offsetTop - 80, behavior: 'smooth' });
         }
 
         function debounce(fn, delay) {
@@ -769,36 +946,137 @@
             };
         }
 
+        const SITE_URL = "https://www.america.co";
+        const PAGE_URL = SITE_URL + "/civictech";
+        const PAGE_DESC = "A curated, searchable directory of civic tech tools, platforms, and organizations for voting, legislation tracking, government transparency, open data, and public participation.";
+        const LAST_UPDATED = "2026-07-21";
+
+        const faqs = [
+            {
+                q: "What is civic tech?",
+                a: "Civic tech (civic technology) is software, data, and digital infrastructure that helps people participate in democracy and hold government accountable. It spans tools for voting and elections, legislation tracking, government transparency, open data, public consultation, deliberation, and community engagement."
+            },
+            {
+                q: "What are the best civic tech tools?",
+                a: "Widely used civic tech tools include Ballotpedia and Vote.org for elections, GovTrack and Open States for legislation tracking, OpenSecrets and USASpending.gov for transparency, and Decidim, Pol.is, and Agora Citizen Network for public participation and deliberation. The best tool depends on your goal — this directory lets you filter by category and compare community ratings."
+            },
+            {
+                q: "What tools can I use to track legislation and bills?",
+                a: "To follow federal and state legislation you can use GovTrack, Congress.gov, Open States, LegiScan, and Vote Impact. Many offer alerts, plain-language summaries, and APIs so you can monitor the bills that affect your district."
+            },
+            {
+                q: "What is a public consultation or deliberation platform?",
+                a: "A public consultation or deliberation platform is software that lets governments and communities gather input, map areas of agreement and disagreement, and reach shared decisions at scale. Examples in this directory include Decidim, Consul Democracy, Pol.is, Agora Citizen Network, and CrownShy."
+            },
+            {
+                q: "How is the America House Civic Tech Directory curated?",
+                a: "Entries are selected for being real, usable tools, platforms, or organizations that help people engage with democracy. Each listing is organized by category, links directly to the project, and can be rated and reviewed by the public. The directory is updated regularly as new resources are added."
+            },
+            {
+                q: "Can I suggest or rate a civic tech tool?",
+                a: "Yes. Anyone can rate and review any tool in the directory, and you can submit a new civic tech resource for inclusion. Community ratings help everyone quickly identify the most useful and trusted tools."
+            }
+        ];
+
+        function renderFAQ() {
+            const el = document.getElementById('faq-list');
+            if (!el) return;
+            el.innerHTML = faqs.map(f => `
+                <details class="faq-item">
+                    <summary><span>${f.q}</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+                    <div class="faq-answer">${f.a}</div>
+                </details>
+            `).join('');
+        }
+
         function injectStructuredData() {
-            const data = {
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                "name": "America House Civic Tech Directory",
-                "description": "A public directory of civic technology tools, platforms, and organizations building the digital infrastructure of democracy.",
-                "url": "https://www.america.co/civictech",
-                "mainEntity": {
-                    "@type": "ItemList",
-                    "itemListElement": projects.map((p, i) => ({
-                        "@type": "ListItem",
-                        "position": i + 1,
-                        "name": p.name,
-                        "url": p.url
+            const graph = [
+                {
+                    "@type": "WebSite",
+                    "@id": SITE_URL + "/#website",
+                    "url": SITE_URL + "/",
+                    "name": "America House",
+                    "publisher": { "@id": SITE_URL + "/#organization" },
+                    "potentialAction": {
+                        "@type": "SearchAction",
+                        "target": { "@type": "EntryPoint", "urlTemplate": PAGE_URL + "?q={search_term_string}" },
+                        "query-input": "required name=search_term_string"
+                    }
+                },
+                {
+                    "@type": "Organization",
+                    "@id": SITE_URL + "/#organization",
+                    "name": "America House",
+                    "url": SITE_URL + "/",
+                    "logo": "https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png"
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/" },
+                        { "@type": "ListItem", "position": 2, "name": "Civic Tech Directory", "item": PAGE_URL }
+                    ]
+                },
+                {
+                    "@type": "CollectionPage",
+                    "@id": PAGE_URL + "/#webpage",
+                    "url": PAGE_URL,
+                    "name": "Civic Tech Directory — Tools & Platforms for Democracy",
+                    "description": PAGE_DESC,
+                    "inLanguage": "en-US",
+                    "isPartOf": { "@id": SITE_URL + "/#website" },
+                    "about": { "@type": "Thing", "name": "Civic technology" },
+                    "dateModified": LAST_UPDATED,
+                    "mainEntity": {
+                        "@type": "ItemList",
+                        "numberOfItems": projects.length,
+                        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                        "itemListElement": projects.map((p, i) => ({
+                            "@type": "ListItem",
+                            "position": i + 1,
+                            "item": {
+                                "@type": "WebApplication",
+                                "name": p.name,
+                                "url": p.url,
+                                "applicationCategory": p.cat + " Civic Tech",
+                                "description": p.desc
+                            }
+                        }))
+                    }
+                },
+                {
+                    "@type": "FAQPage",
+                    "@id": PAGE_URL + "/#faq",
+                    "mainEntity": faqs.map(f => ({
+                        "@type": "Question",
+                        "name": f.q,
+                        "acceptedAnswer": { "@type": "Answer", "text": f.a }
                     }))
                 }
-            };
+            ];
             const script = document.createElement('script');
             script.type = 'application/ld+json';
-            script.textContent = JSON.stringify(data);
+            script.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
             document.head.appendChild(script);
         }
 
+        // Honor ?q= (used by search engines' sitelinks search box and deep links)
+        (function applyQueryParam() {
+            try {
+                const q = new URLSearchParams(window.location.search).get('q');
+                if (q) document.getElementById('ct-search').value = q;
+            } catch (e) { /* no-op */ }
+        })();
+
         renderFilterBar();
         populateSuggestCategories();
+        renderFAQ();
         renderGrid();
         injectStructuredData();
 
-        document.getElementById('ct-search').addEventListener('input', debounce(renderGrid, 120));
-        document.getElementById('ct-sort').addEventListener('change', renderGrid);
+        document.getElementById('ct-search').addEventListener('input', debounce(() => { currentPage = 1; renderGrid(); }, 120));
+        document.getElementById('ct-sort').addEventListener('change', () => { currentPage = 1; renderGrid(); });
+        window.addEventListener('resize', debounce(() => renderPagination(Math.max(1, Math.ceil(getFilteredList().length / PER_PAGE))), 150));
 
         /* ---------- Ratings & Reviews ---------- */
         let currentReviewSlug = null;
