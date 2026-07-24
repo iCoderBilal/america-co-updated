@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>America House | The Heart of the Revolution</title>
+    <link rel="icon" type="image/jpg" href="images/favicon.jpg">
+    <link rel="canonical" href="https://www.america.co/house.html">
+
+    <!-- Meta Tags -->
+    <meta name="description"
+        content="More than a residence, America House is the physical anchor for a digital uprising. We are reclaiming the narrative from the pillars of this compound.">
+    <meta name="keywords" content="America House, Revolution, Digital Uprising, Sovereignty, Site-01">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.america.co/house.html">
+    <meta property="og:title" content="America House">
+    <meta property="og:description"
+        content="More than a residence, America House is the physical anchor for a digital uprising. We are reclaiming the narrative from the pillars of this compound.">
+
+    <!-- Primary: Animated GIF for Playback -->
+    <meta property="og:image" content="https://www.america.co/images/meta-img-v3.gif?v=3">
+    <meta property="og:image:type" content="image/gif">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Fallback: Static JPEG for Signal/WhatsApp -->
+    <meta property="og:image" content="https://www.america.co/images/meta-img.jpeg?v=3">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta property="og:site_name" content="America House">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.america.co/house.html">
+    <meta name="twitter:title" content="America House">
+    <meta name="twitter:description"
+        content="More than a residence, America House is the physical anchor for a digital uprising. We are reclaiming the narrative from the pillars of this compound.">
+    <meta name="twitter:image" content="https://www.america.co/images/meta-img-v3.gif?v=3">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@400;600;700;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red-brand: #e62020;
+            --navy-brand: #0a1128;
+            --blue-accent: #1e3a8a;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--navy-brand);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .editorial-frame {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            border: 12px solid var(--red-brand);
+            animation: framePulse 2.8s ease-in-out infinite;
+        }
+        @media (max-width: 768px) {
+            .editorial-frame { border-width: 6px; }
+        }
+        @keyframes framePulse {
+            0%, 100% { opacity: 0.72; }
+            50% { opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .editorial-frame { animation: none !important; opacity: 0.7; }
+        }
+
+        #hamburger-btn.menu-open .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        #hamburger-btn.menu-open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        #hamburger-btn.menu-open .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+        
+        .font-logo {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--navy-brand);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        #enlist-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 105;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 17, 40, 0.95);
+            backdrop-filter: blur(5px);
+        }
+        #enlist-modal.active {
+            display: flex;
+        }
+        
+        .editorial-image-frame {
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .play-overlay {
+            transition: opacity 0.3s ease;
+        }
+
+        /* Coalition Ecosystem */
+        .partners-section {
+            padding: 2rem 0 2.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .partners-label {
+            text-align: center;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.28em;
+            color: rgba(255, 255, 255, 0.55);
+            margin: 0 0 1.25rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            justify-items: center;
+            align-items: center;
+            gap: 0.75rem 1.5rem;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .partner-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 56px;
+            padding: 0;
+            text-decoration: none;
+            transition: transform 0.22s ease, opacity 0.22s ease;
+        }
+
+        .partner-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .partner-item img {
+            max-height: 52px;
+            max-width: 180px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            transition: filter 0.22s ease;
+        }
+
+        .partner-item:hover img {
+            filter: drop-shadow(0 4px 14px rgba(255, 255, 255, 0.15));
+        }
+
+        .partners-row-center {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            justify-items: center;
+            align-items: center;
+            gap: 0.75rem 2rem;
+            width: 100%;
+            max-width: 780px;
+            margin: 0.25rem auto 0;
+        }
+
+        .partners-row-center .partner-item {
+            width: auto;
+            height: 52px;
+        }
+
+        .partner-item img[alt="Vote Impact"] { max-height: 46px; max-width: 180px; }
+        .partner-item img[alt="Impactline"] { max-height: 38px; max-width: 150px; }
+        .partner-item img[alt="Election Agency"] { max-height: 56px; max-width: 260px; }
+        .partner-item img[alt*="Kingsfoil"] { max-height: 50px; max-width: 160px; }
+        .partner-item img[alt="Pres2028.com"] { max-height: 44px; max-width: 200px; }
+        .partner-item img[alt="DIA"] { max-height: 50px; max-width: 80px; }
+        .partner-item img[alt="Pollitician.org"] { max-height: 44px; max-width: 200px; }
+
+        @keyframes partners-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .partners-marquee {
+            display: none;
+            overflow: hidden;
+            width: 100%;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+        }
+
+        .partners-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: partners-scroll 24s linear infinite;
+        }
+
+        .partners-track .pm-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            width: 180px;
+            height: 76px;
+            padding: 0 0.75rem;
+            text-decoration: none;
+        }
+
+        .partners-track .pm-item img {
+            max-height: 36px;
+            max-width: 130px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .partners-track .pm-item img[alt="Election Agency"] { max-height: 52px; max-width: 220px; }
+        .partners-track .pm-item img[alt*="Kingsfoil"] { max-height: 48px; max-width: 140px; }
+        .partners-track .pm-item img[alt="DIA"] { max-height: 56px; max-width: 72px; }
+        .partners-track .pm-item img[alt="Vote Impact"] { max-height: 42px; max-width: 150px; }
+        .partners-track .pm-item img[alt="Pres2028.com"] { max-height: 32px; max-width: 150px; }
+        .partners-track .pm-item img[alt="Impactline"] { max-height: 32px; max-width: 120px; }
+        .partners-track .pm-item img[alt="Pollitician.org"] { max-height: 40px; max-width: 160px; }
+
+        @media (max-width: 768px) {
+            .partners-grid { display: none; }
+            .partners-marquee { display: block; }
+            .partners-section { padding: 1.5rem 0 1.75rem; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-600 selection:text-white">
+
+    <div class="editorial-frame" aria-hidden="true"></div>
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 md:px-6 py-3 md:py-4 lg:pt-[27px] flex justify-between items-center">
+        <div class="hidden lg:flex items-center gap-8 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="#compound" class="hover:text-[#0a1128] transition">Compound</a>
+            <a href="#interiors" class="hover:text-[#0a1128] transition">Interiors</a>
+        </div>
+
+        <a href="index.html" class="flex lg:hidden items-center gap-2">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-6 sm:h-8 w-auto flex-shrink-0">
+            <div class="text-lg sm:text-2xl font-logo font-black tracking-tighter whitespace-nowrap">
+                <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
+            </div>
+        </a>
+
+        <a href="index.html" class="hidden lg:flex items-center gap-3 absolute left-1/2 transform -translate-x-1/2">
+            <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-10 w-auto flex-shrink-0">
+            <div class="text-3xl font-logo font-black tracking-tighter whitespace-nowrap">
+                <span class="text-[#e62020]">AMERICA</span><span class="text-[#1e3a8a]">HOUSE</span>
+            </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-6 font-bold text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <a href="gallery.html" class="hover:text-[#0a1128] transition">Gallery</a>
+            <a href="civictech.html" class="hover:text-[#0a1128] transition">Civic Tech</a>
+            <a href="#council" class="hover:text-[#0a1128] transition">Council</a>
+            <button onclick="toggleModal(true)" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-6 py-2 font-bold text-[10px] uppercase tracking-widest transition shadow-sm">
+                ENLIST
+            </button>
+        </div>
+
+        <button onclick="toggleMobileMenu()" id="hamburger-btn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]">
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+            <span class="hamburger-line w-6 h-[2px] bg-[#0a1128] transition-all duration-300"></span>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden overflow-y-auto">
+        <div class="flex flex-col items-center justify-center min-h-full gap-8 pt-28 pb-12 overflow-y-auto">
+            <a href="#compound" onclick="toggleMobileMenu()" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Compound</a>
+            <a href="#interiors" onclick="toggleMobileMenu()" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Interiors</a>
+            <a href="gallery.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Gallery</a>
+            <a href="civictech.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Civic Tech</a>
+            <a href="#council" onclick="toggleMobileMenu()" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Council</a>
+            <a href="manifesto.html" class="text-2xl font-editorial font-black tracking-tight text-[#0a1128] hover:text-[#e62020] transition">Manifesto</a>
+            <div class="w-12 h-[2px] bg-slate-200 my-2"></div>
+            <button onclick="toggleMobileMenu(); toggleModal(true);" class="bg-[#e62020] hover:bg-[#0a1128] text-white px-10 py-4 font-bold text-xs uppercase tracking-widest transition">
+                Sign The Ledger
+            </button>
+        </div>
+    </div>
+
+    <div id="enlist-modal">
+        <div class="bg-[#f8f9fa] p-8 md:p-12 max-w-2xl w-full mx-6 relative overflow-hidden max-h-[90vh] overflow-y-auto border border-slate-300 shadow-2xl">
+            <button onclick="toggleModal(false)" class="absolute top-6 right-8 text-slate-400 hover:text-[#e62020] font-editorial text-3xl">&times;</button>
+            <div class="text-center mb-8">
+                <div class="text-[#1e3a8a] font-bold text-[10px] uppercase tracking-[0.4em] mb-4">Official Intake</div>
+                <h2 class="text-3xl md:text-5xl font-editorial font-black uppercase tracking-tighter mb-2 text-[#0a1128] leading-none">THE NATIONAL <br> LEDGER</h2>
+                <div class="w-16 h-1 bg-[#e62020] mx-auto mt-6"></div>
+            </div>
+                
+            <form id="enlistment-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Legal Designation</label>
+                        <input type="text" id="enlist-name" placeholder="Full Name" required class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Primary Comms</label>
+                        <input type="email" id="enlist-email" placeholder="Email Address" required class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Strategic Utility</label>
+                    <textarea id="enlist-superpowers" placeholder="Detail your specific skills, superpowers, resources, or capabilities that benefit the movement." required rows="3" class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] resize-none rounded-none"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Public Nodes (Optional)</label>
+                    <input type="url" id="enlist-social" placeholder="Link to primary social media presence" class="w-full bg-white border border-slate-300 px-4 py-3 focus:border-[#1e3a8a] transition outline-none font-medium text-[#0a1128] rounded-none">
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full bg-[#0a1128] hover:bg-[#e62020] text-white font-bold py-4 uppercase tracking-[0.2em] transition">
+                    Submit to Record
+                </button>
+            </form>
+            
+            <div id="success-msg" class="hidden text-center py-10">
+                <h4 class="font-editorial font-black text-3xl mb-4 text-[#1e3a8a]">RECORD CONFIRMED</h4>
+                <p class="text-sm font-medium text-slate-600 max-w-md mx-auto">Your details have been securely logged. Stand by for further directives from Site-01.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="relative min-h-screen pt-20 md:pt-32 pb-20 px-6 flex flex-col lg:flex-row items-center max-w-[1400px] mx-auto gap-12">
+        <div class="flex-1 z-10 w-full mt-10 lg:mt-0">
+            <span class="inline-block bg-[#e62020] text-white text-[10px] font-bold uppercase tracking-[0.3em] px-3 py-1 mb-6">Vol. 1 &mdash; Issue 01</span>
+            
+            <h1 class="text-6xl md:text-[7rem] lg:text-[9rem] font-editorial font-black leading-[0.85] tracking-tighter text-[#0a1128] mb-8">
+                RESTORE<br>THE <span class="text-[#1e3a8a]">CORE.</span>
+            </h1>
+            
+            <p class="text-lg md:text-2xl font-editorial font-normal italic text-slate-600 mb-10 max-w-xl border-l-4 border-[#e62020] pl-6">
+                More than a residence, America House is the physical anchor for a digital uprising. We are reclaiming the narrative from the pillars of this compound.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button onclick="toggleModal(true)" class="bg-[#e62020] text-white px-10 py-4 font-bold text-xs uppercase tracking-widest hover:bg-[#0a1128] transition">
+                    Sign The Ledger
+                </button>
+                <a href="manifesto.html" class="border border-[#0a1128] text-[#0a1128] px-10 py-4 font-bold text-xs uppercase tracking-widest hover:bg-slate-100 transition text-center">
+                    Read The Manifesto
+                </a>
+            </div>
+        </div>
+        
+        <div class="flex-1 w-full relative">
+            <div class="editorial-image-frame p-3 md:p-4 bg-white relative z-10">
+                <img src="images/44cafcc234938fa6f5ef96d3f9fd1729-cc_ft_960.webp" alt="America House — 938 Peacock Station Rd, McLean VA" class="w-full h-auto object-cover grayscale contrast-125">
+            </div>
+            <div class="absolute -top-4 -right-4 w-full h-full bg-[#1e3a8a] -z-0"></div>
+        </div>
+    </section>
+
+    <section id="mission" class="py-24 bg-white border-y border-slate-200">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-editorial font-black tracking-tighter text-[#0a1128] mb-4">THE SOVEREIGN MANDATE</h2>
+                <div class="w-24 h-1 bg-[#1e3a8a] mx-auto"></div>
+            </div>
+            
+            <div class="bg-[#f0f4f8] p-8 md:p-12 border-l-8 border-[#1e3a8a]">
+                <p class="text-xl md:text-2xl font-editorial leading-relaxed text-[#0a1128]">
+                    <span class="float-left text-6xl md:text-8xl font-black text-[#e62020] pr-4 pt-2 leading-[0.7]">W</span>
+                    e stand at the precipice of a cultural shift. The legacy institutions that once held the monopoly on truth have abdicated their responsibility. America House is not a reaction; it is a replacement. We are building the systematic infrastructure for a new nation, operating with absolute transparency, and executing direct cultural action where others merely talk.
+                </p>
+                <p class="text-lg md:text-xl font-editorial mt-6 text-slate-700 font-bold italic">
+                    The core has been compromised. It is our duty to restore it.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="compound" class="py-24 max-w-[1400px] mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-16 items-start">
+            <div class="lg:w-5/12">
+                <h3 class="text-5xl font-editorial font-black tracking-tighter mb-6 text-[#0a1128]">THE FIRST <br> POLITICAL CONTENT HOUSE</h3>
+                <p class="text-lg text-slate-600 mb-8 font-medium">We are bringing the nation's top cultural influencers and digital strategists under one physical roof. This is a live-in broadcast headquarters where the next generation of leaders collaborate and create 24/7.</p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="text-[#e62020] font-black text-xl">01.</div>
+                        <div>
+                            <h4 class="font-bold uppercase tracking-widest text-xs mb-1 text-[#0a1128]">Creator Studios</h4>
+                            <p class="text-sm text-slate-500">High-end production suites dedicated to podcasts, daily livestreams, and viral distribution.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-[#1e3a8a] font-black text-xl">02.</div>
+                        <div>
+                            <h4 class="font-bold uppercase tracking-widest text-xs mb-1 text-[#0a1128]">The Cabinet</h4>
+                            <p class="text-sm text-slate-500">A 24/7 collaborative workspace where residents strategize and react to the news cycle in real-time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-7/12 editorial-image-frame p-2 relative cursor-pointer group" onclick="toggleVideo(this)">
+                <video 
+                    poster="images/video-poster.jpg"
+                    src="images/home-video.mp4" 
+                    preload="none" 
+                    playsinline
+                    class="w-full aspect-video object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500 bg-slate-100">
+                </video>
+                <div class="play-overlay absolute inset-0 flex items-center justify-center pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+                    <div class="w-16 h-16 bg-[#e62020] text-white rounded-full flex items-center justify-center shadow-xl transform transition group-hover:scale-110">
+                        <svg class="w-8 h-8 ml-1 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="interiors" class="py-24 bg-[#0a1128] text-white">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 border-b border-white/20 pb-8 gap-4">
+                <h2 class="text-5xl md:text-7xl font-editorial font-black tracking-tighter">INTERNAL <br>OPERATIONS</h2>
+                <p class="text-sm font-bold uppercase tracking-[0.3em] text-slate-400 max-w-xs mt-4 lg:mt-0">Declassified views of the strategic chambers.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-4 md:mt-12">
+                    <div class="aspect-[4/5] overflow-hidden border border-slate-700 p-2 bg-white shadow-sm">
+                        <img src="images/7c4ef064cbfddcbfdcc9112de2ef1072-uncropped_scaled_within_1536_1152.webp" alt="The Artery — Media Production Corridor" class="w-full h-full object-cover" style="overflow-clip-margin: unset;">
+                    </div>
+                    <h3 class="font-editorial font-black text-2xl uppercase text-[#1e3a8a]">The Artery</h3>
+                    <p class="text-sm text-slate-300 font-medium">Media Production Corridor. Where tactical narratives are cut, compiled, and prepared for mass distribution.</p>
+                </div>
+                
+                <div class="space-y-4 md:mt-24">
+                    <div class="aspect-[4/5] overflow-hidden border border-slate-700 p-2 bg-white shadow-sm">
+                        <img src="images/1d6e7213c9495122c741008a9845d7e0-uncropped_scaled_within_1536_1152.webp" alt="The Cabinet — Strategic Council Chambers" class="w-full h-full object-cover" style="overflow-clip-margin: unset;">
+                    </div>
+                    <h3 class="font-editorial font-black text-2xl uppercase text-[#e62020]">The Cabinet</h3>
+                    <p class="text-sm text-slate-300 font-medium">Strategic Council Chambers. The physical nexus where digital actions are plotted and institutional responses are analyzed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="council" class="py-24 max-w-[1400px] mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl md:text-7xl font-editorial font-black tracking-tighter text-[#0a1128] mb-4">THE COUNCIL</h2>
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-slate-500">Executive Architects of the New Foundation</p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center group">
+                <div class="editorial-image-frame p-2 mb-4">
+                    <img src="images/robnelson.jpg" alt="Rob Nelson" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h4 class="font-editorial font-black text-xl text-[#0a1128]">Rob Nelson</h4>
+                <p class="text-[9px] font-bold uppercase tracking-widest text-[#1e3a8a] mt-1">Strategic Council</p>
+            </div>
+            
+            <div class="text-center group">
+                <div class="editorial-image-frame p-2 mb-4">
+                    <img src="https://i.imgur.com/sA9Nj8D.jpg" alt="Sydney Thackray" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h4 class="font-editorial font-black text-xl text-[#0a1128]">Sydney Thackray</h4>
+                <p class="text-[9px] font-bold uppercase tracking-widest text-[#e62020] mt-1">Cultural Intelligence</p>
+            </div>
+            
+            <div class="text-center group">
+                <div class="editorial-image-frame p-2 mb-4">
+                    <img src="images/james-rex.jpg" alt="James Rex" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h4 class="font-editorial font-black text-xl text-[#0a1128]">James Rex</h4>
+                <p class="text-[9px] font-bold uppercase tracking-widest text-[#1e3a8a] mt-1">Political Expertise</p>
+            </div>
+            
+            <div class="text-center group">
+                <div class="editorial-image-frame p-2 mb-4">
+                    <img src="https://i.imgur.com/JytYMZX.jpg" alt="Paul Taylor" class="w-full aspect-[3/4] object-cover grayscale contrast-125 group-hover:grayscale-0 transition duration-500">
+                </div>
+                <h4 class="font-editorial font-black text-xl text-[#0a1128]">Paul Taylor</h4>
+                <p class="text-[9px] font-bold uppercase tracking-widest text-[#e62020] mt-1">Visionary</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="coalition" class="bg-[#0a1128] text-white">
+        <div class="max-w-[1400px] mx-auto px-6 partners-section">
+            <p class="partners-label">Coalition Ecosystem</p>
+            <div class="partners-grid">
+                <a href="https://www.pres2028.com/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Pres2028">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1783109083/logo_lxohtw_aenm2f.png" alt="Pres2028.com" loading="lazy">
+                </a>
+                <a href="https://www.kingsfoil.ai/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Kingsfoil">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771555/kingfoil_pq2kbs.png" alt="Kingsfoil — Palantir for the People" loading="lazy">
+                </a>
+                <a href="https://www.election.org/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Election Agency">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/election.org_dif9cr.png" alt="Election Agency" loading="lazy">
+                </a>
+                <a href="https://www.dia.wiki/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="DIA">
+                    <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/dia_dnanyn.png" alt="DIA" loading="lazy">
+                </a>
+                <div class="partners-row-center">
+                    <a href="https://www.impactline.org/?country=us" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Impactline">
+                        <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/impactline_hmv5lp.png" alt="Impactline" loading="lazy">
+                    </a>
+                    <a href="https://www.voteimpact.org/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Vote Impact">
+                        <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771557/vote-impact_ebia2c.png" alt="Vote Impact" loading="lazy">
+                    </a>
+                    <a href="https://www.pollitician.org/" target="_blank" rel="noopener noreferrer" class="partner-item" aria-label="Pollitician.org">
+                        <img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780934027/pllitician.org_tgmnmy.png" alt="Pollitician.org" loading="lazy">
+                    </a>
+                </div>
+            </div>
+
+            <div class="partners-marquee" aria-hidden="true">
+                <div class="partners-track">
+                    <a href="https://www.pres2028.com/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1783109083/logo_lxohtw_aenm2f.png" alt="Pres2028.com"></a>
+                    <a href="https://www.kingsfoil.ai/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771555/kingfoil_pq2kbs.png" alt="Kingsfoil — Palantir for the People"></a>
+                    <a href="https://www.election.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/election.org_dif9cr.png" alt="Election Agency"></a>
+                    <a href="https://www.dia.wiki/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/dia_dnanyn.png" alt="DIA"></a>
+                    <a href="https://www.impactline.org/?country=us" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/impactline_hmv5lp.png" alt="Impactline"></a>
+                    <a href="https://www.voteimpact.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771557/vote-impact_ebia2c.png" alt="Vote Impact"></a>
+                    <a href="https://www.pollitician.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780934027/pllitician.org_tgmnmy.png" alt="Pollitician.org"></a>
+                    <a href="https://www.pres2028.com/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1783109083/logo_lxohtw_aenm2f.png" alt="Pres2028.com"></a>
+                    <a href="https://www.kingsfoil.ai/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771555/kingfoil_pq2kbs.png" alt="Kingsfoil — Palantir for the People"></a>
+                    <a href="https://www.election.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/election.org_dif9cr.png" alt="Election Agency"></a>
+                    <a href="https://www.dia.wiki/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/dia_dnanyn.png" alt="DIA"></a>
+                    <a href="https://www.impactline.org/?country=us" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771554/impactline_hmv5lp.png" alt="Impactline"></a>
+                    <a href="https://www.voteimpact.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780771557/vote-impact_ebia2c.png" alt="Vote Impact"></a>
+                    <a href="https://www.pollitician.org/" target="_blank" rel="noopener noreferrer" class="pm-item"><img src="https://res.cloudinary.com/duaaruvad/image/upload/v1780934027/pllitician.org_tgmnmy.png" alt="Pollitician.org"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="fixed bottom-6 right-6 z-[70] bg-[#0a1128] text-white px-4 py-2 rounded-full text-[9px] font-mono tracking-widest opacity-50 hover:opacity-100 transition border border-white/10 hidden md:block"
+        id="user-status-display">
+        USER_ID: NOT_AUTHENTICATED
+    </div>
+
+    <footer class="bg-[#0a1128] text-white py-16 border-t-8 border-[#e62020]">
+        <div class="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                 <img src="https://i.postimg.cc/7YfYKgZ4/America-House-Logo.png" alt="America House Logo" class="h-10 w-auto brightness-0 invert">
+                 <div class="text-3xl font-logo font-black tracking-tighter">
+                    <span class="text-[#e62020]">AMERICA</span><span class="text-white">HOUSE</span>
+                 </div>
+            </div>
+            
+            <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <a href="index.html" class="hover:text-white transition">America.co</a>
+                <a href="manifesto.html" class="hover:text-white transition">The Manifesto</a>
+                <a href="gallery.html" class="hover:text-white transition">Gallery</a>
+                <a href="civictech.html" class="hover:text-white transition">Civic Tech</a>
+            </div>
+            
+            <div class="text-center md:text-right">
+                <p class="live-enlistment-count text-[9px] text-slate-400 font-bold uppercase tracking-widest mb-2">JOIN THE FRONT: LOADING...</p>
+                <p class="text-[9px] text-slate-500 font-bold uppercase tracking-widest">
+                    © 2026 America House Operations Group.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleModal(show) {
+            const modal = document.getElementById('enlist-modal');
+            modal.classList.toggle('active', show);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('hamburger-btn');
+            const isOpen = !menu.classList.contains('translate-x-full');
+            
+            if (isOpen) {
+                menu.classList.add('translate-x-full');
+                btn.classList.remove('menu-open');
+                document.body.style.overflow = '';
+            } else {
+                menu.classList.remove('translate-x-full');
+                btn.classList.add('menu-open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function toggleVideo(container) {
+            const video = container.querySelector('video');
+            const overlay = container.querySelector('.play-overlay');
+            
+            if (video.paused) {
+                video.play();
+                overlay.style.opacity = '0';
+                video.classList.remove('grayscale');
+            } else {
+                video.pause();
+                overlay.style.opacity = '1';
+                video.classList.add('grayscale');
+            }
+        }
+    </script>
+
+    <!-- Firebase Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        import { firebaseConfig } from "./firebase-config.js";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let currentUser = null;
+
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined') {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) { console.error("Auth error", e); }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+                const statusEl = document.getElementById('user-status-display');
+                if (statusEl) statusEl.innerText = `USER_ID: ${user.uid}`;
+                initLiveCounter();
+            }
+        });
+
+        const initLiveCounter = () => {
+            const q = query(collection(db, "america-co"));
+            onSnapshot(q, (snapshot) => {
+                const count = snapshot.size + 14200;
+                document.querySelectorAll('.live-enlistment-count').forEach(el => {
+                    el.innerText = `JOIN THE FRONT: ${count.toLocaleString()} ACTIVE ENLISTMENTS`;
+                });
+            });
+        };
+
+        document.getElementById('enlistment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('enlist-name').value;
+            const email = document.getElementById('enlist-email').value;
+            const superpowers = document.getElementById('enlist-superpowers').value;
+            const social = document.getElementById('enlist-social').value;
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (!currentUser) return;
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Transmitting to Site-01...";
+
+            try {
+                await setDoc(doc(db, "america-co", currentUser.uid), {
+                    name,
+                    email,
+                    superpowers,
+                    social,
+                    timestamp: new Date().toISOString(),
+                    userId: currentUser.uid
+                });
+
+                document.getElementById('enlistment-form').classList.add('hidden');
+                document.getElementById('success-msg').classList.remove('hidden');
+
+                setTimeout(() => {
+                    toggleModal(false);
+                    document.getElementById('enlistment-form').classList.remove('hidden');
+                    document.getElementById('success-msg').classList.add('hidden');
+                    document.getElementById('enlistment-form').reset();
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Submit to Record";
+                }, 3000);
+
+            } catch (err) {
+                console.error("Enlistment failed:", err);
+                submitBtn.innerText = "Retry";
+                submitBtn.disabled = false;
+            }
+        });
+
+        initAuth();
+    </script>
+</body>
+</html>
