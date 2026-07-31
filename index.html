@@ -56,6 +56,7 @@
         };
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Syne:wght@500;600;700;800&family=Montserrat:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.25/dist/lenis.css">
     <style>
         :root {
             --red: #e62020;
@@ -634,8 +635,8 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 220px;
-            padding: 1.65rem 1.5rem 1.45rem;
+            min-height: 0;
+            padding: 1.15rem 1rem 1.1rem;
             background: transparent;
             border: none;
             border-bottom: 1px solid rgba(10, 17, 40, 0.12);
@@ -645,6 +646,10 @@
             transition: background 0.25s ease;
         }
         @media (min-width: 700px) {
+            .block {
+                min-height: 220px;
+                padding: 1.65rem 1.5rem 1.45rem;
+            }
             .block:nth-child(odd) {
                 border-right: 1px solid rgba(10, 17, 40, 0.12);
             }
@@ -679,10 +684,13 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1rem;
+            gap: 0.75rem;
             flex: 1;
             width: 100%;
             text-align: center;
+        }
+        @media (min-width: 700px) {
+            .block-main { gap: 1rem; }
         }
         .block-text {
             flex: 1;
@@ -704,6 +712,9 @@
             animation: blockIconFloat 3.2s ease-in-out infinite;
             transform-origin: center center;
         }
+        @media (min-width: 700px) {
+            .block-icon { height: 100px; }
+        }
         .block:nth-child(2) .block-icon { animation-delay: 0.25s; }
         .block:nth-child(3) .block-icon { animation-delay: 0.5s; }
         .block:nth-child(4) .block-icon { animation-delay: 0.15s; }
@@ -717,10 +728,16 @@
         .block-icon--logo {
             width: auto;
             height: 64px;
-            max-width: 200px;
+            max-width: 160px;
             border-radius: 0;
             object-fit: contain;
             object-position: center center;
+        }
+        @media (min-width: 700px) {
+            .block-icon--logo {
+                height: 100px;
+                max-width: 200px;
+            }
         }
         @keyframes blockIconFloat {
             0%, 100% { transform: translateY(0); }
@@ -738,25 +755,30 @@
             text-align: center;
         }
         .block-desc {
-            font-size: 0.88rem;
+            font-size: 0.95rem;
             line-height: 1.45;
-            color: rgba(10,17,40,0.62);
-            font-weight: 500;
+            color: rgba(10,17,40,0.65);
+            font-weight: 600;
             margin: 0;
         }
         .block-arrow {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             margin-top: 1.15rem;
-            border: 1px solid rgba(10,17,40,0.15);
+            border: none;
+            background: #091C40;
+            color: #fff;
             display: grid;
             place-items: center;
-            transition: background 0.25s, border-color 0.25s, color 0.25s;
+            font-size: 1.05rem;
+            font-weight: 900;
+            line-height: 1;
+            transition: background 0.25s ease, transform 0.25s ease;
         }
         .block:hover .block-arrow {
-            background: var(--navy);
-            border-color: var(--navy);
+            background: var(--red);
             color: #fff;
+            transform: translateX(2px);
         }
 
         .blocks-collage {
@@ -798,7 +820,7 @@
         }
         @media (min-width: 768px) {
             .blocks-collage img {
-                width: min(84%, 900px);
+                width: min(84%, 1000px);
                 aspect-ratio: 16 / 9;
             }
         }
@@ -877,7 +899,7 @@
         .mission-inner {
             position: relative;
             z-index: 1;
-            max-width: 980px;
+            max-width: 1180px;
             margin: 0 auto;
             text-align: center;
             display: flex;
@@ -886,7 +908,7 @@
         }
         .mission p {
             font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1.05rem, 4.2vw, 1.25rem);
+            font-size: clamp(1.3rem, 4.8vw, 1.65rem);
             font-weight: 700;
             line-height: 1.45;
             letter-spacing: -0.02em;
@@ -895,7 +917,7 @@
         }
         @media (min-width: 768px) {
             .mission p {
-                font-size: clamp(1.35rem, 3.2vw, 2rem);
+                font-size: clamp(1.65rem, 3.4vw, 2.35rem);
                 line-height: 1.4;
             }
         }
@@ -960,10 +982,10 @@
         /* Council */
         .council {
             background: #F1EFE7;
-            padding: 5.5rem 1.25rem 5rem;
+            padding: 7rem 1.25rem 9rem;
         }
         @media (min-width: 768px) {
-            .council { padding: 6.5rem 2rem 6rem; }
+            .council { padding: 8.5rem 2rem 11rem; }
         }
         .council-inner {
             max-width: 1280px;
@@ -971,10 +993,10 @@
         }
         .council-head {
             text-align: center;
-            margin-bottom: 2.75rem;
+            margin-bottom: 3.75rem;
         }
         .council-head .section-label {
-            margin-bottom: 0.75rem;
+            margin-bottom: 1rem;
         }
         .council .section-title {
             font-family: 'Montserrat', sans-serif;
@@ -984,7 +1006,7 @@
             font-size: clamp(2.1rem, 5.5vw, 3.75rem);
             line-height: 1.02;
             color: var(--navy);
-            margin: 0 0 0.75rem;
+            margin: 0 0 1.1rem;
         }
         .council-sub {
             margin: 0 auto;
@@ -999,13 +1021,13 @@
         .council-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 2rem 1.5rem;
+            gap: 2.5rem 1.5rem;
         }
         @media (min-width: 560px) {
             .council-grid { grid-template-columns: 1fr 1fr; }
         }
         @media (min-width: 960px) {
-            .council-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem 1.75rem; }
+            .council-grid { grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.75rem; }
         }
         .council-card {
             text-align: center;
@@ -1028,11 +1050,12 @@
             aspect-ratio: 3 / 4;
             object-fit: cover;
             object-position: center top;
-            filter: grayscale(1) contrast(1.15);
+            overflow-clip-margin: unset;
+            filter: none;
             transition: filter 0.5s ease, transform 0.5s ease;
         }
         .council-card:hover .council-frame img {
-            filter: grayscale(0) contrast(1);
+            filter: none;
             transform: scale(1.03);
         }
         .council-card h3 {
@@ -1184,15 +1207,41 @@
 
         /* Careers */
         .careers {
-            background: #F1EFE7;
-            padding: 5.5rem 1.25rem 5rem;
+            position: relative;
+            background: #0a1128;
+            padding: 7.5rem 1.25rem 5rem;
             scroll-margin-top: 1.5rem;
+            overflow: hidden;
+            isolation: isolate;
         }
         @media (min-width: 768px) {
-            .careers { padding: 6.5rem 2rem 6rem; }
+            .careers { padding: 9rem 2rem 6rem; }
+        }
+        .careers-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                url('images/44cafcc234938fa6f5ef96d3f9fd1729-cc_ft_960.webp') center center / cover no-repeat;
+        }
+        .careers-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(10, 17, 40, 1) 0%,
+                rgba(10, 17, 40, 0.95) 25%,
+                rgba(10, 17, 40, 0.85) 50%,
+                rgba(10, 17, 40, 0.85) 75%,
+                rgba(10, 17, 40, 1) 100%
+            );
         }
         .careers-inner {
-            max-width: 720px;
+            position: relative;
+            z-index: 1;
+            max-width: 54rem;
             margin: 0 auto;
         }
         .careers-head {
@@ -1200,6 +1249,7 @@
         }
         .careers-head .section-label {
             margin-bottom: 0.75rem;
+            color: rgba(157, 183, 255, 0.9);
         }
         .careers .section-title {
             font-family: 'Montserrat', sans-serif;
@@ -1208,22 +1258,26 @@
             letter-spacing: -0.035em;
             font-size: clamp(2.1rem, 5.5vw, 3.5rem);
             line-height: 1.02;
-            color: var(--navy);
+            color: #fff;
             margin: 0 0 0.85rem;
         }
         .careers-lede {
             margin: 0;
-            max-width: 28rem;
+            max-width: 34rem;
             font-family: 'Montserrat', sans-serif;
             font-size: 0.95rem;
             font-weight: 500;
             line-height: 1.55;
-            color: rgba(10, 17, 40, 0.58);
+            color: rgba(255, 255, 255, 0.68);
         }
         .careers-panel {
-            background: #fff;
-            border: 1px solid rgba(10, 17, 40, 0.1);
+            width: 100%;
+            background: #FAF9F5;
+            border: 1px solid rgba(10, 17, 40, 0.08);
             padding: 1.5rem 1.25rem 1.35rem;
+            box-shadow:
+                0 8px 24px rgba(0, 0, 0, 0.2),
+                0 28px 64px rgba(0, 0, 0, 0.28);
         }
         @media (min-width: 640px) {
             .careers-panel { padding: 2rem 2rem 1.75rem; }
@@ -1282,7 +1336,7 @@
         .field select:focus,
         .field textarea:focus {
             border-color: var(--red);
-            background: #fff;
+            background: #FAF9F5;
             box-shadow: 0 0 0 3px rgba(230, 32, 32, 0.12);
         }
         .field textarea { min-height: 130px; resize: vertical; }
@@ -1316,22 +1370,274 @@
             color: var(--blue);
         }
 
-        /* Closing */
-        .closing {
+        /* Closing manifesto — editorial cream layout */
+        .closing-manifesto {
+            position: relative;
+            background-color: #F1EFE7;
             background: #F1EFE7;
-            padding: 3rem 1.25rem 4rem;
+            color: var(--navy);
+            padding: 0 1.25rem;
             text-align: center;
-            border-top: 1px solid rgba(10,17,40,0.08);
+            overflow: hidden;
         }
-        .closing p {
-            max-width: 40rem;
+        @media (min-width: 768px) {
+            .closing-manifesto { padding: 0 2.5rem; }
+        }
+        /* Diagonal red lines — left & right gutters only */
+        .closing-manifesto::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                -22deg,
+                transparent 0,
+                transparent 34px,
+                rgba(230, 32, 32, 0.16) 34px,
+                rgba(230, 32, 32, 0.16) 35.5px
+            );
+            -webkit-mask-image: linear-gradient(
+                90deg,
+                #000 0%,
+                #000 14%,
+                transparent 22%,
+                transparent 78%,
+                #000 86%,
+                #000 100%
+            );
+            mask-image: linear-gradient(
+                90deg,
+                #000 0%,
+                #000 14%,
+                transparent 22%,
+                transparent 78%,
+                #000 86%,
+                #000 100%
+            );
+        }
+        .closing-manifesto__inner {
+            position: relative;
+            z-index: 1;
+            max-width: 48rem;
             margin: 0 auto;
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-            font-style: italic;
-            color: rgba(10,17,40,0.7);
-            line-height: 1.45;
+            padding: 1.5rem 0.7rem 2.75rem;
+            background: #F1EFE7;
+            border: none;
+            box-shadow:
+                0 8px 24px rgba(10, 17, 40, 0.1),
+                0 28px 64px rgba(10, 17, 40, 0.16);
         }
+        /* Side rules — full height of the content card */
+        .closing-manifesto__inner::before,
+        .closing-manifesto__inner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--red);
+            pointer-events: none;
+        }
+        .closing-manifesto__inner::before { left: 0; }
+        .closing-manifesto__inner::after { right: 0; }
+        @media (max-width: 767px) {
+            .closing-manifesto__inner::before,
+            .closing-manifesto__inner::after {
+                display: none;
+            }
+        }
+        @media (min-width: 900px) {
+            .closing-manifesto__inner {
+                max-width: 54rem;
+                padding: 1.75rem 2.25rem 3.25rem;
+            }
+        }
+        .cm-ornament {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 0 1.75rem;
+        }
+        .cm-ornament__stars {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            margin-bottom: 0.7rem;
+        }
+        .cm-ornament__stars .star {
+            display: block;
+            flex-shrink: 0;
+            background: var(--navy);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+        .cm-ornament__stars .star--sm {
+            width: 0.85rem;
+            height: 0.85rem;
+        }
+        .cm-ornament__stars .star--lg {
+            width: 1.35rem;
+            height: 1.35rem;
+            background: var(--red);
+        }
+        .cm-ornament__rule {
+            width: min(100%, 26rem);
+            height: 3px;
+            margin: 0 0 1.15rem;
+            border: 0;
+            background: linear-gradient(
+                to right,
+                var(--navy) 0%,
+                var(--navy) 32%,
+                var(--red) 42%,
+                var(--red) 58%,
+                var(--navy) 68%,
+                var(--navy) 100%
+            );
+        }
+        .cm-ornament__rule--short {
+            width: 3.25rem;
+            height: 3px;
+            margin: 1rem 0 0;
+            background: var(--navy);
+        }
+        .cm-line {
+            margin: 0 0 0.85rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.45rem, 4.2vw, 2.15rem);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            line-height: 1.2;
+            color: var(--navy);
+        }
+        .cm-ornament .cm-line {
+            margin: 0;
+        }
+        .cm-line em,
+        .cm-block em {
+            font-style: normal;
+            color: var(--red);
+            font-weight: 900;
+        }
+        .cm-rule {
+            width: 4.5rem;
+            height: 1px;
+            margin: 1.75rem auto;
+            border: 0;
+            background: rgba(10, 17, 40, 0.35);
+        }
+        .cm-block {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.85rem, 1.9vw, 1.02rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            line-height: 1.65;
+            color: rgba(10, 17, 40, 0.78);
+        }
+        .cm-pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.75rem 1rem;
+            margin: 2.75rem 0 2.5rem;
+            padding: 0 0.25rem;
+        }
+        @media (min-width: 720px) {
+            .cm-pillars {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0;
+                margin: 3.25rem 0 2.75rem;
+            }
+            .cm-pillar {
+                border-right: 1px solid rgba(10, 17, 40, 0.12);
+            }
+            .cm-pillar:last-child { border-right: 0; }
+        }
+        .cm-pillar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0 0.65rem;
+        }
+        .cm-pillar img {
+            width: 56px;
+            height: 56px;
+            display: block;
+            object-fit: contain;
+            overflow-clip-margin: unset;
+        }
+        .cm-pillar span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            line-height: 1.4;
+            color: var(--navy);
+            max-width: 9rem;
+        }
+        .cm-pillar span b {
+            display: block;
+            color: var(--red);
+            font-weight: 900;
+        }
+        .cm-callout {
+            display: inline-block;
+            margin: 0 auto 2.75rem;
+            padding: 1.15rem 1.5rem;
+            border: 1.5px solid var(--navy);
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.85rem, 2vw, 1.05rem);
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            line-height: 1.45;
+            color: var(--navy);
+        }
+        .cm-callout strong {
+            display: block;
+            color: var(--red);
+            font-weight: 900;
+        }
+        .cm-finale {
+            display: block;
+            text-align: center;
+            margin: 2rem auto 0;
+            max-width: 36rem;
+        }
+        .cm-finale__spirit {
+            margin: 0 0 1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.72rem, 1.5vw, 0.82rem);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            line-height: 1.55;
+            color: rgba(10, 17, 40, 0.72);
+        }
+        .cm-star {
+            display: block;
+            margin: 0 auto 1rem;
+            width: 0.7rem;
+            height: 0.7rem;
+            background: var(--navy);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+        .cm-end {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.35rem, 3.8vw, 2.15rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            line-height: 1.1;
+            color: var(--navy);
+        }
+        .cm-end span { color: var(--red); }
 
         footer.hub-foot {
             background: var(--navy);
@@ -1380,6 +1686,17 @@
         .axis-stage {
             --axis-x: 52%;
             --axis-y: 20%;
+            background: #091C40;
+            border-color: #091C40;
+            box-shadow: none;
+        }
+        @media (min-width: 1024px) {
+            .axis-stage {
+                box-shadow: 14px 14px 0 0 #D4AA39;
+            }
+        }
+        [data-axis-title] {
+            color: #091C40 !important;
         }
         .axis-stage::before {
             content: "";
@@ -1445,13 +1762,67 @@
             .axis-point__ring { animation: none; opacity: 0.45; transform: scale(1); }
         }
 
+        .axis-duo {
+            display: grid;
+            gap: 2rem;
+            align-items: start;
+            padding: 0 0 1rem;
+        }
+        @media (min-width: 1024px) {
+            .axis-duo {
+                grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+                gap: 2.5rem;
+                align-items: stretch;
+                padding: 0 1rem 1rem 0;
+            }
+        }
+        @media (min-width: 1280px) {
+            .axis-duo { gap: 2.5rem; }
+        }
+        .axis-panel {
+            display: flex;
+            flex-direction: column;
+            background: #F1EFE7;
+            color: var(--navy);
+            padding: 1.75rem 1.5rem;
+            border: 1px solid rgba(10, 17, 40, 0.1);
+        }
+        @media (min-width: 768px) {
+            .axis-panel { padding: 2.25rem; }
+        }
+        @media (min-width: 1024px) {
+            .axis-panel {
+                height: 100%;
+                min-height: 560px;
+            }
+            .axis-stage {
+                height: 100%;
+                min-height: 560px;
+            }
+        }
+        .axis-panel__body {
+            flex: 1 1 auto;
+        }
+        .axis-panel__closer {
+            margin-top: auto;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(10, 17, 40, 0.1);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+            font-weight: 900;
+            line-height: 1.3;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--red);
+        }
+
         .format-split {
             background: #fff;
             color: var(--navy);
-            padding: 2.5rem 0 0;
+            padding: 2.5rem 0 2rem;
         }
         @media (min-width: 768px) {
-            .format-split { padding-top: 4.5rem; }
+            .format-split { padding: 4.5rem 0 0; }
         }
         .format-split__inner {
             display: grid;
@@ -1466,7 +1837,7 @@
             }
         }
         .format-split__copy {
-            padding: 2.25rem 1.25rem 3.5rem;
+            padding: 2.25rem 1.25rem 4.75rem;
             order: 2;
         }
         @media (min-width: 768px) {
@@ -1480,26 +1851,20 @@
         }
         .format-split .section-label {
             color: var(--blue);
-            letter-spacing: 0.12em;
+            letter-spacing: 0.06em;
         }
         .format-split .section-title {
-            color: var(--navy);
+            color: #091C40;
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: -0.03em;
-            font-size: clamp(1.05rem, 4.8vw, 1.45rem);
+            letter-spacing: -0.05em;
+            font-size: clamp(1.65rem, 6.5vw, 2.15rem);
             margin: 0 0 1rem;
-        }
-        .format-split .section-title .format-title-line {
-            white-space: nowrap;
         }
         @media (min-width: 900px) {
             .format-split .section-title {
                 font-size: clamp(1.85rem, 4vw, 2.85rem);
-            }
-            .format-split .section-title .format-title-line {
-                white-space: normal;
             }
         }
         .format-split__lead {
@@ -1516,7 +1881,7 @@
         }
         .format-point {
             position: relative;
-            padding: 1.35rem 1rem 1.4rem 1.2rem;
+            padding: 1.35rem 1rem 1.4rem 1.45rem;
             border-top: 1px solid rgba(10, 17, 40, 0.1);
             transition: background 0.35s ease;
         }
@@ -1529,7 +1894,7 @@
             left: 0;
             top: 1.35rem;
             bottom: 1.35rem;
-            width: 3px;
+            width: 6px;
             background: linear-gradient(180deg, var(--red) 0%, #D4AA39 100%);
             transform: scaleY(0);
             transform-origin: top;
@@ -1681,22 +2046,86 @@
         }
 
         .sixty-band {
-            background: var(--navy);
-            padding: 5rem 1.25rem 5.5rem;
-            position: relative;
-            overflow: hidden;
+            background: #091C40;
             color: #fff;
+            position: relative;
+            height: 640vh;
+            padding: 0;
+            overflow: visible;
             text-align: center;
         }
-        @media (min-width: 768px) {
-            .sixty-band { padding: 6rem 2rem 6.5rem; }
+        .sixty-story__pin {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 1.5rem 1.25rem;
+            background: #091C40;
         }
-        .sixty-inner {
-            max-width: 56rem;
+        .sixty-story__pin::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                -22deg,
+                transparent 0,
+                transparent 34px,
+                rgba(230, 32, 32, 0.22) 34px,
+                rgba(230, 32, 32, 0.22) 35.5px
+            );
+            opacity: 0.85;
+            -webkit-mask-image: radial-gradient(
+                ellipse 58% 48% at 50% 50%,
+                transparent 0%,
+                transparent 72%,
+                #000 100%
+            );
+            mask-image: radial-gradient(
+                ellipse 58% 48% at 50% 50%,
+                transparent 0%,
+                transparent 72%,
+                #000 100%
+            );
+        }
+        @media (min-width: 768px) {
+            .sixty-story__pin { padding: 2rem; }
+        }
+        .sixty-story__stage {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 68rem;
+            height: min(100%, 42rem);
             margin: 0 auto;
+        }
+        .sixty-phase {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .sixty-phase.is-active {
+            z-index: 2;
+            pointer-events: auto;
+        }
+        .sixty-phase > * {
+            will-change: opacity, transform;
         }
         .sixty-band .section-label {
             color: rgba(157, 183, 255, 0.9);
+            letter-spacing: 0.12em;
             margin-bottom: 0.85rem;
         }
         .sixty-band .section-title {
@@ -1705,40 +2134,125 @@
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: -0.03em;
-            font-size: clamp(1.55rem, 5vw, 2.75rem);
-            line-height: 1.08;
-            margin: 0 0 1.75rem;
+            font-size: clamp(1.9rem, 6.5vw, 3.55rem);
+            line-height: 1.05;
+            margin: 0 0 1.25rem;
+        }
+        .sixty-lead {
+            margin: 0 auto;
+            max-width: 44rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+            font-weight: 500;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.72);
+        }
+        .sixty-phase__visual {
+            width: min(100%, 760px);
+            margin: 0 auto 0.85rem;
+            border: none;
+            box-shadow: none;
+            background: transparent;
+            overflow: visible;
+            line-height: 0;
+        }
+        .sixty-phase__visual img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: center center;
         }
         .sixty-stat {
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
-            font-size: clamp(3.5rem, 14vw, 6.5rem);
+            font-size: clamp(3.75rem, 16vw, 4.85rem);
             line-height: 0.85;
             letter-spacing: -0.05em;
             color: var(--red);
-            margin: 0 0 0.65rem;
+            margin: 0 0 0.45rem;
         }
         .sixty-stat span {
             font-size: 0.45em;
             vertical-align: super;
         }
         .sixty-stat-meta {
-            margin: 0 0 1.5rem;
+            margin: 0;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.62rem;
+            font-size: clamp(0.72rem, 1.6vw, 0.88rem);
             font-weight: 800;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.48);
+            color: rgba(255, 255, 255, 0.55);
         }
-        .sixty-lead {
-            margin: 0 auto;
-            max-width: 40rem;
+        .sixty-phase-3__line {
+            margin: 0 auto 1.75rem;
+            max-width: 52rem;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 500;
-            line-height: 1.6;
-            color: rgba(255, 255, 255, 0.72);
+            font-size: clamp(1.55rem, 4.4vw, 2.45rem);
+            font-weight: 700;
+            line-height: 1.28;
+            color: rgba(255, 255, 255, 0.92);
+        }
+        .sixty-phase-3__closer {
+            margin: 0 auto;
+            max-width: 52rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.2rem, 3.2vw, 1.65rem);
+            font-weight: 900;
+            font-style: normal;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--red);
+            line-height: 1.3;
+        }
+        /* iPad / tablet — after all base sixty + ecosystem rules so cascade wins */
+        @media (min-width: 768px) and (max-width: 1366px) {
+            .sixty-band .section-title {
+                font-size: clamp(1.85rem, 4.6vw, 3.15rem);
+            }
+            .sixty-phase__visual {
+                width: min(92%, 480px);
+            }
+            .sixty-phase-3__line {
+                font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+                max-width: 36rem;
+                line-height: 1.4;
+            }
+            .sixty-phase-3__closer {
+                font-size: clamp(0.9rem, 2vw, 1.1rem);
+            }
+            .blocks-wrap .section-title {
+                font-size: clamp(1.85rem, 4.6vw, 3.15rem);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .sixty-band {
+                height: auto;
+                padding: 5rem 1.25rem 5.5rem;
+            }
+            .sixty-story__pin {
+                position: relative;
+                height: auto;
+                display: block;
+                padding: 0;
+            }
+            .sixty-story__stage {
+                height: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 4rem;
+            }
+            .sixty-phase {
+                position: relative;
+                inset: auto;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            .sixty-phase > * {
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
 
         .link-text {
@@ -2087,7 +2601,7 @@
                     <img class="block-icon" src="images/icon-activism.png" alt="" aria-hidden="true">
                     <div class="block-text">
                         <h3 class="block-title">Social Media Activism</h3>
-                        <p class="block-desc">Join the people who want to help — coordinate, amplify, and push common-sense narratives into the feed.</p>
+                        <p class="block-desc">Join the people helping push common-sense narratives into the feed.</p>
                         <span class="block-arrow" aria-hidden="true">→</span>
                     </div>
                 </div>
@@ -2109,7 +2623,7 @@
                     <img class="block-icon" src="images/icon-podcast.png" alt="" aria-hidden="true">
                     <div class="block-text">
                         <h3 class="block-title">America's Podcast</h3>
-                        <p class="block-desc">Long-form signal that makes politics useful again.</p>
+                        <p class="block-desc">Long-form signal that makes politics useful.</p>
                         <span class="open-tag">Open — Looking for Podcasters</span>
                         <span class="block-arrow" aria-hidden="true">→</span>
                     </div>
@@ -2120,7 +2634,7 @@
                 <div class="block-main">
                     <img class="block-icon block-icon--logo" src="images/election-logo-light.png" alt="Election.org">
                     <div class="block-text">
-                        <h3 class="block-title">Helping Aligned Politicians Get Elected</h3>
+                        <h3 class="block-title">Help Aligned Candidates Win</h3>
                         <p class="block-desc">Strategy, content, and software for modern candidates.</p>
                         <span class="block-arrow" aria-hidden="true">↗</span>
                     </div>
@@ -2175,7 +2689,7 @@
 
     <!-- WHY AXIS -->
     <section
-        class="why-axis relative overflow-hidden bg-white px-5 py-20 md:px-8 md:py-24"
+        class="why-axis relative bg-white px-5 pt-28 pb-20 md:px-8 md:pt-32 md:pb-24"
         id="why-axis"
         aria-labelledby="axis-title"
         style="background: #fff;"
@@ -2194,9 +2708,9 @@
                 </p>
             </div>
 
-            <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(300px,0.95fr)] lg:gap-8 xl:gap-10">
+            <div class="axis-duo">
                 <div
-                    class="axis-stage reveal relative min-h-[480px] overflow-hidden border border-brand-navy bg-brand-navy text-white sm:min-h-[520px] md:min-h-[560px]"
+                    class="axis-stage reveal relative min-h-[480px] overflow-hidden border text-white sm:min-h-[520px] md:min-h-[560px]"
                     data-axis-stage
                     style="--axis-x: 52%; --axis-y: 20%;"
                 >
@@ -2228,23 +2742,25 @@
                     </div>
                 </div>
 
-                <div class="reveal border border-brand-navy/10 bg-[#F1EFE7] p-7 text-brand-navy md:p-9" style="transition-delay:0.1s">
+                <div class="axis-panel reveal" style="transition-delay:0.1s">
+                    <div class="axis-panel__body">
                     <p class="mb-4 font-montserrat text-[9px] font-black uppercase tracking-[0.17em] text-brand-red">Move an issue</p>
                     <div class="flex flex-wrap gap-2" role="list" aria-label="Explore example issues">
-                        <button class="axis-control is-active border border-[rgba(7,26,63,0.25)] bg-transparent px-3 py-2.5 font-montserrat text-[11px] font-bold text-brand-navy transition-colors duration-200 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red" type="button" data-x="52" data-y="20" data-title="Spending transparency" data-copy="Show every public dollar in plain English. People should not need a forensic accounting degree to understand what their government bought.">Spending transparency</button>
-                        <button class="axis-control border border-[rgba(7,26,63,0.25)] bg-transparent px-3 py-2.5 font-montserrat text-[11px] font-bold text-brand-navy transition-colors duration-200 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red" type="button" data-x="66" data-y="31" data-title="Balanced budgets" data-copy="Treat long-term fiscal stability as a shared constraint, then debate the fairest route to get there.">Balanced budgets</button>
-                        <button class="axis-control border border-[rgba(7,26,63,0.25)] bg-transparent px-3 py-2.5 font-montserrat text-[11px] font-bold text-brand-navy transition-colors duration-200 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red" type="button" data-x="37" data-y="26" data-title="Open primaries" data-copy="Create more room for voters and candidates who do not fit neatly inside a party machine.">Open primaries</button>
-                        <button class="axis-control border border-[rgba(7,26,63,0.25)] bg-transparent px-3 py-2.5 font-montserrat text-[11px] font-bold text-brand-navy transition-colors duration-200 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red" type="button" data-x="44" data-y="18" data-title="Government receipts" data-copy="Give every taxpayer a clear, personalized receipt showing where their money went and what outcomes it produced.">Government receipts</button>
-                        <button class="axis-control border border-[rgba(7,26,63,0.25)] bg-transparent px-3 py-2.5 font-montserrat text-[11px] font-bold text-brand-navy transition-colors duration-200 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red" type="button" data-x="71" data-y="57" data-title="Culture-war bait" data-copy="High engagement is not the same as high value. Outrage without a useful next step moves politics down the axis.">Culture-war bait</button>
+                        <button class="axis-control is-active border border-[rgba(7,26,63,0.25)] bg-transparent px-3 py-2.5 font-montserrat text-[12.5px] font-bold text-brand-navy transition-colors duration-200 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red" type="button" data-x="52" data-y="20" data-title="Spending transparency" data-copy="Show every public dollar in plain English. People should not need a forensic accounting degree to understand what their government bought.">Spending transparency</button>
+                        <button class="axis-control border border-[rgba(7,26,63,0.25)] bg-transparent px-3 py-2.5 font-montserrat text-[12.5px] font-bold text-brand-navy transition-colors duration-200 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red" type="button" data-x="66" data-y="31" data-title="Balanced budgets" data-copy="Treat long-term fiscal stability as a shared constraint, then debate the fairest route to get there.">Balanced budgets</button>
+                        <button class="axis-control border border-[rgba(7,26,63,0.25)] bg-transparent px-3 py-2.5 font-montserrat text-[12.5px] font-bold text-brand-navy transition-colors duration-200 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red" type="button" data-x="37" data-y="26" data-title="Open primaries" data-copy="Create more room for voters and candidates who do not fit neatly inside a party machine.">Open primaries</button>
+                        <button class="axis-control border border-[rgba(7,26,63,0.25)] bg-transparent px-3 py-2.5 font-montserrat text-[12.5px] font-bold text-brand-navy transition-colors duration-200 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red" type="button" data-x="44" data-y="18" data-title="Government receipts" data-copy="Give every taxpayer a clear, personalized receipt showing where their money went and what outcomes it produced.">Government receipts</button>
+                        <button class="axis-control border border-[rgba(7,26,63,0.25)] bg-transparent px-3 py-2.5 font-montserrat text-[12.5px] font-bold text-brand-navy transition-colors duration-200 hover:border-brand-red hover:bg-brand-red hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red" type="button" data-x="71" data-y="57" data-title="Culture-war bait" data-copy="High engagement is not the same as high value. Outrage without a useful next step moves politics down the axis.">Culture-war bait</button>
                     </div>
 
-                    <p class="mt-6 font-montserrat text-[8px] font-black uppercase tracking-[0.18em] text-brand-navy/45">Selected signal</p>
+                    <p class="mt-6 font-montserrat text-[10px] font-black uppercase tracking-[0.18em] text-brand-navy/45">Selected signal</p>
                     <div aria-live="polite">
-                        <h3 class="mb-2.5 mt-2 font-montserrat text-[clamp(1.35rem,2.4vw,1.85rem)] font-black uppercase leading-[1.05] tracking-[-0.03em] text-brand-navy" data-axis-title>Spending transparency</h3>
-                        <p class="m-0 text-[13.5px] leading-[1.55] text-[#3b4860]" data-axis-copy>Show every public dollar in plain English. People should not need a forensic accounting degree to understand what their government bought.</p>
+                        <h3 class="mb-2.5 mt-2 font-montserrat text-[clamp(1.35rem,2.4vw,1.85rem)] font-black uppercase leading-[1.05] tracking-[-0.03em]" data-axis-title style="color:#091C40">Spending transparency</h3>
+                        <p class="m-0 text-[15px] leading-[1.55] text-[#3b4860]" data-axis-copy>Show every public dollar in plain English. People should not need a forensic accounting degree to understand what their government bought.</p>
+                    </div>
                     </div>
 
-                    <p class="mt-6 border-t border-brand-navy/10 pt-5 font-playfair text-[1.15rem] uppercase tracking-[0.02em] text-brand-red md:text-[1.25rem]">This is not a new center. It is a higher standard.</p>
+                    <p class="axis-panel__closer">This is not a new center. It is a higher standard.</p>
                 </div>
             </div>
         </div>
@@ -2262,19 +2778,19 @@
                     <article class="format-point reveal">
                         <span class="n">01</span>
                         <h3>Live together</h3>
-                        <p class="kicker">Build real chemistry</p>
+                        <!-- <p class="kicker">Build real chemistry</p> -->
                         <p>The strongest collaborations do not begin with a calendar invite. They begin at breakfast, in the edit bay, and after the cameras should have stopped.</p>
                     </article>
                     <article class="format-point reveal" style="transition-delay:0.1s">
                         <span class="n">02</span>
                         <h3>Disagree in public</h3>
-                        <p class="kicker">Make conflict useful</p>
+                        <!-- <p class="kicker">Make conflict useful</p> -->
                         <p>Fiery debate is welcome. Personal contempt is not. The goal is to show that conviction and open-mindedness can occupy the same room.</p>
                     </article>
                     <article class="format-point reveal" style="transition-delay:0.2s">
                         <span class="n">03</span>
                         <h3>Ship every day</h3>
-                        <p class="kicker">Turn ideas into culture</p>
+                        <!-- <p class="kicker">Turn ideas into culture</p> -->
                         <p>Short-form clips, long-form shows, public tools, live events, and campaign experiments all feed one continuous narrative.</p>
                     </article>
                 </div>
@@ -2298,16 +2814,40 @@
         </div>
     </section>
 
-    <!-- 62% PROJECT -->
+    <!-- 62% PROJECT — sticky 3-phase scroll story -->
     <section class="story-band sixty-band" id="sixty-two" aria-labelledby="sixty-title">
-        <div class="sixty-inner reveal">
-            <p class="section-label">The 62% Project</p>
-            <h2 id="sixty-title" class="section-title">Beat the high-water mark.<br>Win trust, not just turnout.</h2>
-            <div class="sixty-stat" id="moonshot-stat" data-moonshot data-target="61.1">0<span>%</span></div>
-            <p class="sixty-stat-meta">1964 popular-vote high-water mark</p>
-            <p class="sixty-lead">
-                Not a manufactured landslide — a design challenge: build a candidate, a story, and a program strong enough to win trust beyond one tribe.
-            </p>
+        <div class="sixty-story__pin">
+            <div class="sixty-story__stage">
+                <div class="sixty-phase is-active" data-sixty-phase="1">
+                    <p class="section-label">The 62% Project</p>
+                    <h2 id="sixty-title" class="section-title">Beat the high-water mark.<br>Win trust, not just turnout.</h2>
+                    <p class="sixty-lead">
+                        Not a manufactured landslide — a design challenge: build a candidate, a story, and a program strong enough to win trust beyond one tribe.
+                    </p>
+                </div>
+
+                <div class="sixty-phase" data-sixty-phase="2">
+                    <figure class="sixty-phase__visual">
+                        <img
+                            src="images/capitol-best-img.png"
+                            alt="Editorial Capitol graphic — majority politics"
+                            width="1536"
+                            height="1024"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </figure>
+                    <div class="sixty-stat" id="moonshot-stat" data-moonshot data-target="61.1">0<span>%</span></div>
+                    <p class="sixty-stat-meta">1964 popular-vote high-water mark</p>
+                </div>
+
+                <div class="sixty-phase" data-sixty-phase="3">
+                    <p class="sixty-phase-3__line">
+                        A majority is not a vibe. It is earned trust — visible spending, useful systems, and a story people can believe.
+                    </p>
+                    <p class="sixty-phase-3__closer">This is not a new center.<br>It is a higher standard.</p>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -2389,7 +2929,7 @@
             <div class="council-grid">
                 <article class="council-card reveal">
                     <div class="council-frame">
-                        <img src="images/robnelson.jpg" alt="Rob Nelson" width="600" height="800" loading="lazy" decoding="async">
+                        <img src="images/rob-punk.jpg" alt="Rob Nelson" width="600" height="800" loading="lazy" decoding="async">
                     </div>
                     <h3>Rob Nelson</h3>
                     <p class="council-role council-role--blue">Strategic Council</p>
@@ -2397,7 +2937,7 @@
 
                 <article class="council-card reveal" style="transition-delay:0.08s">
                     <div class="council-frame">
-                        <img src="https://i.imgur.com/sA9Nj8D.jpg" alt="Sydney Thackray" width="600" height="800" loading="lazy" decoding="async">
+                        <img src="images/sydney-punk.jpg" alt="Sydney Thackray" width="600" height="800" loading="lazy" decoding="async">
                     </div>
                     <h3>Sydney Thackray</h3>
                     <p class="council-role council-role--red">Cultural Intelligence</p>
@@ -2405,7 +2945,7 @@
 
                 <article class="council-card reveal" style="transition-delay:0.16s">
                     <div class="council-frame">
-                        <img src="images/james-rex.jpg" alt="James Rex" width="600" height="800" loading="lazy" decoding="async">
+                        <img src="images/james-punk.jpg" alt="James Rex" width="600" height="800" loading="lazy" decoding="async">
                     </div>
                     <h3>James Rex</h3>
                     <p class="council-role council-role--blue">Political Expertise</p>
@@ -2413,7 +2953,7 @@
 
                 <article class="council-card reveal" style="transition-delay:0.24s">
                     <div class="council-frame">
-                        <img src="https://i.imgur.com/JytYMZX.jpg" alt="Paul Taylor" width="600" height="800" loading="lazy" decoding="async">
+                        <img src="images/paul-punk.jpg" alt="Paul Taylor" width="600" height="800" loading="lazy" decoding="async">
                     </div>
                     <h3>Paul Taylor</h3>
                     <p class="council-role council-role--red">Visionary</p>
@@ -2422,7 +2962,82 @@
         </div>
     </section>
 
+    <section class="closing-manifesto" id="take-back" aria-label="Take the country back">
+        <div class="closing-manifesto__inner reveal">
+            <div class="cm-ornament">
+                <div class="cm-ornament__stars" aria-hidden="true">
+                    <span class="star star--sm"></span>
+                    <span class="star star--lg"></span>
+                    <span class="star star--sm"></span>
+                </div>
+                <div class="cm-ornament__rule" aria-hidden="true"></div>
+                <p class="cm-line">The <em>people</em> are awake.</p>
+            </div>
+            <p class="cm-line">The <em>tools</em> are in our hands.</p>
+
+            <hr class="cm-rule" aria-hidden="true">
+
+            <p class="cm-block">
+                A non-violent revolution to take the country back and <em>defeat corruption</em> once and for all.
+            </p>
+
+            <hr class="cm-rule" aria-hidden="true">
+
+            <p class="cm-block">
+                5 trillion dollars of taxpayer money handed over a year… what if it was <em>spent well?</em>
+            </p>
+            <p class="cm-block" style="margin-top:1rem">
+                What if all spending given out had to come with <em>receipts?</em>
+            </p>
+
+            <hr class="cm-rule" aria-hidden="true">
+
+            <p class="cm-block">
+                We give enough hard-earned money to solve every world problem.<br>
+                But the system has been <em>captured.</em><br>
+                We can take the system <em>back.</em>
+            </p>
+
+            <hr class="cm-rule" aria-hidden="true">
+
+            <p class="cm-block">
+                It’s actually not that hard… it’s like people are waiting to be told how, and where to give their efforts.
+            </p>
+
+            <div class="cm-pillars" role="list">
+                <div class="cm-pillar" role="listitem">
+                    <img src="images/cm-icon-megaphone.png" alt="" width="128" height="128" loading="lazy" decoding="async">
+                    <span>We have <b>social media.</b></span>
+                </div>
+                <div class="cm-pillar" role="listitem">
+                    <img src="images/cm-icon-fist.png" alt="" width="128" height="128" loading="lazy" decoding="async">
+                    <span>We have <b>the will.</b></span>
+                </div>
+                <div class="cm-pillar" role="listitem">
+                    <img src="images/cm-icon-bulb.png" alt="" width="128" height="128" loading="lazy" decoding="async">
+                    <span>We have <b>the knowledge.</b></span>
+                </div>
+                <div class="cm-pillar" role="listitem">
+                    <img src="images/cm-icon-gear.png" alt="" width="128" height="128" loading="lazy" decoding="async">
+                    <span>We have <b>the capability.</b></span>
+                </div>
+            </div>
+
+            <div class="cm-callout">
+                The revolution isn’t coming.
+                <strong>It’s already here.</strong>
+            </div>
+
+            <div class="cm-finale">
+                <p class="cm-finale__spirit">America House is building the center of that revolutionary spirit.</p>
+                <span class="cm-star" aria-hidden="true"></span>
+                <p class="cm-end">We will take the <span>country</span> back.</p>
+            </div>
+        </div>
+    </section>
+
     <section class="careers" id="careers" aria-labelledby="careers-title">
+        <div class="careers-bg" aria-hidden="true"></div>
         <div class="careers-inner">
             <div class="careers-head reveal">
                 <p class="section-label">Work With Us // Form 001</p>
@@ -2470,12 +3085,6 @@
                 </form>
             </div>
         </div>
-    </section>
-
-    <section class="closing">
-        <p class="reveal">
-            Especially moving into 2028-2032 — where it is desire we get our shit together in this age of exponential change.
-        </p>
     </section>
 
     <section id="coalition" class="coalition" aria-label="Coalition Ecosystem">
@@ -2549,6 +3158,9 @@
     </footer>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.25/dist/lenis.min.js"></script>
     <script>
         function toggleModal(show) {
             const modal = document.getElementById('enlist-modal');
@@ -2556,10 +3168,27 @@
             modal.classList.toggle('active', !!show);
             if (show) {
                 document.body.style.overflow = 'hidden';
+                if (window.lenis) window.lenis.stop();
             } else if (!document.body.classList.contains('loading')) {
                 document.body.style.overflow = '';
+                if (window.lenis) window.lenis.start();
             }
         }
+
+        // Lenis smooth scroll
+        (function () {
+            if (typeof Lenis === 'undefined') return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const lenis = new Lenis({
+                autoRaf: true,
+                anchors: true,
+                duration: 1.15,
+                smoothWheel: true,
+                touchMultiplier: 1.2
+            });
+            window.lenis = lenis;
+        })();
 
         // Loading screen
         document.addEventListener('DOMContentLoaded', () => {
@@ -2659,6 +3288,7 @@
 
             window.addEventListener('scroll', onScroll, { passive: true });
             window.addEventListener('resize', onScroll, { passive: true });
+            if (window.lenis) window.lenis.on('scroll', onScroll);
             update();
         })();
 
@@ -2763,16 +3393,26 @@
             });
         })();
 
-        // 61.1% count-up
-        const stat = document.getElementById('moonshot-stat');
-        if (stat) {
-            const target = parseFloat(stat.dataset.target || '61.1');
-            const figures = document.querySelectorAll('[data-moonshot]');
-            const render = (value) => {
-                const html = value.toFixed(1) + '<span>%</span>';
-                figures.forEach((el) => { el.innerHTML = html; });
-            };
-            const run = () => {
+        // 62% sticky story — 3 scroll phases (GSAP ScrollTrigger + Lenis)
+        (function () {
+            const section = document.getElementById('sixty-two');
+            if (!section) return;
+            const phases = Array.from(section.querySelectorAll('[data-sixty-phase]'));
+            if (!phases.length) return;
+
+            let active = -1;
+            let counted = false;
+            let scrollDir = 1;
+            let phaseTl = null;
+
+            const runMoonshot = () => {
+                const figures = section.querySelectorAll('[data-moonshot]');
+                if (!figures.length) return;
+                const target = parseFloat(figures[0].dataset.target || '61.1');
+                const render = (value) => {
+                    const html = value.toFixed(1) + '<span>%</span>';
+                    figures.forEach((el) => { el.innerHTML = html; });
+                };
                 if (reduce) {
                     render(target);
                     return;
@@ -2787,13 +3427,114 @@
                 };
                 requestAnimationFrame(tick);
             };
-            const so = new IntersectionObserver((entries) => {
-                entries.forEach(e => {
-                    if (e.isIntersecting) { run(); so.unobserve(e.target); }
+
+            const hidePhase = (phase) => {
+                const items = Array.from(phase.children);
+                gsap.killTweensOf([phase, ...items]);
+                phase.classList.remove('is-active');
+                gsap.set(phase, { autoAlpha: 0 });
+                gsap.set(items, { autoAlpha: 0, y: 0 });
+            };
+
+            const setPhase = (index, dir) => {
+                if (index === active) return;
+                let from = active;
+                const goingDown = dir >= 0;
+
+                // Interrupted transition: snap-clear so nothing can overlap
+                if (phaseTl) {
+                    phaseTl.kill();
+                    phaseTl = null;
+                    phases.forEach(hidePhase);
+                    from = -1;
+                }
+
+                active = index;
+
+                // Hard-clear any non-involved phases so nothing can stack
+                phases.forEach((phase, i) => {
+                    if (i !== index && i !== from) hidePhase(phase);
                 });
-            }, { threshold: 0.35 });
-            so.observe(stat);
-        }
+
+                const nextPhase = phases[index];
+                const nextItems = Array.from(nextPhase.children);
+                const outY = goingDown ? -28 : 28;
+                const inFrom = goingDown ? 40 : -40;
+
+                phaseTl = gsap.timeline({
+                    defaults: { overwrite: true },
+                    onComplete: () => { phaseTl = null; }
+                });
+
+                if (from >= 0 && phases[from]) {
+                    const prevPhase = phases[from];
+                    const prevItems = Array.from(prevPhase.children);
+                    phaseTl.to(prevItems, {
+                        autoAlpha: 0,
+                        y: outY,
+                        duration: 0.55,
+                        stagger: 0.05,
+                        ease: 'power2.in'
+                    });
+                    phaseTl.add(() => {
+                        prevPhase.classList.remove('is-active');
+                        gsap.set(prevPhase, { autoAlpha: 0 });
+                        gsap.set(prevItems, { autoAlpha: 0, y: 0 });
+                    });
+                }
+
+                phaseTl.add(() => {
+                    nextPhase.classList.add('is-active');
+                    gsap.set(nextPhase, { autoAlpha: 1 });
+                    gsap.set(nextItems, { autoAlpha: 0, y: inFrom });
+                });
+                phaseTl.to(nextItems, {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 0.95,
+                    stagger: 0.12,
+                    ease: 'power3.out'
+                });
+
+                if (index === 1 && !counted) {
+                    counted = true;
+                    runMoonshot();
+                }
+            };
+
+            if (reduce || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+                phases.forEach((el) => {
+                    el.classList.add('is-active');
+                    el.style.opacity = '1';
+                    el.style.visibility = 'visible';
+                });
+                runMoonshot();
+                return;
+            }
+
+            gsap.registerPlugin(ScrollTrigger);
+            if (window.lenis) {
+                window.lenis.on('scroll', ScrollTrigger.update);
+            }
+
+            phases.forEach(hidePhase);
+            setPhase(0, 1);
+
+            ScrollTrigger.create({
+                trigger: section,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: true,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => {
+                    scrollDir = self.direction || 1;
+                    const p = self.progress;
+                    // Phase 2 (Capitol / 61.1%) holds longest
+                    const next = p < 0.22 ? 0 : p < 0.72 ? 1 : 2;
+                    setPhase(next, scrollDir);
+                }
+            });
+        })();
     </script>
 
     <script type="module">
