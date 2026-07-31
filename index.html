@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>America.co — By The People, For The People</title>
-    <link rel="icon" type="image/jpg" href="images/favicon.jpg">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="canonical" href="https://www.america.co/">
 
     <meta name="description" content="America.co is the new media org revamping American politics to be by the people, and for the people. Building a nationwide voting block of common sense on the Why Axis.">
@@ -1564,15 +1565,27 @@
             flex-shrink: 0;
             background: var(--navy);
             clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            transform-origin: center;
+            will-change: transform, opacity;
+            animation: cmStarTwinkle 2.6s ease-in-out infinite;
         }
         .cm-ornament__stars .star--sm {
             width: 0.85rem;
             height: 0.85rem;
         }
+        .cm-ornament__stars .star--sm:first-child {
+            animation-delay: 0s;
+        }
+        .cm-ornament__stars .star--sm:last-child {
+            animation-delay: 1.3s;
+        }
         .cm-ornament__stars .star--lg {
             width: 1.35rem;
             height: 1.35rem;
             background: var(--red);
+            animation-name: cmStarPulse;
+            animation-duration: 2.1s;
+            animation-delay: 0.35s;
         }
         .cm-ornament__rule {
             width: min(100%, 26rem);
@@ -1580,20 +1593,58 @@
             margin: 0 0 1.15rem;
             border: 0;
             background: linear-gradient(
-                to right,
+                90deg,
                 var(--navy) 0%,
-                var(--navy) 32%,
+                var(--navy) 28%,
                 var(--red) 42%,
                 var(--red) 58%,
-                var(--navy) 68%,
+                var(--navy) 72%,
                 var(--navy) 100%
             );
+            background-size: 200% 100%;
+            animation: cmRuleShimmer 4.5s ease-in-out infinite;
         }
         .cm-ornament__rule--short {
             width: 3.25rem;
             height: 3px;
             margin: 1rem 0 0;
             background: var(--navy);
+        }
+        @keyframes cmStarTwinkle {
+            0%, 100% {
+                opacity: 0.45;
+                transform: scale(0.88) rotate(-4deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.12) rotate(8deg);
+            }
+        }
+        @keyframes cmStarPulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+                filter: drop-shadow(0 0 0 transparent);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.18) rotate(-10deg);
+                filter: drop-shadow(0 0 8px rgba(230, 32, 32, 0.55));
+            }
+        }
+        @keyframes cmRuleShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cm-ornament__stars .star,
+            .cm-ornament__rule,
+            .cm-star {
+                animation: none !important;
+                filter: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
         .cm-line {
             margin: 0 0 0.85rem;
@@ -1719,6 +1770,8 @@
             height: 0.7rem;
             background: var(--navy);
             clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            transform-origin: center;
+            animation: cmStarTwinkle 2.8s ease-in-out infinite;
         }
         .cm-end {
             margin: 0;
