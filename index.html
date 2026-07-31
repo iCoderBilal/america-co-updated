@@ -493,7 +493,8 @@
             .hub-nav-logo .wordmark { font-size: 1.3rem; }
         }
         .hub-nav-logo .wordmark .a { color: #e62020; }
-        .hub-nav-logo .wordmark .c { color: #fff; }
+        /* Blue (not white) so the mark stays bipartisan red + blue on dark hero */
+        .hub-nav-logo .wordmark .c { color: #5B8FE8; }
 
         .hub-nav-links {
             display: none;
@@ -1417,6 +1418,51 @@
             color: var(--blue);
         }
 
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 80;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--red);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            background: #091C40;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 900;
+            line-height: 1;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: background 0.25s ease, opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        }
+        .back-to-top.is-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: none;
+        }
+        .back-to-top:hover {
+            background: var(--red);
+        }
+        .back-to-top:focus-visible {
+            outline: 2px solid var(--red);
+            outline-offset: 3px;
+        }
+        @media (max-width: 640px) {
+            .back-to-top {
+                right: 1rem;
+                bottom: 1rem;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
         /* Closing manifesto — editorial cream layout */
         .closing-manifesto {
             position: relative;
@@ -2234,7 +2280,8 @@
         }
         .sixty-phase-3__line {
             margin: 0 auto 1.75rem;
-            max-width: 52rem;
+            max-width: 68rem;
+            width: 100%;
             font-family: 'Montserrat', sans-serif;
             font-size: clamp(1.55rem, 4.4vw, 2.45rem);
             font-weight: 700;
@@ -2263,7 +2310,7 @@
             }
             .sixty-phase-3__line {
                 font-size: clamp(1.15rem, 2.5vw, 1.4rem);
-                max-width: 36rem;
+                max-width: 68rem;
                 line-height: 1.4;
             }
             .sixty-phase-3__closer {
@@ -2530,7 +2577,7 @@
         <div class="loader-vignette"></div>
         <div class="loader-scanline"></div>
         <div class="loader-content">
-            <div class="loader-title">AMERICA<span style="color:var(--red)">.CO</span></div>
+            <div class="loader-title"><span style="color:var(--red)">AMERICA</span><span style="color:#5B8FE8">.CO</span></div>
             <div class="loader-bar-container">
                 <div class="loader-bar" id="loader-bar"></div>
             </div>
@@ -3188,7 +3235,7 @@
         <div class="hub-foot-inner">
             <div>
                 <div class="font-logo font-black text-xl tracking-tighter">
-                    <span class="text-[#e62020]">AMERICA</span><span class="text-white">.CO</span>
+                    <span class="text-[#e62020]">AMERICA</span><span class="text-[#5B8FE8]">.CO</span>
                 </div>
                 <p class="text-xs mt-2" style="color:rgba(255,255,255,0.45);">© 2026 America.co</p>
             </div>
@@ -3204,6 +3251,8 @@
         </div>
     </footer>
     </div>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -3235,6 +3284,26 @@
                 touchMultiplier: 1.2
             });
             window.lenis = lenis;
+        })();
+
+        // Back to top
+        (function () {
+            const btn = document.getElementById('back-to-top');
+            if (!btn) return;
+
+            const toggle = () => {
+                const y = window.lenis ? window.lenis.scroll : window.scrollY;
+                btn.classList.toggle('is-visible', y > 480);
+            };
+
+            btn.addEventListener('click', () => {
+                if (window.lenis) window.lenis.scrollTo(0, { duration: 1.15 });
+                else window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            if (window.lenis) window.lenis.on('scroll', toggle);
+            else window.addEventListener('scroll', toggle, { passive: true });
+            toggle();
         })();
 
         // Loading screen
