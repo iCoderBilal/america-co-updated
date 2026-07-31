@@ -218,6 +218,25 @@
             box-shadow:
                 0 0 0 0 rgba(230, 32, 32, 0.55),
                 0 8px 20px rgba(230, 32, 32, 0.3);
+            opacity: 0;
+            transform: translateY(22px);
+            animation: none;
+        }
+        /* Fade up after boot loader — then resume pulse */
+        body:not(.loading) .hero-ctas .cta-manifesto {
+            animation:
+                heroCtaFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both,
+                manifestoPulse 2.4s ease-in-out 1.25s infinite;
+        }
+        @keyframes heroCtaFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
         @media (min-width: 768px) {
             .hero-ctas .cta-manifesto {
@@ -311,8 +330,12 @@
             .cta-manifesto,
             .cta-manifesto::before,
             .cta-manifesto::after,
-            .cta-manifesto span[aria-hidden="true"] {
+            .cta-manifesto span[aria-hidden="true"],
+            .hero-ctas .cta-manifesto,
+            body:not(.loading) .hero-ctas .cta-manifesto {
                 animation: none !important;
+                opacity: 1;
+                transform: none;
             }
         }
         .cta-manifesto--navy {
@@ -409,6 +432,30 @@
             justify-content: space-between;
             gap: 1rem;
             padding: 1.1rem 1.25rem;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        /* Run after boot loader removes body.loading — no loader changes needed */
+        body:not(.loading) .hub-nav {
+            animation: hubNavFadeDown 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+        }
+        @keyframes hubNavFadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hub-nav,
+            body:not(.loading) .hub-nav {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
         }
         @media (min-width: 768px) {
             .hub-nav { padding: 1.35rem 2.5rem; }
@@ -993,7 +1040,7 @@
         }
         .council-head {
             text-align: center;
-            margin-bottom: 3.75rem;
+            margin-bottom: 2rem;
         }
         .council-head .section-label {
             margin-bottom: 1rem;
@@ -2636,7 +2683,7 @@
                     <div class="block-text">
                         <h3 class="block-title">Help Aligned Candidates Win</h3>
                         <p class="block-desc">Strategy, content, and software for modern candidates.</p>
-                        <span class="block-arrow" aria-hidden="true">↗</span>
+                        <span class="block-arrow" aria-hidden="true">→</span>
                     </div>
                 </div>
             </a>
@@ -2658,7 +2705,7 @@
                     <div class="block-text">
                         <h3 class="block-title">Live With The Revolution</h3>
                         <p class="block-desc">Civil Valley — the place to live inside the build, not just watch it from the timeline.</p>
-                        <span class="block-arrow" aria-hidden="true">↗</span>
+                        <span class="block-arrow" aria-hidden="true">→</span>
                     </div>
                 </div>
             </a>
@@ -2820,9 +2867,9 @@
             <div class="sixty-story__stage">
                 <div class="sixty-phase is-active" data-sixty-phase="1">
                     <p class="section-label">The 62% Project</p>
-                    <h2 id="sixty-title" class="section-title">Beat the high-water mark.<br>Win trust, not just turnout.</h2>
+                    <h2 id="sixty-title" class="section-title">What would it take to elect a president more Americans can believe in?</h2>
                     <p class="sixty-lead">
-                        Not a manufactured landslide — a design challenge: build a candidate, a story, and a program strong enough to win trust beyond one tribe.
+                        The 62% line is not about manufacturing a landslide. It is a design challenge: build a candidate, a story, and a governing program strong enough to win trust far beyond one political tribe.
                     </p>
                 </div>
 
@@ -2843,7 +2890,7 @@
 
                 <div class="sixty-phase" data-sixty-phase="3">
                     <p class="sixty-phase-3__line">
-                        A majority is not a vibe. It is earned trust — visible spending, useful systems, and a story people can believe.
+                        A unified front in America can rise above the noise and fight for common-sense systems that people can actually see working.
                     </p>
                     <p class="sixty-phase-3__closer">This is not a new center.<br>It is a higher standard.</p>
                 </div>
@@ -3047,7 +3094,7 @@
                 </p>
             </div>
 
-            <div class="careers-panel reveal">
+            <div class="careers-panel">
                 <form id="careers-form" class="careers-form" novalidate>
                     <div class="field">
                         <label for="c-name">Your Name</label>
